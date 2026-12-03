@@ -1,0 +1,54 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>NP-08</title><style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f4f6f8;color:#1d2433}
+.hoja{max-width:980px;margin:18px auto;background:#fff;border:1px solid #d9dee5;border-radius:8px;overflow:hidden}
+header{padding:14px 20px;background:#003087;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{font-size:19px;margin:0} header span{font-size:12px;opacity:.85}
+.v{padding:4px 12px;border-radius:14px;font-weight:700;font-size:13px;white-space:nowrap}
+.ok{background:#d8f3e0;color:#146c2e}.nok{background:#fde2e1;color:#a4161a}.inv{background:#fff1c2;color:#7a5200}
+table{border-collapse:collapse;width:100%;font-size:13px} td,th{border-bottom:1px solid #e6e9ee;padding:7px 12px;text-align:left;vertical-align:top}
+th{width:170px;background:#f7f9fb;color:#4a5568;font-weight:600}
+pre{margin:0;background:#0f1724;color:#d6e2f0;padding:10px 12px;border-radius:6px;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:430px;overflow:hidden}
+.add{color:#7ee787}.del{color:#ff7b72}.hunk{color:#79c0ff}
+footer{font-size:11px;color:#6b7280;padding:8px 20px;border-top:1px solid #e6e9ee}
+h2{font-size:15px;margin:16px 20px 6px}
+</style><style>.hoja{max-width:980px}</style></head><body><div class="hoja">
+<header><div><h1>EV-SC01-NP-08 · Total mostrado, monto en PayPal y total guardado con 1, 3 y 7 cupos</h1><span>TuristiQ · Solicitud de cambio SC-01 (PayPal, modo sandbox) · ejecución 5/11/2026, 12:10:55 a. m.</span></div>
+<span class="v ok">Conforme</span></header>
+<table>
+<tr><th>Requisito o riesgo</th><td>RIE-14, RF-18, DEF-13</td></tr>
+<tr><th>Nivel · técnica</th><td>Integración · Valores límite</td></tr>
+<tr><th>Petición</th><td><pre>POST http://127.0.0.1:3000/api/pagos/paypal/crear-orden
+Authorization: Bearer &lt;token clienteA&gt;
+
+cantidad_cupos = 1, 3 y 7 sobre el tour QA (precio 30,00)</pre></td></tr>
+<tr><th>Resultado esperado</th><td>Los tres valores coinciden al centavo</td></tr>
+<tr><th>Resultado obtenido</th><td><b>1 cupo(s): 34.50 / 34.50 / 34.50 · 3 cupo(s): 103.50 / 103.50 / 103.50 · 7 cupo(s): 241.50 / 241.50 / 241.50</b></td></tr>
+<tr><th>Respuesta y datos</th><td><pre>[
+  {
+    "cupos": 1,
+    "total_mostrado": "34.50",
+    "monto_paypal": "34.50",
+    "fn_calcular_total_tour": "34.50",
+    "total_guardado_orden": "34.50",
+    "coincide": true
+  },
+  {
+    "cupos": 3,
+    "total_mostrado": "103.50",
+    "monto_paypal": "103.50",
+    "fn_calcular_total_tour": "103.50",
+    "total_guardado_orden": "103.50",
+    "coincide": true
+  },
+  {
+    "cupos": 7,
+    "total_mostrado": "241.50",
+    "monto_paypal": "241.50",
+    "fn_calcular_total_tour": "241.50",
+    "total_guardado_orden": "241.50",
+    "coincide": true
+  }
+]</pre></td></tr>
+<tr><th>Defecto vinculado</th><td>—</td></tr>
+<tr><th>Nota</th><td>Al capturar, el controlador vuelve a comparar el monto cobrado con el total guardado y reembolsa si difiere.</td></tr>
+</table><footer>Generado por 00_scripts/np_pruebas.mjs · resultado completo en 01_resultados/np_resultados.json</footer></div></body></html>

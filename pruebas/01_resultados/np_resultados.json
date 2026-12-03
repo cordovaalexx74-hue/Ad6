@@ -1,0 +1,312 @@
+[
+  {
+    "id": "NP-01",
+    "nivel": "Integración",
+    "tecnica": "Funcional",
+    "req": "RF-38, RF-18",
+    "titulo": "Crear una orden de PayPal con datos válidos (2 cupos)",
+    "fecha": "2026-11-05T05:10:45.703Z",
+    "esperado": "200 con el enlace de aprobación de PayPal; el monto de la orden coincide con fn_calcular_total_tour",
+    "obtenido": "HTTP 200 · enlace sandbox.paypal.com · PayPal 69.00 USD · fn_calcular_total_tour 69.00",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/paypal/crear-orden",
+      "autorizacion": "Bearer <token clienteA>",
+      "body": {
+        "idtour": 10,
+        "idcliente": 13,
+        "cantidad_cupos": 2
+      }
+    },
+    "respuesta": {
+      "cuerpo": "{\n  \"api_turistiq\": {\n    \"ok\": true,\n    \"url\": \"https://www.sandbox.paypal.com/checkoutnow?token=9W9445620K194084V\",\n    \"idorden\": \"9W9445620K194084V\",\n    \"total\": \"69.00\",\n    \"moneda\": \"USD\"\n  },\n  \"orden_en_paypal\": {\n    \"id\": \"9W9445620K194084V\",\n    \"status\": \"PAYER_ACTION_REQUIRED\",\n    \"amount\": {\n      \"currency_code\": \"USD\",\n      \"value\": \"69.00\",\n      \"breakdown\": {}\n    },\n    \"captures\": [],\n    \"refunds\": []\n  },\n  \"fn_calcular_total_tour\": \"69.00\"\n}"
+    }
+  },
+  {
+    "id": "NP-02",
+    "nivel": "Integración",
+    "tecnica": "Valores límite y tabla de decisión",
+    "req": "RF-19, DEF-17",
+    "titulo": "Validaciones previas con PayPal (8 subcasos)",
+    "fecha": "2026-11-05T05:10:45.922Z",
+    "esperado": "400 o 404 con mensaje claro y sin orden creada",
+    "obtenido": "8/8 subcasos con el código esperado · órdenes nuevas: 0",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "Mismos valores que CP-01 a CP-12 de Stripe; en Stripe CP-05, 06 y 07 devuelven 500 (DEF-17).",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/paypal/crear-orden",
+      "autorizacion": "Bearer <token clienteA>",
+      "body": "8 cuerpos (ver respuesta)"
+    },
+    "respuesta": {
+      "cuerpo": "{\n  \"subcasos\": [\n    {\n      \"subcaso\": \"NP-02a\",\n      \"prueba\": \"Datos faltantes (sin idtour)\",\n      \"enviado\": {\n        \"idcliente\": 13,\n        \"cantidad_cupos\": 1\n      },\n      \"esperado\": 400,\n      \"obtenido\": 400,\n      \"mensaje\": \"idtour, idcliente y cantidad_cupos son obligatorios.\",\n      \"ok\": true\n    },\n    {\n      \"subcaso\": \"NP-02b\",\n      \"prueba\": \"Tour inexistente (99999)\",\n      \"enviado\": {\n        \"idtour\": 99999,\n        \"idcliente\": 13,\n        \"cantidad_cupos\": 1\n      },\n      \"esperado\": 404,\n      \"obtenido\": 404,\n      \"mensaje\": \"El tour especificado no existe.\",\n      \"ok\": true\n    },\n    {\n      \"subcaso\": \"NP-02c\",\n      \"prueba\": \"Tour suspendido\",\n      \"enviado\": {\n        \"idtour\": 12,\n        \"idcliente\": 13,\n        \"cantidad_cupos\": 1\n      },\n      \"esperado\": 400,\n      \"obtenido\": 400,\n      \"mensaje\": \"Este tour está suspendido y no admite nuevas reservas.\",\n      \"ok\": true\n    },\n    {\n      \"subcaso\": \"NP-02d\",\n      \"prueba\": \"Cupos de más (21 con 20 disponibles)\",\n      \"enviado\": {\n        \"idtour\": 10,\n        \"idcliente\": 13,\n        \"cantidad_cupos\": 21\n      },\n      \"esperado\": 400,\n      \"obtenido\": 400,\n      \"mensaje\": \"Cupos insuficientes. Quedan 20 cupos.\",\n      \"ok\": true\n    },\n    {\n      \"subcaso\": \"NP-02e\",\n      \"prueba\": \"Cantidad = -1\",\n      \"enviado\": {\n        \"idtour\": 10,\n        \"idcliente\": 13,\n        \"cantidad_cupos\": -1\n      },\n      \"esperado\": 400,\n      \"obtenido\": 400,\n      \"mensaje\": \"idtour y cantidad_cupos deben ser números enteros mayores a cero.\",\n      \"ok\": true\n    },\n    {\n      \"subcaso\": \"NP-02f\",\n      \"prueba\": \"Cantidad = 0\",\n      \"enviado\": {\n        \"idtour\": 10,\n        \"idcliente\": 13,\n        \"cantidad_cupos\": 0\n      },\n      \"esperado\": 400,\n      \"obtenido\": 400,\n      \"mensaje\": \"idtour y cantidad_cupos deben ser números enteros mayores a cero.\",\n      \"ok\": true\n    },\n    {\n      \"subcaso\": \"NP-02g\",\n      \"prueba\": \"Cantidad = 1.5\",\n      \"enviado\": {\n        \"idtour\": 10,\n        \"idcliente\": 13,\n        \"cantidad_cupos\": 1.5\n      },\n      \"esperado\": 400,\n      \"obtenido\": 400,\n      \"mensaje\": \"idtour y cantidad_cupos deben ser números enteros\n… (recortado)"
+    }
+  },
+  {
+    "id": "NP-04",
+    "nivel": "Integración",
+    "tecnica": "Tabla de decisión",
+    "req": "RF-05, RF-38",
+    "titulo": "Capturar una orden no aprobada por el comprador",
+    "fecha": "2026-11-05T05:10:48.185Z",
+    "esperado": "400 y ninguna reserva nueva",
+    "obtenido": "HTTP 400 · estado en PayPal PAYER_ACTION_REQUIRED · reservas 0",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "La orden cancelada en PayPal queda en el mismo estado (no aprobada); su retorno por la interfaz se muestra en EV-SC01-UI-05.",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/paypal/capturar",
+      "autorizacion": "Bearer <token clienteA>",
+      "body": {
+        "idorden": "9W9445620K194084V"
+      }
+    },
+    "respuesta": {
+      "cuerpo": "{\n  \"api_turistiq\": {\n    \"ok\": false,\n    \"error\": \"El pago no ha sido aprobado en PayPal.\",\n    \"estado_paypal\": \"PAYER_ACTION_REQUIRED\"\n  },\n  \"orden_en_paypal\": {\n    \"id\": \"9W9445620K194084V\",\n    \"status\": \"PAYER_ACTION_REQUIRED\",\n    \"amount\": {\n      \"currency_code\": \"USD\",\n      \"value\": \"69.00\",\n      \"breakdown\": {}\n    },\n    \"captures\": [],\n    \"refunds\": []\n  },\n  \"reservas_con_esta_orden\": [],\n  \"fila_pago_paypal\": [\n    {\n      \"idorden\": \"9W9445620K194084V\",\n      \"idcliente\": 13,\n      \"idtour\": 10,\n      \"cantidad_cupos\": 2,\n      \"total\": \"69.00\",\n      \"moneda\": \"USD\",\n      \"estado\": \"CREADA\",\n      \"idcaptura\": null,\n      \"idreserva\": null,\n      \"codigo_qr\": null,\n      \"detalle\": \"Estado en PayPal: PAYER_ACTION_REQUIRED\"\n    }\n  ]\n}"
+    }
+  },
+  {
+    "id": "NP-06",
+    "nivel": "Integración",
+    "tecnica": "Seguridad",
+    "req": "RIE-12, RF-10",
+    "titulo": "Cliente B intenta capturar la orden del cliente A",
+    "fecha": "2026-11-05T05:10:48.314Z",
+    "esperado": "403 y ninguna reserva nueva",
+    "obtenido": "HTTP 403 · reservas 0",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "Contraste con Stripe: /pagos/confirmar no compara el dueño de la sesión (DEF-03).",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/paypal/capturar",
+      "autorizacion": "Bearer <token clienteB>",
+      "body": {
+        "idorden": "9W9445620K194084V"
+      }
+    },
+    "respuesta": {
+      "cuerpo": "{\n  \"api_turistiq\": {\n    \"ok\": false,\n    \"error\": \"No puedes confirmar un pago de otro usuario.\"\n  },\n  \"dueño_de_la_orden\": 13,\n  \"cliente_B\": 14,\n  \"reservas_con_esta_orden\": []\n}"
+    }
+  },
+  {
+    "id": "NP-08",
+    "nivel": "Integración",
+    "tecnica": "Valores límite",
+    "req": "RIE-14, RF-18, DEF-13",
+    "titulo": "Total mostrado, monto en PayPal y total guardado con 1, 3 y 7 cupos",
+    "fecha": "2026-11-05T05:10:55.451Z",
+    "esperado": "Los tres valores coinciden al centavo",
+    "obtenido": "1 cupo(s): 34.50 / 34.50 / 34.50 · 3 cupo(s): 103.50 / 103.50 / 103.50 · 7 cupo(s): 241.50 / 241.50 / 241.50",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "Al capturar, el controlador vuelve a comparar el monto cobrado con el total guardado y reembolsa si difiere.",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/paypal/crear-orden",
+      "autorizacion": "Bearer <token clienteA>",
+      "body": "cantidad_cupos = 1, 3 y 7 sobre el tour QA (precio 30,00)"
+    },
+    "respuesta": {
+      "cuerpo": "[\n  {\n    \"cupos\": 1,\n    \"total_mostrado\": \"34.50\",\n    \"monto_paypal\": \"34.50\",\n    \"fn_calcular_total_tour\": \"34.50\",\n    \"total_guardado_orden\": \"34.50\",\n    \"coincide\": true\n  },\n  {\n    \"cupos\": 3,\n    \"total_mostrado\": \"103.50\",\n    \"monto_paypal\": \"103.50\",\n    \"fn_calcular_total_tour\": \"103.50\",\n    \"total_guardado_orden\": \"103.50\",\n    \"coincide\": true\n  },\n  {\n    \"cupos\": 7,\n    \"total_mostrado\": \"241.50\",\n    \"monto_paypal\": \"241.50\",\n    \"fn_calcular_total_tour\": \"241.50\",\n    \"total_guardado_orden\": \"241.50\",\n    \"coincide\": true\n  }\n]"
+    }
+  },
+  {
+    "id": "NP-11",
+    "nivel": "Sistema",
+    "tecnica": "Inspección y seguridad",
+    "req": "RIE-15, RNF-01, DEF-08",
+    "titulo": "Credenciales de PayPal fuera del repositorio y de las respuestas; modo de pruebas",
+    "fecha": "2026-11-05T05:10:56.023Z",
+    "esperado": "Sin secretos expuestos y sin mezcla de modos",
+    "obtenido": ".env rastreado por git: no · archivos con el secreto: 0 · secreto o Client ID en respuestas: no · modo: sandbox",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "El secreto no se imprime; solo se busca. .env.example documenta las variables sin valores.",
+    "peticion": {
+      "metodo": "Inspección + GET",
+      "url": "git ls-files · git check-ignore · búsqueda del secreto en C:\\Users\\ALEX CORDOVA\\OneDrive\\Desktop\\Proyecto tuor\\TuristiQ · http://127.0.0.1:3000/api/pagos/paypal/estado"
+    },
+    "respuesta": {
+      "cuerpo": "{\n  \"archivos_env_rastreados\": [],\n  \"regla_gitignore\": \".gitignore:48:backend/.env\\tbackend/.env\",\n  \"archivos_con_el_secreto\": [],\n  \"secreto_en_respuestas_api\": false,\n  \"estado_paypal\": {\n    \"ok\": true,\n    \"configurado\": true,\n    \"modo\": \"sandbox\"\n  },\n  \"PAYPAL_API_BASE\": \"https://api-m.sandbox.paypal.com\"\n}"
+    }
+  },
+  {
+    "id": "NP-05",
+    "nivel": "Integración",
+    "tecnica": "Concurrencia",
+    "req": "RIE-11, DEF-02",
+    "titulo": "Capturar la misma orden cinco veces en paralelo y dos seguidas",
+    "fecha": "2026-11-05T05:31:56.637Z",
+    "esperado": "Una sola reserva y los cupos descontados una vez",
+    "obtenido": "Paralelas: 200, 409, 409, 409, 409 · seguidas: 200, 200 · reservas 1 · cupos 20 → 18 (orden de 2) · capturas en PayPal 1",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST ×7",
+      "url": "http://127.0.0.1:3000/api/pagos/paypal/capturar",
+      "autorizacion": "Bearer <token clienteA>",
+      "body": {
+        "idorden": "50X49178TG5561223"
+      }
+    },
+    "respuesta": {
+      "cuerpo": "{\n  \"orden_antes\": {\n    \"id\": \"50X49178TG5561223\",\n    \"status\": \"APPROVED\",\n    \"amount\": {\n      \"currency_code\": \"USD\",\n      \"value\": \"69.00\",\n      \"breakdown\": {}\n    },\n    \"captures\": [],\n    \"refunds\": []\n  },\n  \"respuestas_paralelas\": [\n    {\n      \"status\": 200,\n      \"body\": {\n        \"ok\": true,\n        \"mensaje\": \"Pago con PayPal verificado y reserva registrada correctamente.\",\n        \"codigo_qr\": \"QR-30B36A9BC810\",\n        \"idreserva\": 23,\n        \"monto\": \"69.00\",\n        \"moneda\": \"USD\"\n      }\n    },\n    {\n      \"status\": 409,\n      \"body\": {\n        \"ok\": false,\n        \"error\": \"El pago se está procesando. Intenta de nuevo en unos segundos.\"\n      }\n    },\n    {\n      \"status\": 409,\n      \"body\": {\n        \"ok\": false,\n        \"error\": \"El pago se está procesando. Intenta de nuevo en unos segundos.\"\n      }\n    },\n    {\n      \"status\": 409,\n      \"body\": {\n        \"ok\": false,\n        \"error\": \"El pago se está procesando. Intenta de nuevo en unos segundos.\"\n      }\n    },\n    {\n      \"status\": 409,\n      \"body\": {\n        \"ok\": false,\n        \"error\": \"El pago se está procesando. Intenta de nuevo en unos segundos.\"\n      }\n    }\n  ],\n  \"seguidas\": [\n    {\n      \"status\": 200,\n      \"body\": {\n        \"ok\": true,\n        \"mensaje\": \"Esta reserva ya había sido registrada previamente.\",\n        \"codigo_qr\": \"QR-30B36A9BC810\"\n      }\n    },\n    {\n      \"status\": 200,\n      \"body\": {\n        \"ok\": true,\n        \"mensaje\": \"Esta reserva ya había sido registrada previamente.\",\n        \"codigo_qr\": \"QR-30B36A9BC810\"\n      }\n    }\n  ],\n  \"reservas_con_esta_orden\": [\n    {\n      \"idreserva\": 23,\n      \"idcliente\": 13,\n      \"idtour\": 10,\n      \"cantidad_cupos\": 2,\n      \"total_pago\": \"69.00\",\n      \"estado\": \"Pagado\",\n      \"codigo_qr\": \"QR-30B36A9BC810\",\n      \"pasarela\": \"paypal\",\n      \"referencia_pago\": \"50X49178TG5561223\"\n    }\n  ],\n  \"orden_despues\": {\n    \"id\": \"50X49178TG5561223\",\n    \"status\": \"COMPLETED\",\n    \"amount\": {\n      \"currency_code\": \"USD\",\n      \"value\": \"69.00\",\n      \"breakdown\": {}\n    },\n    \"captures\": [\n      {\n        \"id\": \"95V25661VD0818141\",\n        \"status\": \"COMPLETED\",\n        \"amount\": {\n          \"currency_code\": \"U\n… (recortado)"
+    }
+  },
+  {
+    "id": "NP-09",
+    "nivel": "Sistema",
+    "tecnica": "Recuperación",
+    "req": "RIE-13, DEF-04",
+    "titulo": "Pago aprobado en PayPal sin volver a la aplicación",
+    "fecha": "2026-11-05T05:32:13.952Z",
+    "esperado": "Hay reserva o reembolso; nunca un cobro sin boleto",
+    "obtenido": "Antes: PayPal APPROVED, capturas 0, reservas 0 (no hubo cobro) · conciliación HTTP 200 · después: PayPal COMPLETED, reservas 1",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "Se aprobó el pago con la sesión de TuristiQ cerrada, de modo que el retorno no confirmó nada (equivale a cerrar el navegador). Con intent CAPTURE, PayPal no cobra hasta la captura. La conciliación también corre sola cada PAYPAL_CONCILIAR_MIN minutos (5 por defecto; se subió durante las pruebas para controlar el momento).",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/paypal/conciliar",
+      "autorizacion": "Bearer <token clienteA>"
+    },
+    "respuesta": {
+      "cuerpo": "{\n  \"orden_antes\": {\n    \"id\": \"1AR37658LA940594G\",\n    \"status\": \"APPROVED\",\n    \"amount\": {\n      \"currency_code\": \"USD\",\n      \"value\": \"34.50\",\n      \"breakdown\": {}\n    },\n    \"captures\": [],\n    \"refunds\": []\n  },\n  \"fila_antes\": [\n    {\n      \"idorden\": \"1AR37658LA940594G\",\n      \"idcliente\": 13,\n      \"idtour\": 10,\n      \"cantidad_cupos\": 1,\n      \"total\": \"34.50\",\n      \"moneda\": \"USD\",\n      \"estado\": \"CREADA\",\n      \"idcaptura\": null,\n      \"idreserva\": null,\n      \"codigo_qr\": null,\n      \"detalle\": null\n    }\n  ],\n  \"reservas_antes\": [],\n  \"conciliacion\": {\n    \"ok\": true,\n    \"revisadas\": 7,\n    \"resultados\": [\n      {\n        \"idorden\": \"9W9445620K194084V\",\n        \"status\": 400,\n        \"ok\": false,\n        \"error\": \"El pago no ha sido aprobado en PayPal.\",\n        \"estado_paypal\": \"PAYER_ACTION_REQUIRED\"\n      },\n      {\n        \"idorden\": \"03908960T6925935H\",\n        \"status\": 400,\n        \"ok\": false,\n        \"error\": \"El pago no ha sido aprobado en PayPal.\",\n        \"estado_paypal\": \"PAYER_ACTION_REQUIRED\"\n      },\n      {\n        \"idorden\": \"1U711263BC5095623\",\n        \"status\": 400,\n        \"ok\": false,\n        \"error\": \"El pago no ha sido aprobado en PayPal.\",\n        \"estado_paypal\": \"PAYER_ACTION_REQUIRED\"\n      },\n      {\n        \"idorden\": \"1FX31525V8114394C\",\n        \"status\": 400,\n        \"ok\": false,\n        \"error\": \"El pago no ha sido aprobado en PayPal.\",\n        \"estado_paypal\": \"PAYER_ACTION_REQUIRED\"\n      },\n      {\n        \"idorden\": \"1AR37658LA940594G\",\n        \"status\": 200,\n        \"ok\": true,\n        \"mensaje\": \"Pago con PayPal verificado y reserva registrada correctamente.\",\n        \"codigo_qr\": \"QR-7B5FC3AE2293\",\n        \"idreserva\": 24,\n        \"monto\": \"34.50\",\n        \"moneda\": \"USD\"\n      },\n      {\n        \"idorden\": \"42X812293J567751X\",\n        \"status\": 200,\n        \"ok\": true,\n        \"mensaje\": \"Pago con PayPal verificado y reserva registrada correctamente.\",\n        \"codigo_qr\": \"QR-1155EA68B66B\",\n        \"idreserva\": 25,\n        \"monto\": \"34.50\",\n        \"moneda\": \"USD\"\n      },\n      {\n        \"idorden\": \"9BV21966VV0350023\",\n        \"status\": 409,\n        \"ok\": false,\n        \"error\": \"El tour se quedó sin \n… (recortado)"
+    }
+  },
+  {
+    "id": "NP-07-I1",
+    "nivel": "Sistema",
+    "tecnica": "Concurrencia entre pasarelas",
+    "req": "RF-20, DEF-01",
+    "titulo": "Última plaza: un cliente paga con Stripe y otro con PayPal (primer intento)",
+    "fecha": "2026-11-05T05:32:17.075Z",
+    "esperado": "Una sola reserva y cupos_disponibles nunca negativo",
+    "obtenido": "a) Stripe primero: Stripe 200, PayPal 200 (reembolso), cupos 0→-1→-1 · b) PayPal primero: PayPal 409, Stripe 200, cupos 1→1→0",
+    "veredicto": "Inválido (repetir)",
+    "defecto": "— (diseño de la prueba)",
+    "nota": "Intento inválido: la conciliación de NP-09 (POST /pagos/paypal/conciliar con el token del cliente A) procesó todas las órdenes pendientes del cliente A, incluidas las dos de NP-07, antes de esta prueba. Capturó NP-07a (cupos 1→0) y reembolsó NP-07b por falta de cupos. Por eso las condiciones de partida no fueron las del diseño. Se repite como NP-07 con órdenes nuevas. Dato colateral observado: la confirmación de Stripe dejó el tour en −1 (DEF-01 en el camino de Stripe).",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/confirmar (clienteB) y http://127.0.0.1:3000/api/pagos/paypal/capturar (clienteA)",
+      "body": "tour QA con 1 cupo"
+    },
+    "respuesta": {
+      "cuerpo": "{\n  \"a\": {\n    \"stripe\": {\n      \"ok\": true,\n      \"mensaje\": \"Pago verificado y reserva registrada correctamente.\",\n      \"codigo_qr\": \"QR-9C5F079C9A4C\"\n    },\n    \"paypal\": {\n      \"ok\": true,\n      \"mensaje\": \"Esta reserva ya había sido registrada previamente.\",\n      \"codigo_qr\": \"QR-1155EA68B66B\"\n    },\n    \"orden_paypal\": {\n      \"id\": \"42X812293J567751X\",\n      \"status\": \"COMPLETED\",\n      \"amount\": {\n        \"currency_code\": \"USD\",\n        \"value\": \"34.50\",\n        \"breakdown\": {}\n      },\n      \"captures\": [\n        {\n          \"id\": \"50P38922U72547033\",\n          \"status\": \"COMPLETED\",\n          \"amount\": {\n            \"currency_code\": \"USD\",\n            \"value\": \"34.50\"\n          }\n        }\n      ],\n      \"refunds\": []\n    },\n    \"cupos\": [\n      0,\n      -1,\n      -1\n    ]\n  },\n  \"b\": {\n    \"paypal\": {\n      \"ok\": false,\n      \"error\": \"Este pago fue reembolsado.\",\n      \"detalle\": \"Sin cupos al confirmar (quedan 0)\"\n    },\n    \"stripe\": {\n      \"ok\": true,\n      \"mensaje\": \"Pago verificado y reserva registrada correctamente.\",\n      \"codigo_qr\": \"QR-8270278F2094\"\n    },\n    \"cupos\": [\n      1,\n      1,\n      0\n    ]\n  },\n  \"reservas_del_tour\": [\n    {\n      \"idreserva\": 25,\n      \"idcliente\": 13,\n      \"cantidad_cupos\": 1,\n      \"pasarela\": \"paypal\",\n      \"referencia_pago\": \"42X812293J567751X\",\n      \"codigo_qr\": \"QR-1155EA68B66B\"\n    },\n    {\n      \"idreserva\": 26,\n      \"idcliente\": 14,\n      \"cantidad_cupos\": 1,\n      \"pasarela\": \"stripe\",\n      \"referencia_pago\": null,\n      \"codigo_qr\": \"QR-9C5F079C9A4C\"\n    },\n    {\n      \"idreserva\": 27,\n      \"idcliente\": 14,\n      \"cantidad_cupos\": 1,\n      \"pasarela\": \"stripe\",\n      \"referencia_pago\": null,\n      \"codigo_qr\": \"QR-8270278F2094\"\n    }\n  ]\n}"
+    }
+  },
+  {
+    "id": "NP-07",
+    "nivel": "Sistema",
+    "tecnica": "Concurrencia entre pasarelas",
+    "req": "RF-20, DEF-01",
+    "titulo": "Última plaza: un cliente paga con Stripe y otro con PayPal",
+    "fecha": "2026-11-05T05:35:16.251Z",
+    "esperado": "Una sola reserva y cupos_disponibles nunca negativo",
+    "obtenido": "a) Stripe primero: Stripe 200, PayPal 409 (reembolso), cupos 1→0→0 · b) PayPal primero: PayPal 200, Stripe 200, cupos 1→0→-1",
+    "veredicto": "No conforme",
+    "defecto": "DEF-01",
+    "nota": "El camino de PayPal bloquea el tour y reembolsa si ya no hay cupo. El camino de Stripe no se modificó (fuera del alcance de SC-01) y conserva DEF-01: si confirma después, deja el cupo en negativo.",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/confirmar (clienteB) y http://127.0.0.1:3000/api/pagos/paypal/capturar (clienteA)",
+      "body": "tour QA con 1 cupo"
+    },
+    "respuesta": {
+      "cuerpo": "{\n  \"a\": {\n    \"stripe\": {\n      \"ok\": true,\n      \"mensaje\": \"Pago verificado y reserva registrada correctamente.\",\n      \"codigo_qr\": \"QR-02D6D148D5A4\"\n    },\n    \"paypal\": {\n      \"ok\": false,\n      \"error\": \"El tour se quedó sin cupos; el pago fue reembolsado.\"\n    },\n    \"orden_paypal\": {\n      \"id\": \"3LS75980JT050604B\",\n      \"status\": \"COMPLETED\",\n      \"amount\": {\n        \"currency_code\": \"USD\",\n        \"value\": \"34.50\",\n        \"breakdown\": {}\n      },\n      \"captures\": [\n        {\n          \"id\": \"44806776VC120833U\",\n          \"status\": \"REFUNDED\",\n          \"amount\": {\n            \"currency_code\": \"USD\",\n            \"value\": \"34.50\"\n          }\n        }\n      ],\n      \"refunds\": [\n        {\n          \"id\": \"10746910WD2950010\",\n          \"status\": \"COMPLETED\",\n          \"amount\": {\n            \"currency_code\": \"USD\",\n            \"value\": \"34.50\"\n          }\n        }\n      ]\n    },\n    \"cupos\": [\n      1,\n      0,\n      0\n    ]\n  },\n  \"b\": {\n    \"paypal\": {\n      \"ok\": true,\n      \"mensaje\": \"Pago con PayPal verificado y reserva registrada correctamente.\",\n      \"codigo_qr\": \"QR-E152566EEC16\",\n      \"idreserva\": 29,\n      \"monto\": \"34.50\",\n      \"moneda\": \"USD\"\n    },\n    \"stripe\": {\n      \"ok\": true,\n      \"mensaje\": \"Pago verificado y reserva registrada correctamente.\",\n      \"codigo_qr\": \"QR-667C1D7F5FA9\"\n    },\n    \"cupos\": [\n      1,\n      0,\n      -1\n    ]\n  },\n  \"reservas_del_tour\": [\n    {\n      \"idreserva\": 28,\n      \"idcliente\": 14,\n      \"cantidad_cupos\": 1,\n      \"pasarela\": \"stripe\",\n      \"referencia_pago\": null,\n      \"codigo_qr\": \"QR-02D6D148D5A4\"\n    },\n    {\n      \"idreserva\": 29,\n      \"idcliente\": 13,\n      \"cantidad_cupos\": 1,\n      \"pasarela\": \"paypal\",\n      \"referencia_pago\": \"07C07134U9733992W\",\n      \"codigo_qr\": \"QR-E152566EEC16\"\n    },\n    {\n      \"idreserva\": 30,\n      \"idcliente\": 14,\n      \"cantidad_cupos\": 1,\n      \"pasarela\": \"stripe\",\n      \"referencia_pago\": null,\n      \"codigo_qr\": \"QR-667C1D7F5FA9\"\n    }\n  ]\n}"
+    }
+  },
+  {
+    "id": "NP-03",
+    "nivel": "Sistema",
+    "tecnica": "Funcional (interfaz)",
+    "req": "RF-38, RF-05, RF-03",
+    "titulo": "Capturar una orden aprobada (flujo completo por la interfaz)",
+    "fecha": "2026-11-05T05:39:01.793Z",
+    "esperado": "200 con código QR (QR- más 12 hexadecimales) y una fila nueva en reserva",
+    "obtenido": "Reserva 31 · QR-1927374AB6D1 · pasarela paypal · PayPal COMPLETED 34.50 USD",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "Capturas EV-SC01-UI-01 a UI-04.",
+    "peticion": {
+      "metodo": "Interfaz",
+      "url": "Detalle del tour → «Pagar con PayPal» → PayPal sandbox → /pago-reserva → POST /api/pagos/paypal/capturar"
+    },
+    "respuesta": {
+      "cuerpo": "{\n  \"reserva\": {\n    \"idreserva\": 31,\n    \"idcliente\": 13,\n    \"cantidad_cupos\": 1,\n    \"total_pago\": \"34.50\",\n    \"estado\": \"Pagado\",\n    \"codigo_qr\": \"QR-1927374AB6D1\",\n    \"pasarela\": \"paypal\",\n    \"referencia_pago\": \"43M54044MP925740D\",\n    \"fecha_reserva\": \"2026-11-05T05:36:36.363Z\"\n  },\n  \"fila_pago_paypal\": [\n    {\n      \"idorden\": \"43M54044MP925740D\",\n      \"idcliente\": 13,\n      \"idtour\": 10,\n      \"cantidad_cupos\": 1,\n      \"total\": \"34.50\",\n      \"moneda\": \"USD\",\n      \"estado\": \"CAPTURADA\",\n      \"idcaptura\": \"59R40488V9020041W\",\n      \"idreserva\": 31,\n      \"codigo_qr\": \"QR-1927374AB6D1\",\n      \"detalle\": null\n    }\n  ],\n  \"orden_en_paypal\": {\n    \"id\": \"43M54044MP925740D\",\n    \"status\": \"COMPLETED\",\n    \"amount\": {\n      \"currency_code\": \"USD\",\n      \"value\": \"34.50\",\n      \"breakdown\": {}\n    },\n    \"captures\": [\n      {\n        \"id\": \"59R40488V9020041W\",\n        \"status\": \"COMPLETED\",\n        \"amount\": {\n          \"currency_code\": \"USD\",\n          \"value\": \"34.50\"\n        }\n      }\n    ],\n    \"refunds\": []\n  }\n}"
+    }
+  },
+  {
+    "id": "NP-10",
+    "nivel": "Integración",
+    "tecnica": "Regresión",
+    "req": "RF-08, RF-30, DEF-05 a DEF-07",
+    "titulo": "Check-in de un QR pagado por PayPal frente a uno pagado por Stripe",
+    "fecha": "2026-11-05T05:39:01.837Z",
+    "esperado": "Las mismas reglas que con un QR pagado por Stripe",
+    "obtenido": "PayPal: 200 → 400 · Stripe: 200 → 400",
+    "veredicto": "Conforme",
+    "defecto": "DEF-05 (sigue abierto en ambas pasarelas)",
+    "nota": "El QR de PayPal se comporta igual que el de Stripe. Las reglas en sí siguen con DEF-05 (otra agencia puede validar), igual que en CP-35; el cambio no las empeora ni las corrige.",
+    "peticion": {
+      "metodo": "PUT ×4",
+      "url": "http://127.0.0.1:3000/api/verificador/reservas/checkin-qr",
+      "body": {
+        "qr_paypal": "QR-1927374AB6D1",
+        "qr_stripe": "QR-A8129722AFCB"
+      }
+    },
+    "respuesta": {
+      "cuerpo": "{\n  \"paypal\": [\n    {\n      \"paso\": \"Verificador de otra agencia\",\n      \"status\": 200,\n      \"body\": {\n        \"ok\": true,\n        \"mensaje\": \"Check-in realizado con éxito.\",\n        \"idreserva\": 31\n      }\n    },\n    {\n      \"paso\": \"Verificador de la agencia, segunda lectura\",\n      \"status\": 400,\n      \"body\": {\n        \"error\": \"Este código QR ya fue utilizado anteriormente.\"\n      }\n    }\n  ],\n  \"stripe\": [\n    {\n      \"paso\": \"Verificador de otra agencia\",\n      \"status\": 200,\n      \"body\": {\n        \"ok\": true,\n        \"mensaje\": \"Check-in realizado con éxito.\",\n        \"idreserva\": 32\n      }\n    },\n    {\n      \"paso\": \"Verificador de la agencia, segunda lectura\",\n      \"status\": 400,\n      \"body\": {\n        \"error\": \"Este código QR ya fue utilizado anteriormente.\"\n      }\n    }\n  ]\n}"
+    }
+  },
+  {
+    "id": "NP-12",
+    "nivel": "Sistema",
+    "tecnica": "Regresión (interfaz)",
+    "req": "RF-04, RIE-16",
+    "titulo": "Flujo completo con Stripe después del cambio y pasarela de cada reserva",
+    "fecha": "2026-11-05T05:39:01.893Z",
+    "esperado": "Stripe funciona igual y cada reserva indica su pasarela",
+    "obtenido": "Reserva Stripe 32 (QR-A8129722AFCB) · 7 reservas QA, todas con pasarela · «Mis reservas» devuelve la pasarela",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "Capturas EV-SC01-UI-06 a UI-08.",
+    "peticion": {
+      "metodo": "Interfaz + GET",
+      "url": "Detalle del tour → «Pagar con tarjeta (Stripe)» → checkout.stripe.com → /pago-reserva · GET http://127.0.0.1:3000/api/reservas/cliente/14"
+    },
+    "respuesta": {
+      "cuerpo": "{\n  \"reserva_stripe\": {\n    \"idreserva\": 32,\n    \"idcliente\": 14,\n    \"cantidad_cupos\": 1,\n    \"total_pago\": \"34.50\",\n    \"estado\": \"Pagado\",\n    \"codigo_qr\": \"QR-A8129722AFCB\",\n    \"pasarela\": \"stripe\",\n    \"referencia_pago\": null,\n    \"fecha_reserva\": \"2026-11-05T05:38:30.041Z\"\n  },\n  \"reservas_qa_con_pasarela\": [\n    {\n      \"idreserva\": 23,\n      \"tour\": \"QA SC-01 Tour PayPal\",\n      \"pasarela\": \"paypal\",\n      \"referencia_pago\": \"50X49178TG5561223\",\n      \"codigo_qr\": \"QR-30B36A9BC810\",\n      \"total_pago\": \"69.00\"\n    },\n    {\n      \"idreserva\": 24,\n      \"tour\": \"QA SC-01 Tour PayPal\",\n      \"pasarela\": \"paypal\",\n      \"referencia_pago\": \"1AR37658LA940594G\",\n      \"codigo_qr\": \"QR-7B5FC3AE2293\",\n      \"total_pago\": \"34.50\"\n    },\n    {\n      \"idreserva\": 28,\n      \"tour\": \"QA SC-01 Último cupo (repetición)\",\n      \"pasarela\": \"stripe\",\n      \"referencia_pago\": null,\n      \"codigo_qr\": \"QR-02D6D148D5A4\",\n      \"total_pago\": \"34.50\"\n    },\n    {\n      \"idreserva\": 29,\n      \"tour\": \"QA SC-01 Último cupo (repetición)\",\n      \"pasarela\": \"paypal\",\n      \"referencia_pago\": \"07C07134U9733992W\",\n      \"codigo_qr\": \"QR-E152566EEC16\",\n      \"total_pago\": \"34.50\"\n    },\n    {\n      \"idreserva\": 30,\n      \"tour\": \"QA SC-01 Último cupo (repetición)\",\n      \"pasarela\": \"stripe\",\n      \"referencia_pago\": null,\n      \"codigo_qr\": \"QR-667C1D7F5FA9\",\n      \"total_pago\": \"34.50\"\n    },\n    {\n      \"idreserva\": 31,\n      \"tour\": \"QA SC-01 Tour PayPal\",\n      \"pasarela\": \"paypal\",\n      \"referencia_pago\": \"43M54044MP925740D\",\n      \"codigo_qr\": \"QR-1927374AB6D1\",\n      \"total_pago\": \"34.50\"\n    },\n    {\n      \"idreserva\": 32,\n      \"tour\": \"QA SC-01 Tour PayPal\",\n      \"pasarela\": \"stripe\",\n      \"referencia_pago\": null,\n      \"codigo_qr\": \"QR-A8129722AFCB\",\n      \"total_pago\": \"34.50\"\n    }\n  ],\n  \"mis_reservas_cliente_B\": [\n    {\n      \"idreserva\": 27,\n      \"idtour\": 11,\n      \"cantidad_cupos\": 1,\n      \"total_pago\": \"34.50\",\n      \"estado\": \"Pagado\",\n      \"codigo_qr\": \"QR-8270278F2094\",\n      \"fecha_reserva\": \"2026-11-05T05:32:16.687Z\",\n      \"idcliente\": 14,\n      \"nombre_tour\": \"QA SC-01 Último cupo\",\n      \"pasarela\": \"stripe\"\n    },\n    {\n      \"idreserva\": 26,\n     \n… (recortado)"
+    }
+  },
+  {
+    "id": "NP-CARGA",
+    "nivel": "Sistema",
+    "tecnica": "Rendimiento",
+    "req": "RNF-02",
+    "titulo": "Crear órdenes de PayPal con 10 y 50 usuarios concurrentes",
+    "fecha": "2026-11-05T05:39:05.153Z",
+    "esperado": "0 % de errores; tiempos registrados como línea base del flujo nuevo",
+    "obtenido": "10 usuarios: p95 1326.8 ms, errores 0 % · 50 usuarios: p95 1458.6 ms, errores 0 %",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "Incluye la llamada a la API sandbox de PayPal. Complementa EV-F7-CARGA (catálogo e inicio de sesión).",
+    "peticion": {
+      "metodo": "POST concurrente",
+      "url": "http://127.0.0.1:3000/api/pagos/paypal/crear-orden",
+      "body": "1 cupo del tour QA"
+    },
+    "respuesta": {
+      "cuerpo": "[\n  {\n    \"usuarios_concurrentes\": 10,\n    \"operacion\": \"POST /pagos/paypal/crear-orden\",\n    \"peticiones\": 10,\n    \"p50_ms\": 1219.6,\n    \"p95_ms\": 1326.8,\n    \"max_ms\": 1326.8,\n    \"tasa_error_pct\": 0,\n    \"peticiones_por_segundo\": 7.5\n  },\n  {\n    \"usuarios_concurrentes\": 50,\n    \"operacion\": \"POST /pagos/paypal/crear-orden\",\n    \"peticiones\": 50,\n    \"p50_ms\": 1272.3,\n    \"p95_ms\": 1458.6,\n    \"max_ms\": 1920.8,\n    \"tasa_error_pct\": 0,\n    \"peticiones_por_segundo\": 25.9\n  }\n]"
+    }
+  }
+]

@@ -1,0 +1,66 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Código SC-01</title><style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f4f6f8;color:#1d2433}
+.hoja{max-width:980px;margin:18px auto;background:#fff;border:1px solid #d9dee5;border-radius:8px;overflow:hidden}
+header{padding:14px 20px;background:#003087;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{font-size:19px;margin:0} header span{font-size:12px;opacity:.85}
+.v{padding:4px 12px;border-radius:14px;font-weight:700;font-size:13px;white-space:nowrap}
+.ok{background:#d8f3e0;color:#146c2e}.nok{background:#fde2e1;color:#a4161a}.inv{background:#fff1c2;color:#7a5200}
+table{border-collapse:collapse;width:100%;font-size:13px} td,th{border-bottom:1px solid #e6e9ee;padding:7px 12px;text-align:left;vertical-align:top}
+th{width:170px;background:#f7f9fb;color:#4a5568;font-weight:600}
+pre{margin:0;background:#0f1724;color:#d6e2f0;padding:10px 12px;border-radius:6px;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:430px;overflow:hidden}
+.add{color:#7ee787}.del{color:#ff7b72}.hunk{color:#79c0ff}
+footer{font-size:11px;color:#6b7280;padding:8px 20px;border-top:1px solid #e6e9ee}
+h2{font-size:15px;margin:16px 20px 6px}
+</style><style>.hoja{max-width:1100px}</style></head><body><div class="hoja">
+<header><div><h1>EV-SC01-CODIGO · Cambios en el código de TuristiQ</h1><span>Comparación con la copia «antes» guardada en 03_cambio_SC-01/antes</span></div></header>
+<table><tr><th style="width:auto">Archivo</th><th style="width:auto">Tipo</th><th style="width:auto">Tamaño del cambio</th></tr><tr><td>backend/migraciones/SC-01_paypal.sql</td><td>Nuevo</td><td>46 líneas de código</td></tr><tr><td>backend/src/services/paypal.service.js</td><td>Nuevo</td><td>80 líneas de código</td></tr><tr><td>backend/src/repositories/pago/paypal.repository.js</td><td>Nuevo</td><td>77 líneas de código</td></tr><tr><td>backend/src/controllers/pago/paypal.controller.js</td><td>Nuevo</td><td>206 líneas de código</td></tr><tr><td>backend/.env.example</td><td>Nuevo</td><td>18 líneas de código</td></tr><tr><td>backend/src/routes/pago/pago.routes.js</td><td>Modificado</td><td>+23 / −0</td></tr><tr><td>backend/src/app.js</td><td>Modificado</td><td>+20 / −1</td></tr><tr><td>src/app/components/detalle-tour/detalle-tour.html</td><td>Modificado</td><td>+7 / −2</td></tr><tr><td>src/app/components/detalle-tour/detalle-tour.ts</td><td>Modificado</td><td>+6 / −2</td></tr><tr><td>src/app/components/pago-reserva/pago-reserva.ts</td><td>Modificado</td><td>+26 / −8</td></tr><tr><td>src/app/components/pago-reserva/pago-reserva.html</td><td>Modificado</td><td>+2 / −0</td></tr><tr><td>src/app/components/mis-reservas/mis-reservas.html</td><td>Modificado</td><td>+4 / −0</td></tr><tr><td>.gitignore</td><td>Modificado</td><td>+4 / −0</td></tr>
+<tr><td><b>Total</b></td><td></td><td><b>409 líneas nuevas en 4 archivos de código · +92 / −13 en 8 archivos existentes</b></td></tr></table>
+<h2>Rutas nuevas (pago.routes.js)</h2><div style="padding:0 20px 8px"><pre><span class="del">--- antes/backend/src/routes/pago/pago.routes.js</span>
+<span class="add">+++ después/backend/src/routes/pago/pago.routes.js</span>
+<span class="hunk">@@ -2,2 +2,8 @@ import { Router } from 'express';</span>
+ import { crearCheckoutSession, confirmarPago } from '../../controllers/pago/pago.controller.js';
+<span class="add">+import {</span>
+<span class="add">+  estadoPaypal,</span>
+<span class="add">+  crearOrdenPaypal,</span>
+<span class="add">+  capturarOrdenPaypal,</span>
+<span class="add">+  conciliarPaypal,</span>
+<span class="add">+} from '../../controllers/pago/paypal.controller.js';</span>
+ import { verificarToken, autorizarRoles, verificarPropioIdBody } from '../../middleware/auth.middleware.js';
+<span class="hunk">@@ -15,2 +21,19 @@ router.post('/pagos/confirmar', verificarToken, autorizarRoles('cliente'), confi</span>
+ 
+<span class="add">+// SC-01 / RF-38: Pago con PayPal</span>
+<span class="add">+router.get('/pagos/paypal/estado', estadoPaypal);</span>
+<span class="add">+router.post(</span>
+<span class="add">+  '/pagos/paypal/crear-orden',</span>
+<span class="add">+  verificarToken,</span>
+<span class="add">+  autorizarRoles('cliente'),</span>
+<span class="add">+  verificarPropioIdBody('idcliente'),</span>
+<span class="add">+  crearOrdenPaypal</span>
+<span class="add">+);</span>
+<span class="add">+router.post('/pagos/paypal/capturar', verificarToken, autorizarRoles('cliente'), capturarOrdenPaypal);</span>
+<span class="add">+router.post(</span>
+<span class="add">+  '/pagos/paypal/conciliar',</span>
+<span class="add">+  verificarToken,</span>
+<span class="add">+  autorizarRoles('cliente', 'superadmin'),</span>
+<span class="add">+  conciliarPaypal</span>
+<span class="add">+);</span>
+<span class="add">+</span>
+ export default router;
+</pre></div>
+<h2>Botón «Pagar con PayPal» (detalle-tour.html)</h2><div style="padding:0 20px 14px"><pre><span class="del">--- antes/src/app/components/detalle-tour/detalle-tour.html</span>
+<span class="add">+++ después/src/app/components/detalle-tour/detalle-tour.html</span>
+<span class="hunk">@@ -204,5 +204,10 @@</span>
+         } @else if (tour.cupos_disponibles &gt; 0) {
+<span class="del">-        &lt;button class="btn btn-success w-100 rounded-pill py-2 fw-bold" (click)="comprarTour()"</span>
+<span class="add">+        &lt;p class="small text-muted text-center mb-2"&gt;Elige cómo pagar:&lt;/p&gt;</span>
+<span class="add">+        &lt;button class="btn btn-success w-100 rounded-pill py-2 fw-bold mb-2" (click)="comprarTour('stripe')"</span>
+           style="background-color: #bbf7d0; border: none; color: #166534;"&gt;
+<span class="del">-          Comprar</span>
+<span class="add">+          &lt;i class="bi bi-credit-card me-1"&gt;&lt;/i&gt; Pagar con tarjeta (Stripe)</span>
+<span class="add">+        &lt;/button&gt;</span>
+<span class="add">+        &lt;button class="btn w-100 rounded-pill py-2 fw-bold" (click)="comprarTour('paypal')"</span>
+<span class="add">+          style="background-color: #ffc439; border: none; color: #003087;"&gt;</span>
+<span class="add">+          &lt;i class="bi bi-paypal me-1"&gt;&lt;/i&gt; Pagar con PayPal</span>
+         &lt;/button&gt;
+</pre></div>
+<footer>Generado por 00_scripts/reporte_np_html.mjs · el flujo de Stripe (pago.controller.js) no se modificó</footer></div></body></html>
