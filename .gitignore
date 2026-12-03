@@ -46,3 +46,8 @@ Thumbs.db
 # Secretos (SC-01 / RIE-15 / DEF-08): nunca versionar credenciales
 .env
 backend/.env
+
+# Gestión de configuración (TQ-PGC): no se versionan datos de operación ni archivos regenerables
+node_modules/
+backend/uploads/
+.angular/

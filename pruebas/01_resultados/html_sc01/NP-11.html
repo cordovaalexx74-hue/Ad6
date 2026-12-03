@@ -1,0 +1,37 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>NP-11</title><style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f4f6f8;color:#1d2433}
+.hoja{max-width:980px;margin:18px auto;background:#fff;border:1px solid #d9dee5;border-radius:8px;overflow:hidden}
+header{padding:14px 20px;background:#003087;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{font-size:19px;margin:0} header span{font-size:12px;opacity:.85}
+.v{padding:4px 12px;border-radius:14px;font-weight:700;font-size:13px;white-space:nowrap}
+.ok{background:#d8f3e0;color:#146c2e}.nok{background:#fde2e1;color:#a4161a}.inv{background:#fff1c2;color:#7a5200}
+table{border-collapse:collapse;width:100%;font-size:13px} td,th{border-bottom:1px solid #e6e9ee;padding:7px 12px;text-align:left;vertical-align:top}
+th{width:170px;background:#f7f9fb;color:#4a5568;font-weight:600}
+pre{margin:0;background:#0f1724;color:#d6e2f0;padding:10px 12px;border-radius:6px;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:430px;overflow:hidden}
+.add{color:#7ee787}.del{color:#ff7b72}.hunk{color:#79c0ff}
+footer{font-size:11px;color:#6b7280;padding:8px 20px;border-top:1px solid #e6e9ee}
+h2{font-size:15px;margin:16px 20px 6px}
+</style><style>.hoja{max-width:980px}</style></head><body><div class="hoja">
+<header><div><h1>EV-SC01-NP-11 · Credenciales de PayPal fuera del repositorio y de las respuestas; modo de pruebas</h1><span>TuristiQ · Solicitud de cambio SC-01 (PayPal, modo sandbox) · ejecución 5/11/2026, 12:10:56 a. m.</span></div>
+<span class="v ok">Conforme</span></header>
+<table>
+<tr><th>Requisito o riesgo</th><td>RIE-15, RNF-01, DEF-08</td></tr>
+<tr><th>Nivel · técnica</th><td>Sistema · Inspección y seguridad</td></tr>
+<tr><th>Petición</th><td><pre>Inspección + GET git ls-files · git check-ignore · búsqueda del secreto en C:\Users\ALEX CORDOVA\OneDrive\Desktop\Proyecto tuor\TuristiQ · http://127.0.0.1:3000/api/pagos/paypal/estado</pre></td></tr>
+<tr><th>Resultado esperado</th><td>Sin secretos expuestos y sin mezcla de modos</td></tr>
+<tr><th>Resultado obtenido</th><td><b>.env rastreado por git: no · archivos con el secreto: 0 · secreto o Client ID en respuestas: no · modo: sandbox</b></td></tr>
+<tr><th>Respuesta y datos</th><td><pre>{
+  "archivos_env_rastreados": [],
+  "regla_gitignore": ".gitignore:48:backend/.env\tbackend/.env",
+  "archivos_con_el_secreto": [],
+  "secreto_en_respuestas_api": false,
+  "estado_paypal": {
+    "ok": true,
+    "configurado": true,
+    "modo": "sandbox"
+  },
+  "PAYPAL_API_BASE": "https://api-m.sandbox.paypal.com"
+}</pre></td></tr>
+<tr><th>Defecto vinculado</th><td>—</td></tr>
+<tr><th>Nota</th><td>El secreto no se imprime; solo se busca. .env.example documenta las variables sin valores.</td></tr>
+</table><footer>Generado por 00_scripts/np_pruebas.mjs · resultado completo en 01_resultados/np_resultados.json</footer></div></body></html>

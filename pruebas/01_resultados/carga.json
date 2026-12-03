@@ -1,0 +1,90 @@
+{
+  "fecha": "2026-10-30T01:55:31.512Z",
+  "entorno": "Local: Node.js + Express 5 + PostgreSQL, un solo equipo",
+  "escenarios": [
+    {
+      "operacion": "GET /api/tours (catálogo)",
+      "usuarios_concurrentes": 10,
+      "peticiones": 300,
+      "p50_ms": 13,
+      "p95_ms": 52,
+      "max_ms": 350,
+      "errores": 0,
+      "tipos_de_error": {},
+      "tasa_error_pct": 0,
+      "peticiones_por_segundo": 406.2,
+      "criterio": "p95 ≤ 2000 ms y errores ≤ 1 %",
+      "veredicto": "Conforme"
+    },
+    {
+      "operacion": "GET /api/tours/4 (detalle)",
+      "usuarios_concurrentes": 10,
+      "peticiones": 300,
+      "p50_ms": 16,
+      "p95_ms": 26,
+      "max_ms": 35,
+      "errores": 0,
+      "tipos_de_error": {},
+      "tasa_error_pct": 0,
+      "peticiones_por_segundo": 595,
+      "criterio": "p95 ≤ 2000 ms y errores ≤ 1 %",
+      "veredicto": "Conforme"
+    },
+    {
+      "operacion": "POST /api/login (bcrypt)",
+      "usuarios_concurrentes": 10,
+      "peticiones": 300,
+      "p50_ms": 307,
+      "p95_ms": 383,
+      "max_ms": 527,
+      "errores": 0,
+      "tipos_de_error": {},
+      "tasa_error_pct": 0,
+      "peticiones_por_segundo": 31.5,
+      "criterio": "p95 ≤ 2000 ms y errores ≤ 1 %",
+      "veredicto": "Conforme"
+    },
+    {
+      "operacion": "GET /api/tours (catálogo)",
+      "usuarios_concurrentes": 50,
+      "peticiones": 300,
+      "p50_ms": 66,
+      "p95_ms": 76,
+      "max_ms": 90,
+      "errores": 0,
+      "tipos_de_error": {},
+      "tasa_error_pct": 0,
+      "peticiones_por_segundo": 713.1,
+      "criterio": "p95 ≤ 3000 ms y errores ≤ 1 %",
+      "veredicto": "Conforme"
+    },
+    {
+      "operacion": "GET /api/tours/4 (detalle)",
+      "usuarios_concurrentes": 50,
+      "peticiones": 300,
+      "p50_ms": 61,
+      "p95_ms": 93,
+      "max_ms": 95,
+      "errores": 0,
+      "tipos_de_error": {},
+      "tasa_error_pct": 0,
+      "peticiones_por_segundo": 766.8,
+      "criterio": "p95 ≤ 3000 ms y errores ≤ 1 %",
+      "veredicto": "Conforme"
+    },
+    {
+      "operacion": "POST /api/login (bcrypt)",
+      "usuarios_concurrentes": 50,
+      "peticiones": 300,
+      "p50_ms": 1273,
+      "p95_ms": 1617,
+      "max_ms": 1896,
+      "errores": 0,
+      "tipos_de_error": {},
+      "tasa_error_pct": 0,
+      "peticiones_por_segundo": 36.9,
+      "criterio": "p95 ≤ 3000 ms y errores ≤ 1 %",
+      "veredicto": "Conforme"
+    }
+  ]
+}

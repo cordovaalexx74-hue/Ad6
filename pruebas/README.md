@@ -1,0 +1,26 @@
+# Pruebas de la API de TuristiQ (EC-15)
+
+| Carpeta | Contenido |
+|---|---|
+| `00_scripts/` | Scripts que crean los datos de prueba, ejecutan los casos y generan los reportes |
+| `01_resultados/` | Resultados en JSON y una página HTML por caso |
+| `02_capturas/` | Capturas de cada caso y de la aplicación |
+
+Requisitos: PostgreSQL con la base `touristiq`, el backend en marcha en el puerto 3000 y `backend/.env` completo. Los scripts usan las dependencias del backend, así que no instalan nada.
+
+## Regresión (45 casos)
+
+```bash
+cd pruebas/00_scripts
+node fixtures_crear.mjs     # cuentas QA y reservas de prueba
+node run_pruebas.mjs        # escribe 01_resultados/resultados.json
+node fixtures_limpiar.mjs   # deja la base como estaba
+```
+
+## Pruebas por solicitud de cambio
+
+| Solicitud | Script | Resultado |
+|---|---|---|
+| SC-01 PayPal | `np_pruebas.mjs` (NP-01 a NP-12) | `01_resultados/np_resultados.json` |
+
+Las cuentas de prueba son ficticias y solo existen en el entorno local. La comparación del código antes y después de cada cambio se obtiene con Git, por ejemplo `git diff v1.0.0 v1.1.0`.
