@@ -1,0 +1,180 @@
+/* === Carrusel de recomendados === */
+.tq-carousel {
+  height: 460px;
+}
+
+.tq-slide {
+  position: relative;
+  height: 460px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.tq-slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.tq-slide:hover .tq-slide-img {
+  transform: scale(1.04);
+}
+
+/* Degradado oscuro solo en la parte de abajo, para que el texto siempre se lea */
+.tq-slide-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.15) 45%, rgba(0, 0, 0, 0) 70%);
+  pointer-events: none;
+}
+
+.tq-slide-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2rem 2.25rem;
+  color: #fff;
+}
+
+.tq-slide-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.tq-slide-title {
+  font-weight: 800;
+  font-size: 2rem;
+  margin: 0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.tq-slide-price {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.tq-slide-price small {
+  font-weight: 400;
+  opacity: 0.8;
+  font-size: 0.75rem;
+}
+
+.tq-slide-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: #198754;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  transition:
+    gap 0.2s ease,
+    background 0.2s ease;
+}
+
+.tq-slide:hover .tq-slide-cta {
+  gap: 0.65rem;
+  background: #157347;
+}
+
+.tq-slide-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+}
+
+/* Flechas: circulares, discretas, más visibles al pasar el mouse por el carrusel */
+.tq-arrow {
+  width: 44px;
+  height: 44px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    background 0.2s ease;
+}
+
+.tq-carousel:hover .tq-arrow {
+  opacity: 1;
+}
+
+.tq-arrow:hover {
+  background: #fff;
+}
+
+.tq-arrow-prev {
+  left: 1rem;
+}
+.tq-arrow-next {
+  right: 1rem;
+}
+
+.tq-arrow i {
+  color: #212529;
+  font-size: 1.1rem;
+}
+
+/* Indicadores: barritas en vez de puntos, más al estilo "stories" */
+.tq-dots {
+  bottom: 1rem;
+  gap: 0.4rem;
+}
+
+.tq-dots button {
+  width: 28px !important;
+  height: 4px !important;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.45) !important;
+  border: none !important;
+  opacity: 1 !important;
+  transition: background-color 0.2s ease;
+}
+
+.tq-dots button.active {
+  background-color: #fff !important;
+}
+
+/* Móvil: bajamos un poco la altura para que no domine toda la pantalla */
+@media (max-width: 576px) {
+  .tq-carousel,
+  .tq-slide {
+    height: 340px;
+  }
+  .tq-slide-title {
+    font-size: 1.4rem;
+  }
+  .tq-slide-content {
+    padding: 1.25rem 1.5rem;
+  }
+}
+.tq-ciudad-card {
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.tq-ciudad-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.1) !important;
+}

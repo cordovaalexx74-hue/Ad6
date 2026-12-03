@@ -1,0 +1,82 @@
+<div class="container mt-4 mb-5">
+  <div class="card shadow-sm border-0 p-4">
+    <h2 class="mb-3 text-primary fw-bold">Registrar Nuevo Tour</h2>
+    <p class="text-muted mb-4">Completa los datos necesarios para publicar una nueva experiencia.</p>
+
+    <form [formGroup]="tourForm" (ngSubmit)="registrarTour()">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-semibold">Nombre del Tour</label>
+          <input type="text" class="form-control" formControlName="nombre" placeholder="Ej: Aventura en la cascada">
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-semibold">Ciudad de Destino</label>
+          <select class="form-select" formControlName="iddestino">
+            <option [value]="null" disabled selected>Selecciona una ciudad...</option>
+            @for (destino of destinosList(); track destino.iddestino) {
+              <option [value]="+destino.iddestino">
+                {{ destino.ciudad }} ({{ destino.provincia }})
+              </option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-semibold">Cupos Totales</label>
+          <input type="number" class="form-control" formControlName="cupos_totales" placeholder="25">
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-semibold">Precio ($)</label>
+          <input type="number" step="0.01" class="form-control" formControlName="precio" placeholder="35.00">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12 mb-3">
+          <label class="form-label fw-semibold">Ubicación (Google Maps / Enlace)</label>
+          <input type="text" class="form-control" formControlName="ubicacion_maps" placeholder="https://goo.gl/maps/...">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-semibold">Fecha de Inicio</label>
+          <input type="datetime-local" class="form-control" formControlName="fecha_inicio">
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-semibold">Fecha de Retorno</label>
+          <input type="datetime-local" class="form-control" formControlName="fecha_retorno">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Descripción</label>
+        <textarea class="form-control" formControlName="descripcion" rows="3" placeholder="Detalles del tour..."></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-bold">Imágenes del Tour (Máximo 3)</label>
+        <input #fileInput type="file" (change)="onFileSelected($event)" class="form-control rounded-3" accept="image/*" multiple>
+      </div>
+
+      @if (archivosSeleccionados().length > 0) {
+        <div class="d-flex gap-2 flex-wrap mb-3">
+          @for (archivo of archivosSeleccionados(); track $index) {
+            <div class="position-relative">
+              <span class="badge bg-secondary">{{ archivo.name }}</span>
+              <button type="button" (click)="removerImagen($index, fileInput)" class="btn btn-sm btn-danger rounded-circle ms-1">×</button>
+            </div>
+          }
+        </div>
+      }
+      <div class="d-flex justify-content-end gap-2 mt-4">
+        <button type="submit" class="btn btn-success px-4 fw-semibold">Guardar Tour</button>
+      </div>
+    </form>
+  </div>
+</div>

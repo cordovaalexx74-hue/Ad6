@@ -1,0 +1,110 @@
+<div class="container py-5">
+  <div class="row mb-4 align-items-center">
+    <div class="col-md-8">
+      <div class="p-4 bg-light rounded-4 shadow-sm border-start border-primary border-4">
+        <h1 class="fw-bold text-dark m-0">Mis Tours Registrados</h1>
+        <p class="text-muted m-0 mt-1">Gestiona, revisa y administra las experiencias que has publicado.</p>
+      </div>
+    </div>
+    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+      <a routerLink="/asociado/crear-tour" class="btn btn-success rounded-pill px-4 fw-bold shadow-sm">
+        <i class="bi bi-plus-lg me-2"></i> Nuevo Tour
+      </a>
+    </div>
+  </div>
+
+  @if (errorMensaje()) {
+    <div class="alert alert-danger rounded-4 shadow-sm" role="alert">
+      {{ errorMensaje() }}
+    </div>
+  }
+
+  @if (cargando()) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-success" role="status">
+        <span class="visually-hidden">Cargando tours...</span>
+      </div>
+    </div>
+  } @else {
+    @if (tours().length === 0) {
+      <div class="text-center py-5 bg-white rounded-4 shadow-sm p-5 border">
+        <div class="text-muted fs-1 mb-3"><i class="bi bi-folder-x"></i></div>
+        <h4 class="fw-bold text-dark">No tienes tours registrados</h4>
+        <p class="text-muted">Aún no has creado ninguna experiencia turística. ¡Anímate a publicar la primera!</p>
+        <a routerLink="/asociado/crear-tour" class="btn btn-primary rounded-pill px-4 mt-2 fw-bold">Crear Tour Ahora</a>
+      </div>
+    } @else {
+      <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead class="table-light text-uppercase fs-7 text-muted">
+              <tr>
+                <th class="py-3 ps-4">Tour / Destino</th>
+                <th class="py-3">Estado</th>
+                <th class="py-3">Fechas</th>
+                <th class="py-3 text-center">Cupos</th>
+                <th class="py-3">Precio</th>
+                <th class="py-3 text-end pe-4">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (tour of tours(); track tour.idtour) {
+                <tr>
+                  <td class="ps-4">
+                    <div class="fw-bold text-dark">{{ tour.nombre }}</div>
+                    <div class="small text-muted">
+                      <i class="bi bi-geo-alt-fill text-danger me-1"></i>
+                      {{ tour.destino_ciudad || 'Sin destino' }} - {{ tour.destino_provincia || '' }}
+                    </div>
+                  </td>
+                  <td>
+                    @if (tour.estado?.toLowerCase() === 'suspendido') {
+                      <span class="badge bg-danger text-white px-3 py-2 rounded-pill">Suspendido</span>
+                    } @else {
+                      <span class="badge bg-success text-white px-3 py-2 rounded-pill">Activo</span>
+                    }
+                  </td>
+                  <td>
+                    <div class="small text-dark fw-semibold">
+                      <i class="bi bi-calendar-event me-1 text-success"></i> Inicio: {{ tour.fecha_inicio | date:'dd/MM/yyyy' }}
+                    </div>
+                    <div class="small text-muted">
+                      <i class="bi bi-calendar-check me-1 text-primary"></i> Retorno: {{ tour.fecha_retorno | date:'dd/MM/yyyy' }}
+                    </div>
+                  </td>
+                  <td class="text-center">
+                    <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-bold">
+                      {{ tour.cupos_disponibles }} / {{ tour.cupos_totales }}
+                    </span>
+                  </td>
+                  <td>
+                    <span class="fw-bold text-success fs-6">$ {{ tour.precio }}</span>
+                  </td>
+                  <td class="text-end pe-4">
+                    @if (tour.estado?.toLowerCase() === 'suspendido') {
+                      <button class="btn btn-sm btn-outline-warning rounded-pill px-3 fw-semibold me-1" (click)="abrirModalApelar(tour)">
+                        <i class="bi bi-chat-left-text"></i> Ver Motivo / Apelar
+                      </button>
+                    }
+                    <a [routerLink]="['/asociado/editar-tour', tour.idtour]" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">
+                      <i class="bi bi-pencil-square"></i> Editar
+                    </a>
+                  </td>
+                </tr>
+                @if (tour.estado?.toLowerCase() === 'suspendido' && tour.motivo_suspension) {
+                  <tr>
+                    <td colspan="6" class="bg-light px-4 py-3">
+                      <div class="alert alert-warning mb-0 border-0 shadow-sm">
+                        <strong>Motivo de suspensión por el Superadmin:</strong> {{ tour.motivo_suspension }}
+                      </div>
+                    </td>
+                  </tr>
+                }
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+  }
+</div>

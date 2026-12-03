@@ -1,0 +1,62 @@
+<div class="container my-5">
+
+  <h1 class="text-center fw-bold mb-5" style="letter-spacing: 1px;">TOURS</h1>
+  <div class="mb-5" style="padding-left: 4px;">
+    <div class="dropdown">
+      <button class="btn btn-light border dropdown-toggle rounded-3 text-muted" type="button" data-bs-toggle="dropdown"
+        aria-expanded="false" style="font-size: 0.95rem; background-color: #f1f3f5;">
+        {{ ciudadSeleccionada || 'Selecciona una ciudad' }}
+      </button>
+      <ul class="dropdown-menu shadow-sm border-0 rounded-3">
+        <li>
+          <a class="dropdown-item" href="javascript:void(0)" (click)="seleccionarCiudad('')">Todas las ciudades</a>
+        </li>
+        <li *ngFor="let destino of listaDestinos; let i = index">
+          <a class="dropdown-item" href="javascript:void(0)" (click)="seleccionarCiudad(destino.ciudad)">
+            {{ destino.ciudad }}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4 mb-5" *ngIf="toursFiltrados && toursFiltrados.length > 0">
+    <div class="col" *ngFor="let item of toursFiltrados">
+      <div class="card h-100 border-0 shadow-sm bg-light rounded-4 p-3 d-flex flex-column justify-content-between position-relative">
+        <div *ngIf="item.estado?.toLowerCase() === 'suspendido'" class="position-absolute top-0 end-0 m-4 z-1">
+          <span class="badge bg-danger text-white px-3 py-2 rounded-pill shadow-sm">Suspendido</span>
+        </div>
+
+        <div>
+          <img
+            [src]="item.imagenes && item.imagenes.length > 0 ? item.imagenes[0].ruta_imagen : 'https://via.placeholder.com/600x350'"
+            class="w-100 rounded-4 object-fit-cover" [alt]="item.nombre" style="height: 200px;">
+
+          <div class="card-body px-2 pt-3 pb-0 text-center">
+            <p class="fw-bold text-dark mb-3 text-uppercase" style="font-size: 1.1rem; letter-spacing: 0.5px;">
+              {{ item.nombre }}
+            </p>
+            <p class="card-text text-start text-muted m-0 small fw-medium" style="line-height: 1.6;">
+              LUGAR: {{ item.destino_ciudad || 'Ecuador' }}<br>
+              PRECIO: ${{ item.precio }}<br>
+              DESCRIPCIÓN: {{ item.descripcion }}
+            </p>
+          </div>
+        </div>
+
+        <div class="text-center pt-3 mt-auto">
+          <button (click)="verTour(item.idtour)" class="btn btn-light bg-white border rounded-pill px-4"
+            style="font-size: 0.75rem; font-weight: 700; color: #4b4b4b; letter-spacing: 0.5px; box-shadow: 0 2px 4px rgba(0,0,0,0.04);">
+            VER MAS
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div *ngIf="!toursFiltrados || toursFiltrados.length === 0" class="text-center mt-4">
+    <p class="text-muted">No se encontraron tours para esta ciudad.</p>
+  </div>
+
+</div>

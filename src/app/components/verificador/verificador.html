@@ -1,0 +1,142 @@
+<div class="container my-5">
+  <header
+    class="mb-5 text-center text-md-start d-md-flex justify-content-between align-items-center border-bottom pb-4">
+    <div class="mt-3 mt-md-0">
+      <span class="badge bg-dark px-3 py-2 fs-6">
+        <i class="bi bi-calendar3"></i> Hoy: {{ fechaActual() | date:'dd/MM/yyyy' }}
+      </span>
+    </div>
+  </header>
+
+  <ul class="nav nav-tabs mb-4 fw-bold text-uppercase" id="myTab" role="tablist" style="font-size: 0.9rem;">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active text-dark border-bottom border-3" id="tours-tab" data-bs-toggle="tab"
+        data-bs-target="#tours-pane" type="button" role="tab" aria-controls="tours-pane" aria-selected="true"
+        (click)="detenerCamara()">
+        <i class="bi bi-bus-front"></i> Tours de Hoy
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link text-secondary" id="scanner-tab" data-bs-toggle="tab" data-bs-target="#scanner-pane"
+        type="button" role="tab" aria-controls="scanner-pane" aria-selected="false" (click)="iniciarCamara()">
+        <i class="bi bi-qr-code-scan"></i> Escanear Código QR
+      </button>
+    </li>
+  </ul>
+
+  <div class="tab-content" id="myTabContent">
+
+    <div class="tab-pane fade show active" id="tours-pane" role="tabpanel" aria-labelledby="tours-tab">
+      <div class="row">
+        <div class="col-lg-5 mb-4">
+          <p class="text-muted fw-semibold mb-3 text-uppercase small" style="letter-spacing: 0.5px;">Selecciona un Tour
+          </p>
+          <div class="list-group shadow-sm rounded-4 overflow-hidden">
+            <button type="button" *ngFor="let tour of tours()" (click)="seleccionarTour(tour.idtour)"
+              [class.bg-dark]="tour.idtour === tourSeleccionadoId()"
+              [class.text-white]="tour.idtour === tourSeleccionadoId()"
+              class="list-group-item list-group-item-action p-3 border-0 border-bottom">
+              <div class="d-flex w-100 justify-content-between mb-1">
+                <h5 class="fw-bold mb-1" [class.text-white]="tour.idtour === tourSeleccionadoId()">{{ tour.nombre }}</h5>
+                <span class="badge fw-bold align-self-center" [class.bg-light]="tour.idtour === tourSeleccionadoId()"
+                  [class.text-dark]="tour.idtour === tourSeleccionadoId()"
+                  [class.bg-secondary]="tour.idtour !== tourSeleccionadoId()">{{ tour.cupos_disponibles }} / {{
+                  tour.cupos_totales }} Cupos</span>
+              </div>
+              <p class="mb-1 small" [class.opacity-75]="tour.idtour === tourSeleccionadoId()"
+                [class.text-muted]="tour.idtour !== tourSeleccionadoId()"><i class="bi bi-clock"></i> Inicio: {{
+                tour.fecha_inicio | date:'shortTime' }} | Retorno: {{ tour.fecha_retorno | date:'shortTime' }}</p>
+              <small class="text-uppercase fw-semibold" [class.opacity-75]="tour.idtour === tourSeleccionadoId()"
+                [class.text-muted]="tour.idtour !== tourSeleccionadoId()" style="font-size: 0.75rem;">Agencia: {{
+                tour.nombre_agencia }}</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <p class="text-muted fw-semibold mb-3 text-uppercase small" style="letter-spacing: 0.5px;">Lista de Pasajeros
+            Registrados</p>
+          <div class="card border-0 bg-light p-4 shadow-sm rounded-4">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle bg-white rounded-3 overflow-hidden shadow-sm">
+                <thead class="table-dark">
+                  <tr>
+                    <th scope="col" class="ps-3">Pasajero</th>
+                    <th scope="col">Cupos</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col" class="text-end pe-3">Acción</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let p of pasajeros()">
+                    <td class="ps-3">
+                      <div class="fw-bold text-dark">{{ p.nombre_pasajero }}</div>
+                      <small class="text-muted">{{ p.correo }}</small>
+                    </td>
+                    <td><span class="fw-semibold">{{ p.cantidad_cupos }} Cupos</span></td>
+                    <td>
+                      <span *ngIf="p.estado === 'Asistió'"
+                        class="badge rounded-pill px-3 py-1 text-success bg-success-subtle border border-success-subtle">Asistió</span>
+                      <span *ngIf="p.estado !== 'Asistió'"
+                        class="badge rounded-pill px-3 py-1 text-secondary bg-secondary-subtle border border-secondary-subtle">Pendiente</span>
+                    </td>
+                    <td class="text-end pe-3">
+                      <button *ngIf="p.estado === 'Asistió'" class="btn btn-sm btn-outline-secondary rounded-pill px-3"
+                        disabled>Validado</button>
+                      <button *ngIf="p.estado !== 'Asistió'" (click)="realizarCheckIn(p.idreserva)"
+                        class="btn btn-sm btn-dark rounded-pill fw-semibold shadow-sm px-3">
+                        <i class="bi bi-check-circle"></i> Check-in
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="tab-pane fade" id="scanner-pane" role="tabpanel" aria-labelledby="scanner-tab">
+      <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+          <div class="card border-0 shadow-sm rounded-4 p-4 bg-light mb-4">
+            <h4 class="fw-bold text-dark mb-3">Escanear Boleto</h4>
+
+
+            <div
+              class="rounded-4 overflow-hidden mb-4 border border-secondary border-3 mx-auto bg-black d-flex align-items-center justify-content-center position-relative"
+              style="max-width: 350px; height: 300px;">
+              <video #videoElement autoplay playsinline muted
+                style="width: 100%; height: 100%; object-fit: cover;"></video>
+              <canvas #canvasElement style="display: none;"></canvas>
+            </div>
+
+            <button class="btn btn-outline-dark btn-sm mb-3 rounded-pill fw-semibold" (click)="iniciarCamara()">
+              <i class="bi bi-camera-video"></i> Reiniciar Cámara
+            </button>
+
+            <!-- Alertas de estado -->
+            <div *ngIf="mensajeQr()"
+              [class]="esExitoQr() ? 'alert alert-success mt-3 py-2' : 'alert alert-danger mt-3 py-2'">
+              {{ mensajeQr() }}
+            </div>
+
+            <!-- Ingreso manual -->
+            <div class="px-3 mt-3">
+              <label for="codigoManual" class="form-label text-muted small fw-semibold">¿Problemas con la cámara? Digita
+                el código manual:</label>
+              <div class="input-group mb-2">
+                <input type="text" id="codigoManual" #codigoInput
+                  class="form-control rounded-start-pill border-secondary" placeholder="Ej: QR_TOKEN_XYZ_001">
+                <button class="btn btn-dark fw-bold rounded-end-pill px-4" type="button"
+                  (click)="onCodeScanned(codigoInput.value)">Validar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
