@@ -42,3 +42,7 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Secretos (SC-01 / RIE-15 / DEF-08): nunca versionar credenciales
+.env
+backend/.env

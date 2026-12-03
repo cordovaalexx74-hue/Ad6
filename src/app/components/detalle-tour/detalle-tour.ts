@@ -272,7 +272,8 @@ export class DetalleTour implements OnInit {
     return this.calcularSubtotal() + this.calcularIva();
   }
 
-  comprarTour() {
+  // SC-01 / RF-38: el cliente elige la pasarela (Stripe o PayPal) antes de pagar.
+  comprarTour(pasarela: 'stripe' | 'paypal' = 'stripe') {
     if (!this.tour || this.tour.cupos_disponibles <= 0) {
       Swal.fire({
         icon: 'error',
@@ -301,7 +302,10 @@ export class DetalleTour implements OnInit {
       cantidad_cupos: this.cantidadCupos,
     };
 
-    this.http.post<any>(`${this.apiUrl}/pagos/crear-checkout`, payload).subscribe({
+    const endpoint =
+      pasarela === 'paypal' ? `${this.apiUrl}/pagos/paypal/crear-orden` : `${this.apiUrl}/pagos/crear-checkout`;
+
+    this.http.post<any>(endpoint, payload).subscribe({
       next: (res) => {
         if (res && res.url) {
           window.location.href = res.url;

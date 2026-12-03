@@ -34,6 +34,10 @@
             </span>
             <h4 class="fw-bold text-dark mb-1">{{ reserva.nombre_tour || reserva.tour || 'Tour TuristiQ' }}</h4>
             <small class="text-muted">Fecha de compra: {{ reserva.fecha_reserva | date:'mediumDate' }}</small>
+            <br>
+            <small class="text-muted">Pagado con:
+              <span class="fw-bold">{{ reserva.pasarela === 'paypal' ? 'PayPal' : 'Tarjeta (Stripe)' }}</span>
+            </small>
           </div>
         </div>
 
