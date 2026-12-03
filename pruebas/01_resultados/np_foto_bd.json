@@ -1,0 +1,963 @@
+{
+  "fecha": "2026-11-05T05:39:33.186Z",
+  "esquema_reserva": [
+    {
+      "column_name": "pasarela",
+      "data_type": "character varying",
+      "column_default": "'stripe'::character varying"
+    },
+    {
+      "column_name": "referencia_pago",
+      "data_type": "character varying",
+      "column_default": null
+    }
+  ],
+  "restricciones": [
+    {
+      "conname": "reserva_pasarela_check",
+      "definicion": "CHECK (((pasarela)::text = ANY ((ARRAY['stripe'::character varying, 'paypal'::character varying])::text[])))"
+    },
+    {
+      "conname": "reserva_referencia_pago_key",
+      "definicion": "UNIQUE (referencia_pago)"
+    }
+  ],
+  "pago_paypal": [
+    {
+      "idorden": "9W9445620K194084V",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 2,
+      "total": "69.00",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": "Estado en PayPal: PAYER_ACTION_REQUIRED"
+    },
+    {
+      "idorden": "03908960T6925935H",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": "Estado en PayPal: PAYER_ACTION_REQUIRED"
+    },
+    {
+      "idorden": "1U711263BC5095623",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 3,
+      "total": "103.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": "Estado en PayPal: PAYER_ACTION_REQUIRED"
+    },
+    {
+      "idorden": "1FX31525V8114394C",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 7,
+      "total": "241.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": "Estado en PayPal: PAYER_ACTION_REQUIRED"
+    },
+    {
+      "idorden": "50X49178TG5561223",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 2,
+      "total": "69.00",
+      "estado": "CAPTURADA",
+      "idreserva": 23,
+      "codigo_qr": "QR-30B36A9BC810",
+      "detalle": null
+    },
+    {
+      "idorden": "1AR37658LA940594G",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CAPTURADA",
+      "idreserva": 24,
+      "codigo_qr": "QR-7B5FC3AE2293",
+      "detalle": null
+    },
+    {
+      "idorden": "42X812293J567751X",
+      "idcliente": 13,
+      "idtour": 11,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CAPTURADA",
+      "idreserva": 25,
+      "codigo_qr": "QR-1155EA68B66B",
+      "detalle": null
+    },
+    {
+      "idorden": "9BV21966VV0350023",
+      "idcliente": 13,
+      "idtour": 11,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "REEMBOLSADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": "Sin cupos al confirmar (quedan 0)"
+    },
+    {
+      "idorden": "3LS75980JT050604B",
+      "idcliente": 13,
+      "idtour": 13,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "REEMBOLSADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": "Sin cupos al confirmar (quedan 0)"
+    },
+    {
+      "idorden": "07C07134U9733992W",
+      "idcliente": 13,
+      "idtour": 13,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CAPTURADA",
+      "idreserva": 29,
+      "codigo_qr": "QR-E152566EEC16",
+      "detalle": null
+    },
+    {
+      "idorden": "43M54044MP925740D",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CAPTURADA",
+      "idreserva": 31,
+      "codigo_qr": "QR-1927374AB6D1",
+      "detalle": null
+    },
+    {
+      "idorden": "4ED3079552922191P",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "4R1928369K7526141",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "0YR29836PV351511J",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "03S02450LH819174E",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "71G20647FY0830350",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "7S514187W5961611Y",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "9YA706977X7577009",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "4JD92723LW3821258",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "9H774509JB474640H",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "33907200TS981210V",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "7721216576427291S",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "55125791FE4949230",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "1J2347776Y4687448",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "88E127290U652291W",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "198330368V172980G",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "16E13313DH556722W",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "9UR47020RP2063813",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "4R73652077886792P",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "80A267583U995251C",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "2RS880568J865501R",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "1V11988005768010C",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "7S1153200K2798525",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "0WV18196FP5705436",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "2BC4227392672472C",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "8NT201547A287321B",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "4KA749127M775380N",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "4K904903LV344492S",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "3PB24758E9417382F",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "2LK97131UK3990949",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "13F560415C118141F",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "6BJ39436SV145921T",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "28B38809P2136260S",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "8VD91202UM906601S",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "62B18185NC095991D",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "90H53670X1855363F",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "24M893292D379924D",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "9RU07862RC297603W",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "63R75402389647100",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "5X7804562T380971V",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "0KB20658B5799691Y",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "9M438514LT3829518",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "14111657L8272911L",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "7Y168518FM832483E",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "556624327V662920M",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "1KE7225800289023Y",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "33R140414X069950K",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "98335264WJ945760V",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "48V92579RB3253521",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "8CD77512P0732361X",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "18C50062NH682415L",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "5TS37448YC081211C",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "75P47320NG673635H",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "07896878H3666630C",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "28592235NN226820Y",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "7AJ20501M4098252S",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "1YV68118Y8932333K",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "15L511097S232830F",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "0441643849068872P",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "0XH28262ER585015K",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "3SH37927AT430934H",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    },
+    {
+      "idorden": "47V42506S2420361Y",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "estado": "CREADA",
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    }
+  ],
+  "reservas": [
+    {
+      "idreserva": 23,
+      "tour": "QA SC-01 Tour PayPal",
+      "idcliente": 13,
+      "cantidad_cupos": 2,
+      "total_pago": "69.00",
+      "estado": "Pagado",
+      "codigo_qr": "QR-30B36A9BC810",
+      "pasarela": "paypal",
+      "referencia_pago": "50X49178TG5561223"
+    },
+    {
+      "idreserva": 24,
+      "tour": "QA SC-01 Tour PayPal",
+      "idcliente": 13,
+      "cantidad_cupos": 1,
+      "total_pago": "34.50",
+      "estado": "Pagado",
+      "codigo_qr": "QR-7B5FC3AE2293",
+      "pasarela": "paypal",
+      "referencia_pago": "1AR37658LA940594G"
+    },
+    {
+      "idreserva": 25,
+      "tour": "QA SC-01 Último cupo",
+      "idcliente": 13,
+      "cantidad_cupos": 1,
+      "total_pago": "34.50",
+      "estado": "Pagado",
+      "codigo_qr": "QR-1155EA68B66B",
+      "pasarela": "paypal",
+      "referencia_pago": "42X812293J567751X"
+    },
+    {
+      "idreserva": 26,
+      "tour": "QA SC-01 Último cupo",
+      "idcliente": 14,
+      "cantidad_cupos": 1,
+      "total_pago": "34.50",
+      "estado": "Pagado",
+      "codigo_qr": "QR-9C5F079C9A4C",
+      "pasarela": "stripe",
+      "referencia_pago": null
+    },
+    {
+      "idreserva": 27,
+      "tour": "QA SC-01 Último cupo",
+      "idcliente": 14,
+      "cantidad_cupos": 1,
+      "total_pago": "34.50",
+      "estado": "Pagado",
+      "codigo_qr": "QR-8270278F2094",
+      "pasarela": "stripe",
+      "referencia_pago": null
+    },
+    {
+      "idreserva": 28,
+      "tour": "QA SC-01 Último cupo (repetición)",
+      "idcliente": 14,
+      "cantidad_cupos": 1,
+      "total_pago": "34.50",
+      "estado": "Pagado",
+      "codigo_qr": "QR-02D6D148D5A4",
+      "pasarela": "stripe",
+      "referencia_pago": null
+    },
+    {
+      "idreserva": 29,
+      "tour": "QA SC-01 Último cupo (repetición)",
+      "idcliente": 13,
+      "cantidad_cupos": 1,
+      "total_pago": "34.50",
+      "estado": "Pagado",
+      "codigo_qr": "QR-E152566EEC16",
+      "pasarela": "paypal",
+      "referencia_pago": "07C07134U9733992W"
+    },
+    {
+      "idreserva": 30,
+      "tour": "QA SC-01 Último cupo (repetición)",
+      "idcliente": 14,
+      "cantidad_cupos": 1,
+      "total_pago": "34.50",
+      "estado": "Pagado",
+      "codigo_qr": "QR-667C1D7F5FA9",
+      "pasarela": "stripe",
+      "referencia_pago": null
+    },
+    {
+      "idreserva": 31,
+      "tour": "QA SC-01 Tour PayPal",
+      "idcliente": 13,
+      "cantidad_cupos": 1,
+      "total_pago": "34.50",
+      "estado": "Asistió",
+      "codigo_qr": "QR-1927374AB6D1",
+      "pasarela": "paypal",
+      "referencia_pago": "43M54044MP925740D"
+    },
+    {
+      "idreserva": 32,
+      "tour": "QA SC-01 Tour PayPal",
+      "idcliente": 14,
+      "cantidad_cupos": 1,
+      "total_pago": "34.50",
+      "estado": "Asistió",
+      "codigo_qr": "QR-A8129722AFCB",
+      "pasarela": "stripe",
+      "referencia_pago": null
+    }
+  ],
+  "cupos": [
+    {
+      "idtour": 10,
+      "nombre": "QA SC-01 Tour PayPal",
+      "cupos_totales": 20,
+      "cupos_disponibles": 15
+    },
+    {
+      "idtour": 11,
+      "nombre": "QA SC-01 Último cupo",
+      "cupos_totales": 1,
+      "cupos_disponibles": 0
+    },
+    {
+      "idtour": 12,
+      "nombre": "QA SC-01 Tour suspendido",
+      "cupos_totales": 10,
+      "cupos_disponibles": 10
+    },
+    {
+      "idtour": 13,
+      "nombre": "QA SC-01 Último cupo (repetición)",
+      "cupos_totales": 1,
+      "cupos_disponibles": -1
+    }
+  ],
+  "reservas_previas_por_pasarela": [
+    {
+      "pasarela": "stripe",
+      "reservas": 15
+    }
+  ]
+}

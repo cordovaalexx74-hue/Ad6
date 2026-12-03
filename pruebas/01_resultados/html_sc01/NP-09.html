@@ -1,0 +1,112 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>NP-09</title><style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f4f6f8;color:#1d2433}
+.hoja{max-width:980px;margin:18px auto;background:#fff;border:1px solid #d9dee5;border-radius:8px;overflow:hidden}
+header{padding:14px 20px;background:#003087;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{font-size:19px;margin:0} header span{font-size:12px;opacity:.85}
+.v{padding:4px 12px;border-radius:14px;font-weight:700;font-size:13px;white-space:nowrap}
+.ok{background:#d8f3e0;color:#146c2e}.nok{background:#fde2e1;color:#a4161a}.inv{background:#fff1c2;color:#7a5200}
+table{border-collapse:collapse;width:100%;font-size:13px} td,th{border-bottom:1px solid #e6e9ee;padding:7px 12px;text-align:left;vertical-align:top}
+th{width:170px;background:#f7f9fb;color:#4a5568;font-weight:600}
+pre{margin:0;background:#0f1724;color:#d6e2f0;padding:10px 12px;border-radius:6px;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:430px;overflow:hidden}
+.add{color:#7ee787}.del{color:#ff7b72}.hunk{color:#79c0ff}
+footer{font-size:11px;color:#6b7280;padding:8px 20px;border-top:1px solid #e6e9ee}
+h2{font-size:15px;margin:16px 20px 6px}
+</style><style>.hoja{max-width:980px}</style></head><body><div class="hoja">
+<header><div><h1>EV-SC01-NP-09 · Pago aprobado en PayPal sin volver a la aplicación</h1><span>TuristiQ · Solicitud de cambio SC-01 (PayPal, modo sandbox) · ejecución 5/11/2026, 12:32:13 a. m.</span></div>
+<span class="v ok">Conforme</span></header>
+<table>
+<tr><th>Requisito o riesgo</th><td>RIE-13, DEF-04</td></tr>
+<tr><th>Nivel · técnica</th><td>Sistema · Recuperación</td></tr>
+<tr><th>Petición</th><td><pre>POST http://127.0.0.1:3000/api/pagos/paypal/conciliar
+Authorization: Bearer &lt;token clienteA&gt;</pre></td></tr>
+<tr><th>Resultado esperado</th><td>Hay reserva o reembolso; nunca un cobro sin boleto</td></tr>
+<tr><th>Resultado obtenido</th><td><b>Antes: PayPal APPROVED, capturas 0, reservas 0 (no hubo cobro) · conciliación HTTP 200 · después: PayPal COMPLETED, reservas 1</b></td></tr>
+<tr><th>Respuesta y datos</th><td><pre>{
+  "orden_antes": {
+    "id": "1AR37658LA940594G",
+    "status": "APPROVED",
+    "amount": {
+      "currency_code": "USD",
+      "value": "34.50",
+      "breakdown": {}
+    },
+    "captures": [],
+    "refunds": []
+  },
+  "fila_antes": [
+    {
+      "idorden": "1AR37658LA940594G",
+      "idcliente": 13,
+      "idtour": 10,
+      "cantidad_cupos": 1,
+      "total": "34.50",
+      "moneda": "USD",
+      "estado": "CREADA",
+      "idcaptura": null,
+      "idreserva": null,
+      "codigo_qr": null,
+      "detalle": null
+    }
+  ],
+  "reservas_antes": [],
+  "conciliacion": {
+    "ok": true,
+    "revisadas": 7,
+    "resultados": [
+      {
+        "idorden": "9W9445620K194084V",
+        "status": 400,
+        "ok": false,
+        "error": "El pago no ha sido aprobado en PayPal.",
+        "estado_paypal": "PAYER_ACTION_REQUIRED"
+      },
+      {
+        "idorden": "03908960T6925935H",
+        "status": 400,
+        "ok": false,
+        "error": "El pago no ha sido aprobado en PayPal.",
+        "estado_paypal": "PAYER_ACTION_REQUIRED"
+      },
+      {
+        "idorden": "1U711263BC5095623",
+        "status": 400,
+        "ok": false,
+        "error": "El pago no ha sido aprobado en PayPal.",
+        "estado_paypal": "PAYER_ACTION_REQUIRED"
+      },
+      {
+        "idorden": "1FX31525V8114394C",
+        "status": 400,
+        "ok": false,
+        "error": "El pago no ha sido aprobado en PayPal.",
+        "estado_paypal": "PAYER_ACTION_REQUIRED"
+      },
+      {
+        "idorden": "1AR37658LA940594G",
+        "status": 200,
+        "ok": true,
+        "mensaje": "Pago con PayPal verificado y reserva registrada correctamente.",
+        "codigo_qr": "QR-7B5FC3AE2293",
+        "idreserva": 24,
+        "monto": "34.50",
+        "moneda": "USD"
+      },
+      {
+        "idorden": "42X812293J567751X",
+        "status": 200,
+        "ok": true,
+        "mensaje": "Pago con PayPal verificado y reserva registrada correctamente.",
+        "codigo_qr": "QR-1155EA68B66B",
+        "idreserva": 25,
+        "monto": "34.50",
+        "moneda": "USD"
+      },
+      {
+        "idorden": "9BV21966VV0350023",
+        "status": 409,
+        "ok": false,
+        "error": "El tour se quedó sin 
+… (recortado)</pre></td></tr>
+<tr><th>Defecto vinculado</th><td>—</td></tr>
+<tr><th>Nota</th><td>Se aprobó el pago con la sesión de TuristiQ cerrada, de modo que el retorno no confirmó nada (equivale a cerrar el navegador). Con intent CAPTURE, PayPal no cobra hasta la captura. La conciliación también corre sola cada PAYPAL_CONCILIAR_MIN minutos (5 por defecto; se subió durante las pruebas para controlar el momento).</td></tr>
+</table><footer>Generado por 00_scripts/np_pruebas.mjs · resultado completo en 01_resultados/np_resultados.json</footer></div></body></html>

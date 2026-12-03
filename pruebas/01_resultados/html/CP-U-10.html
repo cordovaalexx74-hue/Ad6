@@ -1,0 +1,56 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>CP-U-10</title><style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f4f6f8;color:#1d2433}
+.hoja{max-width:980px;margin:18px auto;background:#fff;border:1px solid #d9dee5;border-radius:8px;overflow:hidden}
+header{padding:14px 20px;background:#1f3a5f;color:#fff;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:19px;margin:0} header span{font-size:12px;opacity:.85}
+.v{padding:4px 12px;border-radius:14px;font-weight:700;font-size:13px}
+.ok{background:#d8f3e0;color:#146c2e}.nok{background:#fde2e1;color:#a4161a}
+table{border-collapse:collapse;width:100%;font-size:13px} td,th{border-bottom:1px solid #e6e9ee;padding:7px 12px;text-align:left;vertical-align:top}
+th{width:170px;background:#f7f9fb;color:#4a5568;font-weight:600}
+pre{margin:0;background:#0f1724;color:#d6e2f0;padding:10px 12px;border-radius:6px;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:330px;overflow:hidden}
+footer{font-size:11px;color:#6b7280;padding:8px 20px;border-top:1px solid #e6e9ee}
+</style></head><body><div class="hoja">
+<header><div><h1>EV-F7-CP-U-10 · Descuento automático de 2 cupos (trigger)</h1><span>TuristiQ · Auditoría de calidad · ejecución 29/10/2026, 8:54:19 p. m.</span></div>
+<span class="v ok">Conforme</span></header>
+<table>
+<tr><th>Requisito</th><td>RF-20</td></tr>
+<tr><th>Nivel · técnica</th><td>Unidad · Caja negra</td></tr>
+<tr><th>Petición</th><td><pre>SQL (transacción con ROLLBACK) PostgreSQL · touristiq
+Authorization: —
+
+SELECT idtour, cupos_disponibles AS antes FROM tour WHERE idtour = 8;
+CALL sp_registrar_reserva(1, 8, 2, 46.00, 'QR-QAUNIT00003');
+SELECT idtour, cupos_disponibles AS despues FROM tour WHERE idtour = 8;</pre></td></tr>
+<tr><th>Resultado esperado</th><td>cupos_disponibles disminuye exactamente en 2</td></tr>
+<tr><th>Resultado obtenido</th><td><b>[{"idtour":8,"despues":23}]</b></td></tr>
+<tr><th>Respuesta</th><td><pre>[
+  {
+    "sql": "SELECT idtour, cupos_disponibles AS antes FROM tour WHERE idtour = 8",
+    "filas": [
+      {
+        "idtour": 8,
+        "antes": 25
+      }
+    ],
+    "comando": "SELECT"
+  },
+  {
+    "sql": "CALL sp_registrar_reserva(1, 8, 2, 46.00, 'QR-QAUNIT00003')",
+    "filas": [],
+    "comando": "CALL"
+  },
+  {
+    "sql": "SELECT idtour, cupos_disponibles AS despues FROM tour WHERE idtour = 8",
+    "filas": [
+      {
+        "idtour": 8,
+        "despues": 23
+      }
+    ],
+    "comando": "SELECT"
+  }
+]</pre></td></tr>
+
+<tr><th>Defecto vinculado</th><td>—</td></tr>
+
+</table><footer>Generado por 00_scripts/run_pruebas.mjs · datos de prueba de fixtures_crear.mjs · resultado completo en 01_resultados/resultados.json</footer></div></body></html>
