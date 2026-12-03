@@ -83,6 +83,14 @@ export const confirmarPago = async (req, res) => {
     if (session.payment_status !== 'paid') {
       return res.status(400).json({ ok: false, error: 'El pago no ha sido completado.' });
     }
+
+    // SC-02 / DEF-03: solo el cliente que creó la sesión de pago puede confirmarla
+    if (String(session.metadata?.idcliente) !== String(req.usuario.id)) {
+      return res
+        .status(403)
+        .json({ ok: false, error: 'Esta sesión de pago pertenece a otro cliente.' });
+    }
+
     if (session.metadata?.reserva_registrada === 'true') {
       return res.status(200).json({
         ok: true,
@@ -92,15 +100,25 @@ export const confirmarPago = async (req, res) => {
     }
 
     const { idcliente, idtour, cantidad_cupos, total_pago } = session.metadata;
-    const codigo_qr = 'QR-' + crypto.randomBytes(6).toString('hex').toUpperCase();
+    const nuevoQr = 'QR-' + crypto.randomBytes(6).toString('hex').toUpperCase();
 
-    await registrarReservaPagadaRepo(
+    const registro = await registrarReservaPagadaRepo(
       Number(idcliente),
       Number(idtour),
       Number(cantidad_cupos),
       Number(total_pago),
-      codigo_qr,
+      nuevoQr,
+      session_id,
     );
+    if (!registro.nueva) {
+      return res.status(200).json({
+        ok: true,
+        mensaje: 'Esta reserva ya había sido registrada previamente.',
+        codigo_qr: registro.codigo_qr,
+      });
+    }
+
+    const codigo_qr = registro.codigo_qr;
     await stripe.checkout.sessions.update(session_id, {
       metadata: { ...session.metadata, reserva_registrada: 'true', codigo_qr },
     });

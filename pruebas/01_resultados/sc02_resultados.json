@@ -1,0 +1,143 @@
+[
+  {
+    "nivel": "Integración",
+    "tecnica": "Seguridad",
+    "req": "RF-10",
+    "defecto": "—",
+    "nota": "Cierra DEF-03.",
+    "id": "SC02-01",
+    "fecha": "2026-12-03T17:25:05.971Z",
+    "titulo": "Otro cliente intenta confirmar una sesión de pago ajena",
+    "esperado": "403 y ninguna reserva creada; los cupos del tour no cambian",
+    "obtenido": "HTTP 403 · Esta sesión de pago pertenece a otro cliente. · reservas 0 · cupos 18 → 18",
+    "veredicto": "Conforme",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/confirmar",
+      "autorizacion": "Bearer <token clienteB>",
+      "body": {
+        "session_id": "cs_test_a0nPeHqKkRLjhvYZOac4Hvaca34dCrqVlbb0N3NyAvCpNm0ZHQKKWoQUrm"
+      }
+    },
+    "respuesta": {
+      "api": {
+        "ok": false,
+        "error": "Esta sesión de pago pertenece a otro cliente."
+      },
+      "antes": {
+        "reservas": [],
+        "cupos": 18
+      },
+      "despues": {
+        "reservas": [],
+        "cupos": 18
+      }
+    }
+  },
+  {
+    "nivel": "Integración",
+    "tecnica": "Concurrencia",
+    "req": "RF-10",
+    "defecto": "—",
+    "nota": "Cierra DEF-02.",
+    "id": "SC02-02",
+    "fecha": "2026-12-03T17:25:07.051Z",
+    "titulo": "Tres confirmaciones simultáneas de la misma sesión de pago",
+    "esperado": "Las tres responden 200 con el mismo QR; existe una sola reserva y se descuenta 1 cupo",
+    "obtenido": "HTTP 200, 200, 200 · QR distintos 1 · reservas 1 · cupos 17 → 16",
+    "veredicto": "Conforme",
+    "peticion": {
+      "metodo": "POST ×3 en paralelo",
+      "url": "http://127.0.0.1:3000/api/pagos/confirmar",
+      "autorizacion": "Bearer <token clienteA>",
+      "body": {
+        "session_id": "cs_test_a0rvyapcQK68G5BbXUwDRDjPPmGWr6Gxd4rEXLtVhnrLvwbdySpxF6rbF4"
+      }
+    },
+    "respuesta": {
+      "api": [
+        {
+          "ok": true,
+          "mensaje": "Esta reserva ya había sido registrada previamente.",
+          "codigo_qr": "QR-E66E08171687"
+        },
+        {
+          "ok": true,
+          "mensaje": "Pago verificado y reserva registrada correctamente.",
+          "codigo_qr": "QR-E66E08171687"
+        },
+        {
+          "ok": true,
+          "mensaje": "Esta reserva ya había sido registrada previamente.",
+          "codigo_qr": "QR-E66E08171687"
+        }
+      ],
+      "antes": {
+        "reservas": [],
+        "cupos": 17
+      },
+      "despues": {
+        "reservas": [
+          {
+            "idreserva": 49,
+            "idcliente": 17,
+            "idtour": 3,
+            "cantidad_cupos": 1,
+            "estado": "Pagado",
+            "codigo_qr": "QR-E66E08171687",
+            "pasarela": "stripe",
+            "referencia_pago": "cs_test_a0rvyapcQK68G5BbXUwDRDjPPmGWr6Gxd4rEXLtVhnrLvwbdySpxF6rbF4"
+          }
+        ],
+        "cupos": 16
+      }
+    }
+  },
+  {
+    "nivel": "Integración",
+    "tecnica": "Funcional",
+    "req": "RF-10",
+    "defecto": "—",
+    "nota": "",
+    "id": "SC02-03",
+    "fecha": "2026-12-03T17:25:06.506Z",
+    "titulo": "El cliente dueño confirma su pago con Stripe",
+    "esperado": "200 con el código QR; una reserva con pasarela stripe y la referencia de la sesión; se descuenta 1 cupo",
+    "obtenido": "HTTP 200 · QR QR-7718C579E381 · reservas 1 · pasarela stripe · cupos 18 → 17",
+    "veredicto": "Conforme",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/confirmar",
+      "autorizacion": "Bearer <token clienteA>",
+      "body": {
+        "session_id": "cs_test_a0nPeHqKkRLjhvYZOac4Hvaca34dCrqVlbb0N3NyAvCpNm0ZHQKKWoQUrm"
+      }
+    },
+    "respuesta": {
+      "api": {
+        "ok": true,
+        "mensaje": "Pago verificado y reserva registrada correctamente.",
+        "codigo_qr": "QR-7718C579E381"
+      },
+      "antes": {
+        "reservas": [],
+        "cupos": 18
+      },
+      "despues": {
+        "reservas": [
+          {
+            "idreserva": 48,
+            "idcliente": 17,
+            "idtour": 3,
+            "cantidad_cupos": 1,
+            "estado": "Pagado",
+            "codigo_qr": "QR-7718C579E381",
+            "pasarela": "stripe",
+            "referencia_pago": "cs_test_a0nPeHqKkRLjhvYZOac4Hvaca34dCrqVlbb0N3NyAvCpNm0ZHQKKWoQUrm"
+          }
+        ],
+        "cupos": 17
+      }
+    }
+  }
+]
