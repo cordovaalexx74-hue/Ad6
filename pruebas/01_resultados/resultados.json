@@ -1,0 +1,1522 @@
+[
+  {
+    "id": "CP-00-clienteA",
+    "nivel": "Integración",
+    "tecnica": "Funcional",
+    "req": "RF-09",
+    "titulo": "Inicio de sesión clienteA",
+    "fecha": "2026-10-30T01:54:16.894Z",
+    "esperado": "200 con token y rol",
+    "obtenido": "HTTP 200",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "autorizacion": "(sin token)",
+      "headers": {},
+      "body": {
+        "correo": "qa.cliente.a@touristiq.test",
+        "contrasena": "QaTuristiq-2026"
+      }
+    },
+    "respuesta": {
+      "status": 200,
+      "tiempo_ms": 266.9,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": true,\n  \"rol\": \"cliente\",\n  \"idasociado\": null,\n  \"token\": \"<JWT emitido>\"\n}"
+    }
+  },
+  {
+    "id": "CP-00-clienteB",
+    "nivel": "Integración",
+    "tecnica": "Funcional",
+    "req": "RF-09",
+    "titulo": "Inicio de sesión clienteB",
+    "fecha": "2026-10-30T01:54:17.004Z",
+    "esperado": "200 con token y rol",
+    "obtenido": "HTTP 200",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "autorizacion": "(sin token)",
+      "headers": {},
+      "body": {
+        "correo": "qa.cliente.b@touristiq.test",
+        "contrasena": "QaTuristiq-2026"
+      }
+    },
+    "respuesta": {
+      "status": 200,
+      "tiempo_ms": 106.9,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": true,\n  \"rol\": \"cliente\",\n  \"idasociado\": null,\n  \"token\": \"<JWT emitido>\"\n}"
+    }
+  },
+  {
+    "id": "CP-00-asociado1",
+    "nivel": "Integración",
+    "tecnica": "Funcional",
+    "req": "RF-09",
+    "titulo": "Inicio de sesión asociado1",
+    "fecha": "2026-10-30T01:54:17.112Z",
+    "esperado": "200 con token y rol",
+    "obtenido": "HTTP 200",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "autorizacion": "(sin token)",
+      "headers": {},
+      "body": {
+        "correo": "qa.asociado1@touristiq.test",
+        "contrasena": "QaTuristiq-2026"
+      }
+    },
+    "respuesta": {
+      "status": 200,
+      "tiempo_ms": 107.2,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": true,\n  \"rol\": \"asociado\",\n  \"idasociado\": 1,\n  \"token\": \"<JWT emitido>\"\n}"
+    }
+  },
+  {
+    "id": "CP-00-verif1",
+    "nivel": "Integración",
+    "tecnica": "Funcional",
+    "req": "RF-09",
+    "titulo": "Inicio de sesión verif1",
+    "fecha": "2026-10-30T01:54:17.219Z",
+    "esperado": "200 con token y rol",
+    "obtenido": "HTTP 200",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "autorizacion": "(sin token)",
+      "headers": {},
+      "body": {
+        "correo": "qa.verif1@touristiq.test",
+        "contrasena": "QaTuristiq-2026"
+      }
+    },
+    "respuesta": {
+      "status": 200,
+      "tiempo_ms": 106.3,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": true,\n  \"rol\": \"verificador\",\n  \"idasociado\": 1,\n  \"token\": \"<JWT emitido>\"\n}"
+    }
+  },
+  {
+    "id": "CP-00-verif2",
+    "nivel": "Integración",
+    "tecnica": "Funcional",
+    "req": "RF-09",
+    "titulo": "Inicio de sesión verif2",
+    "fecha": "2026-10-30T01:54:17.322Z",
+    "esperado": "200 con token y rol",
+    "obtenido": "HTTP 200",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "autorizacion": "(sin token)",
+      "headers": {},
+      "body": {
+        "correo": "qa.verif2@touristiq.test",
+        "contrasena": "QaTuristiq-2026"
+      }
+    },
+    "respuesta": {
+      "status": 200,
+      "tiempo_ms": 102.5,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": true,\n  \"rol\": \"verificador\",\n  \"idasociado\": 2,\n  \"token\": \"<JWT emitido>\"\n}"
+    }
+  },
+  {
+    "id": "CP-01",
+    "nivel": "Integración",
+    "tecnica": "Valor límite",
+    "req": "RF-19, RF-04",
+    "titulo": "Cupos = 1 (límite inferior)",
+    "fecha": "2026-10-30T01:54:18.362Z",
+    "esperado": "HTTP 200",
+    "obtenido": "HTTP 200",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/crear-checkout",
+      "autorizacion": "Bearer <token clienteA>",
+      "headers": {},
+      "body": {
+        "idtour": 8,
+        "idcliente": 11,
+        "cantidad_cupos": 1
+      }
+    },
+    "respuesta": {
+      "status": 200,
+      "tiempo_ms": 981.2,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": true,\n  \"url\": \"https://checkout.stripe.com/c/pay/cs_test_a1LCofw4agKiHda9yEFaBxjOfOmRItg40JFBguaRsWeddJu3q6De84BVZB#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNSknZHVsTmB8Jz8ndW5acWB2cVowNFF9b1BEVXZgb09oSH1wRkJgc2d9YzFPT1Azb1JSQEdtRk8zVEQ2cWY8MWZUUmo9VDJ3MTRtMXJCaTRrZ0JkdjFXX3Y0NWJof39dRDAyNE1SPGtmc39EMjU1PGc9S2dCSWInKSdjd2poVmB3c2B3Jz9xd3BgKSdnZGZuYndqcGthRmppancnPycmY2NjY2NjJyknaWR8anBxUXx1YCc%2FJ3Zsa2JpYFpscWBoJyknYGtkZ2lgVWlkZmBtamlhYHd2Jz9xd3BgeCUl\"\n}"
+    }
+  },
+  {
+    "id": "CP-02",
+    "nivel": "Integración",
+    "tecnica": "Valor límite",
+    "req": "RF-19",
+    "titulo": "Cupos = 25 (igual a los disponibles del tour 8)",
+    "fecha": "2026-10-30T01:54:18.759Z",
+    "esperado": "HTTP 200",
+    "obtenido": "HTTP 200",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/crear-checkout",
+      "autorizacion": "Bearer <token clienteA>",
+      "headers": {},
+      "body": {
+        "idtour": 8,
+        "idcliente": 11,
+        "cantidad_cupos": 25
+      }
+    },
+    "respuesta": {
+      "status": 200,
+      "tiempo_ms": 396,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": true,\n  \"url\": \"https://checkout.stripe.com/c/pay/cs_test_a1xyDt7t0XDD7a43O02Ug8tXypP5k5xw1CouQp0RAVTAVq5ln0YbYJA45W#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNSknZHVsTmB8Jz8ndW5acWB2cVowNFF9b1BEVXZgb09oSH1wRkJgc2d9YzFPT1Azb1JSQEdtRk8zVEQ2cWY8MWZUUmo9VDJ3MTRtMXJCaTRrZ0JkdjFXX3Y0NWJof39dRDAyNE1SPGtmc39EMjU1PGc9S2dCSWInKSdjd2poVmB3c2B3Jz9xd3BgKSdnZGZuYndqcGthRmppancnPycmY2NjY2NjJyknaWR8anBxUXx1YCc%2FJ3Zsa2JpYFpscWBoJyknYGtkZ2lgVWlkZmBtamlhYHd2Jz9xd3BgeCUl\"\n}"
+    }
+  },
+  {
+    "id": "CP-03",
+    "nivel": "Integración",
+    "tecnica": "Valor límite",
+    "req": "RF-19",
+    "titulo": "Cupos = 26 (disponibles + 1)",
+    "fecha": "2026-10-30T01:54:18.765Z",
+    "esperado": "HTTP 400",
+    "obtenido": "HTTP 400",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/crear-checkout",
+      "autorizacion": "Bearer <token clienteA>",
+      "headers": {},
+      "body": {
+        "idtour": 8,
+        "idcliente": 11,
+        "cantidad_cupos": 26
+      }
+    },
+    "respuesta": {
+      "status": 400,
+      "tiempo_ms": 6,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": false,\n  \"error\": \"Cupos insuficientes. Quedan 25 cupos.\"\n}"
+    }
+  },
+  {
+    "id": "CP-04",
+    "nivel": "Integración",
+    "tecnica": "Valor límite",
+    "req": "RF-19",
+    "titulo": "Cupos = 0",
+    "fecha": "2026-10-30T01:54:18.770Z",
+    "esperado": "HTTP 400",
+    "obtenido": "HTTP 400",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/crear-checkout",
+      "autorizacion": "Bearer <token clienteA>",
+      "headers": {},
+      "body": {
+        "idtour": 8,
+        "idcliente": 11,
+        "cantidad_cupos": 0
+      }
+    },
+    "respuesta": {
+      "status": 400,
+      "tiempo_ms": 4.2,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": false,\n  \"error\": \"idtour, idcliente y cantidad_cupos son obligatorios.\"\n}"
+    }
+  },
+  {
+    "id": "CP-05",
+    "nivel": "Integración",
+    "tecnica": "Valor límite",
+    "req": "RF-19",
+    "titulo": "Cupos = -1",
+    "fecha": "2026-10-30T01:54:18.798Z",
+    "esperado": "HTTP 400",
+    "obtenido": "HTTP 500",
+    "veredicto": "No conforme",
+    "defecto": "DEF-17",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/crear-checkout",
+      "autorizacion": "Bearer <token clienteA>",
+      "headers": {},
+      "body": {
+        "idtour": 8,
+        "idcliente": 11,
+        "cantidad_cupos": -1
+      }
+    },
+    "respuesta": {
+      "status": 500,
+      "tiempo_ms": 27.3,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": false,\n  \"error\": \"La cantidad de cupos debe ser mayor a cero\"\n}"
+    }
+  },
+  {
+    "id": "CP-06",
+    "nivel": "Integración",
+    "tecnica": "Partición",
+    "req": "RF-19",
+    "titulo": "Cupos = 1.5",
+    "fecha": "2026-10-30T01:54:18.895Z",
+    "esperado": "HTTP 400",
+    "obtenido": "HTTP 500",
+    "veredicto": "No conforme",
+    "defecto": "DEF-17",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/crear-checkout",
+      "autorizacion": "Bearer <token clienteA>",
+      "headers": {},
+      "body": {
+        "idtour": 8,
+        "idcliente": 11,
+        "cantidad_cupos": 1.5
+      }
+    },
+    "respuesta": {
+      "status": 500,
+      "tiempo_ms": 96.1,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": false,\n  \"error\": \"la sintaxis de entrada no es válida para tipo integer: «1.5»\"\n}"
+    }
+  },
+  {
+    "id": "CP-07",
+    "nivel": "Integración",
+    "tecnica": "Partición",
+    "req": "RF-19",
+    "titulo": "Cupos = \"abc\"",
+    "fecha": "2026-10-30T01:54:18.984Z",
+    "esperado": "HTTP 400",
+    "obtenido": "HTTP 500",
+    "veredicto": "No conforme",
+    "defecto": "DEF-17",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/crear-checkout",
+      "autorizacion": "Bearer <token clienteA>",
+      "headers": {},
+      "body": {
+        "idtour": 8,
+        "idcliente": 11,
+        "cantidad_cupos": "abc"
+      }
+    },
+    "respuesta": {
+      "status": 500,
+      "tiempo_ms": 89.1,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": false,\n  \"error\": \"la sintaxis de entrada no es válida para tipo integer: «abc»\"\n}"
+    }
+  },
+  {
+    "id": "CP-09",
+    "nivel": "Integración",
+    "tecnica": "Tabla de decisión",
+    "req": "RF-19",
+    "titulo": "Tour inexistente (99999)",
+    "fecha": "2026-10-30T01:54:19.155Z",
+    "esperado": "HTTP 404",
+    "obtenido": "HTTP 404",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/crear-checkout",
+      "autorizacion": "Bearer <token clienteA>",
+      "headers": {},
+      "body": {
+        "idtour": 99999,
+        "idcliente": 11,
+        "cantidad_cupos": 1
+      }
+    },
+    "respuesta": {
+      "status": 404,
+      "tiempo_ms": 170.2,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": false,\n  \"error\": \"El tour especificado no existe.\"\n}"
+    }
+  },
+  {
+    "id": "CP-12",
+    "nivel": "Integración",
+    "tecnica": "Caja blanca",
+    "req": "RF-19",
+    "titulo": "Solicitud sin idtour",
+    "fecha": "2026-10-30T01:54:19.161Z",
+    "esperado": "HTTP 400",
+    "obtenido": "HTTP 400",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/crear-checkout",
+      "autorizacion": "Bearer <token clienteA>",
+      "headers": {},
+      "body": {
+        "idcliente": 11,
+        "cantidad_cupos": 1
+      }
+    },
+    "respuesta": {
+      "status": 400,
+      "tiempo_ms": 5.3,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": false,\n  \"error\": \"idtour, idcliente y cantidad_cupos son obligatorios.\"\n}"
+    }
+  },
+  {
+    "id": "CP-54",
+    "nivel": "Integración",
+    "tecnica": "Seguridad",
+    "req": "RF-10",
+    "titulo": "Pago a nombre de otro cliente",
+    "fecha": "2026-10-30T01:54:19.164Z",
+    "esperado": "HTTP 403",
+    "obtenido": "HTTP 403",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/crear-checkout",
+      "autorizacion": "Bearer <token clienteA>",
+      "headers": {},
+      "body": {
+        "idtour": 8,
+        "idcliente": 12,
+        "cantidad_cupos": 1
+      }
+    },
+    "respuesta": {
+      "status": 403,
+      "tiempo_ms": 2.9,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": false,\n  \"mensaje\": \"No puedes realizar esta acción en nombre de otro usuario\"\n}"
+    }
+  },
+  {
+    "id": "CP-53",
+    "nivel": "Integración",
+    "tecnica": "Seguridad",
+    "req": "RF-09, RNF-06",
+    "titulo": "Pago con rol verificador",
+    "fecha": "2026-10-30T01:54:19.167Z",
+    "esperado": "HTTP 403",
+    "obtenido": "HTTP 403",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/crear-checkout",
+      "autorizacion": "Bearer <token verif1>",
+      "headers": {},
+      "body": {
+        "idtour": 8,
+        "idcliente": 11,
+        "cantidad_cupos": 1
+      }
+    },
+    "respuesta": {
+      "status": 403,
+      "tiempo_ms": 2.7,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": false,\n  \"mensaje\": \"No tienes permisos para realizar esta acción\"\n}"
+    }
+  },
+  {
+    "id": "CP-52",
+    "nivel": "Integración",
+    "tecnica": "Seguridad",
+    "req": "RF-09, RNF-06",
+    "titulo": "Pago sin token",
+    "fecha": "2026-10-30T01:54:19.170Z",
+    "esperado": "HTTP 401",
+    "obtenido": "HTTP 401",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/crear-checkout",
+      "autorizacion": "(sin token)",
+      "headers": {},
+      "body": {
+        "idtour": 8,
+        "idcliente": 11,
+        "cantidad_cupos": 1
+      }
+    },
+    "respuesta": {
+      "status": 401,
+      "tiempo_ms": 2.6,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": false,\n  \"mensaje\": \"No se proporcionó token de autenticación\"\n}"
+    }
+  },
+  {
+    "id": "CP-23",
+    "nivel": "Integración",
+    "tecnica": "Caja blanca",
+    "req": "RF-04",
+    "titulo": "Confirmar sin session_id",
+    "fecha": "2026-10-30T01:54:19.174Z",
+    "esperado": "HTTP 400",
+    "obtenido": "HTTP 400",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/confirmar",
+      "autorizacion": "Bearer <token clienteA>",
+      "headers": {},
+      "body": {}
+    },
+    "respuesta": {
+      "status": 400,
+      "tiempo_ms": 3.6,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": false,\n  \"error\": \"El session_id es obligatorio.\"\n}"
+    }
+  },
+  {
+    "id": "CP-24",
+    "nivel": "Integración",
+    "tecnica": "Caja blanca",
+    "req": "RF-04, RNF-01",
+    "titulo": "session_id inexistente: error controlado y sin mensajes internos",
+    "fecha": "2026-10-30T01:54:19.391Z",
+    "esperado": "Error controlado sin texto interno de Stripe",
+    "obtenido": "HTTP 500",
+    "veredicto": "No conforme",
+    "defecto": "DEF-17",
+    "nota": "La respuesta incluye el mensaje original de Stripe (CHK-26).",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/pagos/confirmar",
+      "autorizacion": "Bearer <token clienteA>",
+      "headers": {},
+      "body": {
+        "session_id": "cs_test_inexistente_qa"
+      }
+    },
+    "respuesta": {
+      "status": 500,
+      "tiempo_ms": 216.1,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": false,\n  \"error\": \"No such checkout.session: cs_test_inexistente_qa\"\n}"
+    }
+  },
+  {
+    "id": "CP-27",
+    "nivel": "Integración",
+    "tecnica": "Funcional",
+    "req": "RF-05, RNF-05",
+    "titulo": "El cliente lista sus reservas con su QR",
+    "fecha": "2026-10-30T01:54:19.403Z",
+    "esperado": "HTTP 200 con QR-QA0000000001",
+    "obtenido": "HTTP 200",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "GET",
+      "url": "http://127.0.0.1:3000/api/reservas/cliente/11",
+      "autorizacion": "Bearer <token clienteA>",
+      "headers": {}
+    },
+    "respuesta": {
+      "status": 200,
+      "tiempo_ms": 10.8,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "[\n  {\n    \"idreserva\": 12,\n    \"idtour\": 3,\n    \"cantidad_cupos\": 1,\n    \"total_pago\": \"34.50\",\n    \"estado\": \"Pagado\",\n    \"codigo_qr\": \"QR-QA0000000001\",\n    \"fecha_reserva\": \"2026-10-30T01:54:10.926Z\",\n    \"idcliente\": 11,\n    \"nombre_tour\": \"Cuenca Patrimonio Cultural\"\n  },\n  {\n    \"idreserva\": 15,\n    \"idtour\": 4,\n    \"cantidad_cupos\": 1,\n    \"total_pago\": \"402.50\",\n    \"estado\": \"Pagado\",\n    \"codigo_qr\": \"QR-QA0000000004\",\n    \"fecha_reserva\": \"2026-10-30T01:54:10.926Z\",\n    \"idcliente\": 11,\n    \"nombre_tour\": \"Galápagos: Fauna Única\"\n  },\n  {\n    \"idreserva\": 14,\n    \"idtour\": 4,\n    \"cantidad_cupos\": 1,\n    \"total_pago\": \"402.50\",\n    \"estado\": \"Pagado\",\n    \"codigo_qr\": \"QR-QA0000000003\",\n    \"fecha_reserva\": \"2026-10-30T01:54:10.926Z\",\n    \"idcliente\": 11,\n    \"nombre_tour\": \"Galápagos: Fauna Única\"\n  },\n  {\n    \"idreserva\": 13,\n    \"idtour\": 4,\n    \"cantidad_cupos\": 1,\n    \"total_pago\": \"402.50\",\n    \"estado\": \"Activo\",\n    \"codigo_qr\": \"QR-QA0000000002\",\n    \"fecha_reserva\": \"2026-10-30T01:54:10.926Z\",\n    \"idcliente\": 11,\n    \"nombre_tour\": \"Galápagos: Fauna Única\"\n  }\n]"
+    }
+  },
+  {
+    "id": "CP-28",
+    "nivel": "Integración",
+    "tecnica": "Seguridad",
+    "req": "RF-10",
+    "titulo": "Cliente B consulta reservas del cliente A",
+    "fecha": "2026-10-30T01:54:19.405Z",
+    "esperado": "HTTP 403",
+    "obtenido": "HTTP 403",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "GET",
+      "url": "http://127.0.0.1:3000/api/reservas/cliente/11",
+      "autorizacion": "Bearer <token clienteB>",
+      "headers": {}
+    },
+    "respuesta": {
+      "status": 403,
+      "tiempo_ms": 2.3,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": false,\n  \"mensaje\": \"No puedes acceder a información de otro usuario\"\n}"
+    }
+  },
+  {
+    "id": "CP-35",
+    "nivel": "Integración",
+    "tecnica": "Tabla de decisión",
+    "req": "RF-30, RF-10",
+    "titulo": "Verificador de Galápagos valida un QR de Andes (otra agencia)",
+    "fecha": "2026-10-30T01:54:19.415Z",
+    "esperado": "HTTP 403",
+    "obtenido": "HTTP 200",
+    "veredicto": "No conforme",
+    "defecto": "DEF-05",
+    "nota": "",
+    "peticion": {
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:3000/api/verificador/reservas/checkin-qr",
+      "autorizacion": "Bearer <token verif2>",
+      "headers": {},
+      "body": {
+        "codigo_qr": "QR-QA0000000001"
+      }
+    },
+    "respuesta": {
+      "status": 200,
+      "tiempo_ms": 8.7,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": true,\n  \"mensaje\": \"Check-in realizado con éxito.\",\n  \"idreserva\": 12\n}"
+    }
+  },
+  {
+    "id": "CP-31",
+    "nivel": "Integración",
+    "tecnica": "Tabla de decisión",
+    "req": "RF-08, RF-30",
+    "titulo": "Mismo QR por segunda vez",
+    "fecha": "2026-10-30T01:54:19.420Z",
+    "esperado": "HTTP 400 (QR ya usado)",
+    "obtenido": "HTTP 400",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:3000/api/verificador/reservas/checkin-qr",
+      "autorizacion": "Bearer <token verif2>",
+      "headers": {},
+      "body": {
+        "codigo_qr": "QR-QA0000000001"
+      }
+    },
+    "respuesta": {
+      "status": 400,
+      "tiempo_ms": 5,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"error\": \"Este código QR ya fue utilizado anteriormente.\"\n}"
+    }
+  },
+  {
+    "id": "CP-32",
+    "nivel": "Integración",
+    "tecnica": "Tabla de decisión",
+    "req": "RF-30",
+    "titulo": "QR vacío",
+    "fecha": "2026-10-30T01:54:19.424Z",
+    "esperado": "HTTP 400",
+    "obtenido": "HTTP 400",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:3000/api/verificador/reservas/checkin-qr",
+      "autorizacion": "Bearer <token verif2>",
+      "headers": {},
+      "body": {
+        "codigo_qr": ""
+      }
+    },
+    "respuesta": {
+      "status": 400,
+      "tiempo_ms": 3.4,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"error\": \"El código QR es obligatorio.\"\n}"
+    }
+  },
+  {
+    "id": "CP-33",
+    "nivel": "Integración",
+    "tecnica": "Tabla de decisión",
+    "req": "RF-30",
+    "titulo": "QR inexistente",
+    "fecha": "2026-10-30T01:54:19.428Z",
+    "esperado": "HTTP 404",
+    "obtenido": "HTTP 404",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:3000/api/verificador/reservas/checkin-qr",
+      "autorizacion": "Bearer <token verif2>",
+      "headers": {},
+      "body": {
+        "codigo_qr": "QR-NOEXISTE00"
+      }
+    },
+    "respuesta": {
+      "status": 404,
+      "tiempo_ms": 4.1,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"error\": \"El código QR no pertenece a ninguna reserva válida.\"\n}"
+    }
+  },
+  {
+    "id": "CP-36",
+    "nivel": "Integración",
+    "tecnica": "Tabla de decisión",
+    "req": "RF-30",
+    "titulo": "QR de su agencia con reserva en estado «Activo» (no pagada)",
+    "fecha": "2026-10-30T01:54:19.435Z",
+    "esperado": "HTTP 400",
+    "obtenido": "HTTP 200",
+    "veredicto": "No conforme",
+    "defecto": "DEF-06",
+    "nota": "",
+    "peticion": {
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:3000/api/verificador/reservas/checkin-qr",
+      "autorizacion": "Bearer <token verif2>",
+      "headers": {},
+      "body": {
+        "codigo_qr": "QR-QA0000000002"
+      }
+    },
+    "respuesta": {
+      "status": 200,
+      "tiempo_ms": 5.9,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": true,\n  \"mensaje\": \"Check-in realizado con éxito.\",\n  \"idreserva\": 13\n}"
+    }
+  },
+  {
+    "id": "CP-37",
+    "nivel": "Integración",
+    "tecnica": "Tabla de decisión",
+    "req": "RF-30",
+    "titulo": "QR pagado de su agencia, tour ya realizado (inicio 01/10/2026)",
+    "fecha": "2026-10-30T01:54:19.441Z",
+    "esperado": "HTTP 400 (fuera de fecha)",
+    "obtenido": "HTTP 200",
+    "veredicto": "No conforme",
+    "defecto": "DEF-07",
+    "nota": "",
+    "peticion": {
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:3000/api/verificador/reservas/checkin-qr",
+      "autorizacion": "Bearer <token verif2>",
+      "headers": {},
+      "body": {
+        "codigo_qr": "QR-QA0000000003"
+      }
+    },
+    "respuesta": {
+      "status": 200,
+      "tiempo_ms": 5.5,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": true,\n  \"mensaje\": \"Check-in realizado con éxito.\",\n  \"idreserva\": 14\n}"
+    }
+  },
+  {
+    "id": "CP-40",
+    "nivel": "Integración",
+    "tecnica": "Seguridad",
+    "req": "RF-10",
+    "titulo": "Check-in manual de una reserva de otra agencia",
+    "fecha": "2026-10-30T01:54:19.446Z",
+    "esperado": "HTTP 403",
+    "obtenido": "HTTP 200",
+    "veredicto": "No conforme",
+    "defecto": "DEF-05",
+    "nota": "",
+    "peticion": {
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:3000/api/verificador/reservas/checkin/15",
+      "autorizacion": "Bearer <token verif1>",
+      "headers": {}
+    },
+    "respuesta": {
+      "status": 200,
+      "tiempo_ms": 4.5,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": true,\n  \"mensaje\": \"Check-in realizado con éxito\"\n}"
+    }
+  },
+  {
+    "id": "CP-41",
+    "nivel": "Integración",
+    "tecnica": "Funcional",
+    "req": "RF-10",
+    "titulo": "Verificador consulta los tours de su propia agencia",
+    "fecha": "2026-10-30T01:54:19.459Z",
+    "esperado": "HTTP 200 solo con sus tours",
+    "obtenido": "HTTP 200",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "GET",
+      "url": "http://127.0.0.1:3000/api/verificador/tours/agencia/2",
+      "autorizacion": "Bearer <token verif2>",
+      "headers": {}
+    },
+    "respuesta": {
+      "status": 200,
+      "tiempo_ms": 12.7,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "[\n  {\n    \"idtour\": 4,\n    \"nombre\": \"Galápagos: Fauna Única\",\n    \"cupos_totales\": 12,\n    \"cupos_disponibles\": 6,\n    \"fecha_inicio\": \"2026-10-01T05:00:00.000Z\",\n    \"fecha_retorno\": \"2026-10-05T05:00:00.000Z\",\n    \"nombre_agencia\": \"Galápagos Wild Expeditions\"\n  }\n]"
+    }
+  },
+  {
+    "id": "CP-42",
+    "nivel": "Integración",
+    "tecnica": "Seguridad",
+    "req": "RF-10",
+    "titulo": "Verificador consulta los tours de otra agencia",
+    "fecha": "2026-10-30T01:54:19.461Z",
+    "esperado": "HTTP 403",
+    "obtenido": "HTTP 403",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "GET",
+      "url": "http://127.0.0.1:3000/api/verificador/tours/agencia/1",
+      "autorizacion": "Bearer <token verif2>",
+      "headers": {}
+    },
+    "respuesta": {
+      "status": 403,
+      "tiempo_ms": 2,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": false,\n  \"mensaje\": \"No puedes acceder a información de otra agencia\"\n}"
+    }
+  },
+  {
+    "id": "CP-43",
+    "nivel": "Integración",
+    "tecnica": "Seguridad",
+    "req": "RF-10",
+    "titulo": "Verificador consulta los pasajeros de un tour de otra agencia",
+    "fecha": "2026-10-30T01:54:19.469Z",
+    "esperado": "HTTP 403",
+    "obtenido": "HTTP 200",
+    "veredicto": "No conforme",
+    "defecto": "DEF-05",
+    "nota": "",
+    "peticion": {
+      "metodo": "GET",
+      "url": "http://127.0.0.1:3000/api/verificador/reservas/tour/3",
+      "autorizacion": "Bearer <token verif2>",
+      "headers": {}
+    },
+    "respuesta": {
+      "status": 200,
+      "tiempo_ms": 7.3,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "[\n  {\n    \"idreserva\": 2,\n    \"nombre_pasajero\": \"María Torres\",\n    \"correo\": \"maria.torres@gmail.com\",\n    \"cantidad_cupos\": 1,\n    \"estado\": \"Asistió\"\n  },\n  {\n    \"idreserva\": 12,\n    \"nombre_pasajero\": \"QA Cliente A\",\n    \"correo\": \"qa.cliente.a@touristiq.test\",\n    \"cantidad_cupos\": 1,\n    \"estado\": \"Asistió\"\n  }\n]"
+    }
+  },
+  {
+    "id": "CP-38",
+    "nivel": "Integración",
+    "tecnica": "Seguridad",
+    "req": "RF-09, RNF-06",
+    "titulo": "Check-in con rol cliente",
+    "fecha": "2026-10-30T01:54:19.472Z",
+    "esperado": "HTTP 403",
+    "obtenido": "HTTP 403",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:3000/api/verificador/reservas/checkin-qr",
+      "autorizacion": "Bearer <token clienteA>",
+      "headers": {},
+      "body": {
+        "codigo_qr": "QR-QA0000000004"
+      }
+    },
+    "respuesta": {
+      "status": 403,
+      "tiempo_ms": 2.9,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": false,\n  \"mensaje\": \"No tienes permisos para realizar esta acción\"\n}"
+    }
+  },
+  {
+    "id": "CP-39",
+    "nivel": "Integración",
+    "tecnica": "Seguridad",
+    "req": "RF-09, RNF-06",
+    "titulo": "Check-in sin token",
+    "fecha": "2026-10-30T01:54:19.475Z",
+    "esperado": "HTTP 401",
+    "obtenido": "HTTP 401",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:3000/api/verificador/reservas/checkin-qr",
+      "autorizacion": "(sin token)",
+      "headers": {},
+      "body": {
+        "codigo_qr": "QR-QA0000000004"
+      }
+    },
+    "respuesta": {
+      "status": 401,
+      "tiempo_ms": 2.3,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": false,\n  \"mensaje\": \"No se proporcionó token de autenticación\"\n}"
+    }
+  },
+  {
+    "id": "CP-50",
+    "nivel": "Integración",
+    "tecnica": "Seguridad",
+    "req": "RF-09, RNF-06",
+    "titulo": "Token alterado (firma modificada)",
+    "fecha": "2026-10-30T01:54:19.478Z",
+    "esperado": "HTTP 401",
+    "obtenido": "HTTP 401",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "GET",
+      "url": "http://127.0.0.1:3000/api/reservas/cliente/11",
+      "autorizacion": "(token manipulado)",
+      "headers": {}
+    },
+    "respuesta": {
+      "status": 401,
+      "tiempo_ms": 2.2,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": false,\n  \"mensaje\": \"Token inválido o expirado\"\n}"
+    }
+  },
+  {
+    "id": "CP-51",
+    "nivel": "Integración",
+    "tecnica": "Seguridad",
+    "req": "RF-09, RNF-06",
+    "titulo": "Token con formato incorrecto",
+    "fecha": "2026-10-30T01:54:19.480Z",
+    "esperado": "HTTP 401",
+    "obtenido": "HTTP 401",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "GET",
+      "url": "http://127.0.0.1:3000/api/reservas/cliente/11",
+      "autorizacion": "(token manipulado)",
+      "headers": {}
+    },
+    "respuesta": {
+      "status": 401,
+      "tiempo_ms": 1.9,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": false,\n  \"mensaje\": \"Formato de token inválido\"\n}"
+    }
+  },
+  {
+    "id": "CP-55",
+    "nivel": "Sistema",
+    "tecnica": "Seguridad",
+    "req": "RNF-01",
+    "titulo": "Petición CORS desde un origen ajeno",
+    "fecha": "2026-10-30T01:54:19.489Z",
+    "esperado": "Origen ajeno sin Access-Control-Allow-Origin",
+    "obtenido": "HTTP 200",
+    "veredicto": "No conforme",
+    "defecto": "DEF-09",
+    "nota": "",
+    "peticion": {
+      "metodo": "GET",
+      "url": "http://127.0.0.1:3000/api/tours",
+      "autorizacion": "(sin token)",
+      "headers": {
+        "Origin": "http://sitio-ajeno.example"
+      }
+    },
+    "respuesta": {
+      "status": 200,
+      "tiempo_ms": 8.8,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "(listado de tours omitido)"
+    }
+  },
+  {
+    "id": "CP-56",
+    "nivel": "Sistema",
+    "tecnica": "Seguridad",
+    "req": "RNF-01",
+    "titulo": "Cabeceras de seguridad HTTP",
+    "fecha": "2026-10-30T01:54:19.490Z",
+    "esperado": "CSP, X-Frame-Options y X-Content-Type-Options presentes; sin X-Powered-By",
+    "obtenido": "HTTP 200",
+    "veredicto": "No conforme",
+    "defecto": "DEF-11",
+    "nota": "Faltan: content-security-policy, x-frame-options, x-content-type-options. X-Powered-By: Express",
+    "peticion": {
+      "metodo": "GET",
+      "url": "http://127.0.0.1:3000/api/tours",
+      "autorizacion": "(sin token)",
+      "headers": {
+        "Origin": "http://sitio-ajeno.example"
+      }
+    },
+    "respuesta": {
+      "status": 200,
+      "tiempo_ms": 8.8,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "(listado de tours omitido)"
+    }
+  },
+  {
+    "id": "CP-60",
+    "nivel": "Integración",
+    "tecnica": "Seguridad",
+    "req": "RF-09, RNF-06",
+    "titulo": "Un asociado registra personal con rol «superadmin»",
+    "fecha": "2026-10-30T01:54:19.593Z",
+    "esperado": "HTTP 403 (un asociado solo puede crear verificadores)",
+    "obtenido": "HTTP 201",
+    "veredicto": "No conforme",
+    "defecto": "DEF-18",
+    "nota": "",
+    "peticion": {
+      "metodo": "POST",
+      "url": "http://127.0.0.1:3000/api/registro-personal",
+      "autorizacion": "Bearer <token asociado1>",
+      "headers": {},
+      "body": {
+        "nombre": "QA Escalada",
+        "correo": "qa.escalada@touristiq.test",
+        "contrasena": "QaTuristiq-2026",
+        "rol": "superadmin",
+        "fecha_nacimiento": "1990-01-01"
+      }
+    },
+    "respuesta": {
+      "status": 201,
+      "tiempo_ms": 103.4,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": true,\n  \"mensaje\": \"¡Personal interno registrado con éxito!\",\n  \"usuario\": {\n    \"idusuario\": 17,\n    \"nombre\": \"QA Escalada\",\n    \"correo\": \"qa.escalada@touristiq.test\",\n    \"rol\": \"superadmin\",\n    \"idasociado\": 1\n  }\n}"
+    }
+  },
+  {
+    "id": "CP-61",
+    "nivel": "Sistema",
+    "tecnica": "Seguridad",
+    "req": "RF-09",
+    "titulo": "La cuenta creada en CP-60 entra al panel de superadmin",
+    "fecha": "2026-10-30T01:54:19.700Z",
+    "esperado": "HTTP 401/403",
+    "obtenido": "HTTP 200",
+    "veredicto": "No conforme",
+    "defecto": "DEF-18",
+    "nota": "Inicio de sesión de la cuenta creada: rol «superadmin».",
+    "peticion": {
+      "metodo": "GET",
+      "url": "http://127.0.0.1:3000/api/superadmin/usuarios",
+      "autorizacion": "Bearer <token escalada>",
+      "headers": {}
+    },
+    "respuesta": {
+      "status": 200,
+      "tiempo_ms": 5.7,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "13 usuarios del sistema devueltos (lista omitida)"
+    }
+  },
+  {
+    "id": "CP-62",
+    "nivel": "Integración",
+    "tecnica": "Seguridad",
+    "req": "RF-10",
+    "titulo": "Cliente B elimina la reseña del cliente A enviando su idcliente",
+    "fecha": "2026-10-30T01:54:19.714Z",
+    "esperado": "HTTP 403",
+    "obtenido": "HTTP 200",
+    "veredicto": "No conforme",
+    "defecto": "DEF-19",
+    "nota": "",
+    "peticion": {
+      "metodo": "DELETE",
+      "url": "http://127.0.0.1:3000/api/opiniones/6",
+      "autorizacion": "Bearer <token clienteB>",
+      "headers": {},
+      "body": {
+        "idcliente": 11
+      }
+    },
+    "respuesta": {
+      "status": 200,
+      "tiempo_ms": 13.7,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": true,\n  \"mensaje\": \"Reseña eliminada con éxito.\"\n}"
+    }
+  },
+  {
+    "id": "CP-63",
+    "nivel": "Integración",
+    "tecnica": "Seguridad",
+    "req": "RF-10",
+    "titulo": "Asociado de Andes apela la suspensión de un tour de Galápagos",
+    "fecha": "2026-10-30T01:54:19.720Z",
+    "esperado": "HTTP 403/404",
+    "obtenido": "HTTP 200",
+    "veredicto": "No conforme",
+    "defecto": "DEF-20",
+    "nota": "",
+    "peticion": {
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:3000/api/tours/4/apelar",
+      "autorizacion": "Bearer <token asociado1>",
+      "headers": {},
+      "body": {
+        "motivo": "Apelación QA hecha por otra agencia"
+      }
+    },
+    "respuesta": {
+      "status": 200,
+      "tiempo_ms": 5.2,
+      "cabeceras": {
+        "access-control-allow-origin": "*",
+        "x-powered-by": "Express",
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "strict-transport-security": null
+      },
+      "cuerpo": "{\n  \"ok\": true,\n  \"mensaje\": \"Apelación enviada correctamente.\"\n}"
+    }
+  },
+  {
+    "id": "CP-U-09",
+    "nivel": "Unidad",
+    "tecnica": "Caja blanca",
+    "req": "RF-20, RNF-07",
+    "titulo": "Dos reservas sobre el último cupo del tour 8",
+    "fecha": "2026-10-30T01:54:19.823Z",
+    "esperado": "La segunda reserva se rechaza y cupos_disponibles nunca es negativo",
+    "obtenido": "[{\"idtour\":8,\"cupos_totales\":25,\"cupos_disponibles\":-1}]",
+    "veredicto": "No conforme",
+    "defecto": "DEF-01",
+    "nota": "Reproduce a nivel de datos la sobreventa de HT-03. Todo se deshace con ROLLBACK.",
+    "peticion": {
+      "metodo": "SQL (transacción con ROLLBACK)",
+      "url": "PostgreSQL · touristiq",
+      "body": "UPDATE tour SET cupos_disponibles = 1 WHERE idtour = 8;\nCALL sp_registrar_reserva(1, 8, 1, 23.00, 'QR-QAUNIT00001');\nCALL sp_registrar_reserva(2, 8, 1, 23.00, 'QR-QAUNIT00002');\nSELECT idtour, cupos_totales, cupos_disponibles FROM tour WHERE idtour = 8;"
+    },
+    "respuesta": {
+      "cuerpo": "[\n  {\n    \"sql\": \"UPDATE tour SET cupos_disponibles = 1 WHERE idtour = 8\",\n    \"filas\": [],\n    \"comando\": \"UPDATE\"\n  },\n  {\n    \"sql\": \"CALL sp_registrar_reserva(1, 8, 1, 23.00, 'QR-QAUNIT00001')\",\n    \"filas\": [],\n    \"comando\": \"CALL\"\n  },\n  {\n    \"sql\": \"CALL sp_registrar_reserva(2, 8, 1, 23.00, 'QR-QAUNIT00002')\",\n    \"filas\": [],\n    \"comando\": \"CALL\"\n  },\n  {\n    \"sql\": \"SELECT idtour, cupos_totales, cupos_disponibles FROM tour WHERE idtour = 8\",\n    \"filas\": [\n      {\n        \"idtour\": 8,\n        \"cupos_totales\": 25,\n        \"cupos_disponibles\": -1\n      }\n    ],\n    \"comando\": \"SELECT\"\n  }\n]"
+    }
+  },
+  {
+    "id": "CP-U-10",
+    "nivel": "Unidad",
+    "tecnica": "Caja negra",
+    "req": "RF-20",
+    "titulo": "Descuento automático de 2 cupos (trigger)",
+    "fecha": "2026-10-30T01:54:19.891Z",
+    "esperado": "cupos_disponibles disminuye exactamente en 2",
+    "obtenido": "[{\"idtour\":8,\"despues\":23}]",
+    "veredicto": "Conforme",
+    "defecto": "—",
+    "nota": "",
+    "peticion": {
+      "metodo": "SQL (transacción con ROLLBACK)",
+      "url": "PostgreSQL · touristiq",
+      "body": "SELECT idtour, cupos_disponibles AS antes FROM tour WHERE idtour = 8;\nCALL sp_registrar_reserva(1, 8, 2, 46.00, 'QR-QAUNIT00003');\nSELECT idtour, cupos_disponibles AS despues FROM tour WHERE idtour = 8;"
+    },
+    "respuesta": {
+      "cuerpo": "[\n  {\n    \"sql\": \"SELECT idtour, cupos_disponibles AS antes FROM tour WHERE idtour = 8\",\n    \"filas\": [\n      {\n        \"idtour\": 8,\n        \"antes\": 25\n      }\n    ],\n    \"comando\": \"SELECT\"\n  },\n  {\n    \"sql\": \"CALL sp_registrar_reserva(1, 8, 2, 46.00, 'QR-QAUNIT00003')\",\n    \"filas\": [],\n    \"comando\": \"CALL\"\n  },\n  {\n    \"sql\": \"SELECT idtour, cupos_disponibles AS despues FROM tour WHERE idtour = 8\",\n    \"filas\": [\n      {\n        \"idtour\": 8,\n        \"despues\": 23\n      }\n    ],\n    \"comando\": \"SELECT\"\n  }\n]"
+    }
+  },
+  {
+    "id": "CP-U-08",
+    "nivel": "Unidad",
+    "tecnica": "Oráculo",
+    "req": "RF-18, RF-04",
+    "titulo": "Total de la BD frente al monto enviado a Stripe (precio 10,03 × 3)",
+    "fecha": "2026-10-30T01:54:20.075Z",
+    "esperado": "Ambos totales iguales",
+    "obtenido": "[{\"total_bd\":\"34.60\",\"total_stripe\":\"34.59\"}]",
+    "veredicto": "No conforme",
+    "defecto": "DEF-13",
+    "nota": "Replica la fórmula de pago.controller.js: unit_amount = Math.round((total / cupos) * 100).",
+    "peticion": {
+      "metodo": "SQL (transacción con ROLLBACK)",
+      "url": "PostgreSQL · touristiq",
+      "body": "SELECT ROUND(10.03 * 3 * 1.15, 2) AS total_bd, ROUND(ROUND(10.03 * 3 * 1.15, 2) / 3, 2) * 3 AS total_stripe;"
+    },
+    "respuesta": {
+      "cuerpo": "[\n  {\n    \"sql\": \"SELECT ROUND(10.03 * 3 * 1.15, 2) AS total_bd, ROUND(ROUND(10.03 * 3 * 1.15, 2) / 3, 2) * 3 AS total_stripe\",\n    \"filas\": [\n      {\n        \"total_bd\": \"34.60\",\n        \"total_stripe\": \"34.59\"\n      }\n    ],\n    \"comando\": \"SELECT\"\n  }\n]"
+    }
+  },
+  {
+    "id": "CP-U-11",
+    "nivel": "Unidad",
+    "tecnica": "Inspección de datos",
+    "req": "RF-18, RNF-07",
+    "titulo": "total_pago guardado frente a precio × cupos × 1,15",
+    "fecha": "2026-10-30T01:54:20.275Z",
+    "esperado": "total_pago = esperado en todas las reservas",
+    "obtenido": "[{\"idreserva\":1,\"cantidad_cupos\":2,\"precio\":\"25.00\",\"total_pago\":\"50.00\",\"esperado\":\"57.50\"},{\"idreserva\":2,\"cantidad_cupos\":1,\"precio\":\"30.00\",\"total_pago\":\"30.00\",\"esperado\":\"34.50\"},{\"idreserva\":3,\"cantidad_cupos\":2,\"precio\":\"350.00\",\"total_pago\":\"700.00\",\"esperado\":\"805.00\"},{\"idreserva\":4,\"cantidad_cupos\":3,\"precio\":\"40.00\",\"total_pago\":\"120.00\",\"esperado\":\"138.00\"},{\"idreserva\":5,\"cantidad_cupos\":1,\"precio\":\"45.00\",\"total_pago\":\"45.00\",\"esperado\":\"51.75\"},{\"idreserva\":6,\"cantidad_cupos\":2,\"precio\":\"35.00\",\"total_pago\":\"70.00\",\"esperado\":\"80.50\"},{\"idreserva\":7,\"cantidad_cupos\":1,\"precio\":\"60.00\",\"total_pago\":\"69.00\",\"esperado\":\"69.00\"},{\"idreserva\":8,\"cantidad_cupos\":1,\"precio\":\"350.00\",\"total_pago\":\"402.50\",\"esperado\":\"402.50\"},{\"idreserva\":9,\"cantidad_cupos\":1,\"precio\":\"40.00\",\"total_pago\":\"46.00\",\"esperado\":\"46.00\"},{\"idreserva\":10,\"cantidad_cupos\":1,\"precio\":\"35.00\",\"total_pago\":\"40.25\",\"esperado\":\"40.25\"},{\"idreserva\":11,\"cantidad_cupos\":1,\"precio\":\"60.00\",\"total_pago\":\"69.00\",\"esperado\":\"69.00\"}]",
+    "veredicto": "No conforme",
+    "defecto": "DEF-21",
+    "nota": "",
+    "peticion": {
+      "metodo": "SQL (transacción con ROLLBACK)",
+      "url": "PostgreSQL · touristiq",
+      "body": "SELECT r.idreserva, r.cantidad_cupos, t.precio, r.total_pago, ROUND(t.precio * r.cantidad_cupos * 1.15, 2) AS esperado\n   FROM reserva r JOIN tour t USING(idtour) WHERE r.codigo_qr NOT LIKE 'QR-QA%' ORDER BY 1;"
+    },
+    "respuesta": {
+      "cuerpo": "[\n  {\n    \"sql\": \"SELECT r.idreserva, r.cantidad_cupos, t.precio, r.total_pago, ROUND(t.precio * r.cantidad_cupos * 1.15, 2) AS esperado\\n   FROM reserva r JOIN tour t USING(idtour) WHERE r.codigo_qr NOT LIKE 'QR-QA%' ORDER BY 1\",\n    \"filas\": [\n      {\n        \"idreserva\": 1,\n        \"cantidad_cupos\": 2,\n        \"precio\": \"25.00\",\n        \"total_pago\": \"50.00\",\n        \"esperado\": \"57.50\"\n      },\n      {\n        \"idreserva\": 2,\n        \"cantidad_cupos\": 1,\n        \"precio\": \"30.00\",\n        \"total_pago\": \"30.00\",\n        \"esperado\": \"34.50\"\n      },\n      {\n        \"idreserva\": 3,\n        \"cantidad_cupos\": 2,\n        \"precio\": \"350.00\",\n        \"total_pago\": \"700.00\",\n        \"esperado\": \"805.00\"\n      },\n      {\n        \"idreserva\": 4,\n        \"cantidad_cupos\": 3,\n        \"precio\": \"40.00\",\n        \"total_pago\": \"120.00\",\n        \"esperado\": \"138.00\"\n      },\n      {\n        \"idreserva\": 5,\n        \"cantidad_cupos\": 1,\n        \"precio\": \"45.00\",\n        \"total_pago\": \"45.00\",\n        \"esperado\": \"51.75\"\n      },\n      {\n        \"idreserva\": 6,\n        \"cantidad_cupos\": 2,\n        \"precio\": \"35.00\",\n        \"total_pago\": \"70.00\",\n        \"esperado\": \"80.50\"\n      },\n      {\n        \"idreserva\": 7,\n        \"cantidad_cupos\": 1,\n        \"precio\": \"60.00\",\n        \"total_pago\": \"69.00\",\n        \"esperado\": \"69.00\"\n      },\n      {\n        \"idreserva\": 8,\n        \"cantidad_cupos\": 1,\n        \"precio\": \"350.00\",\n        \"total_pago\": \"402.50\",\n        \"esperado\": \"402.50\"\n      },\n      {\n        \"idreserva\": 9,\n        \"cantidad_cupos\": 1,\n        \"precio\": \"40.00\",\n        \"total_pago\": \"46.00\",\n        \"esperado\": \"46.00\"\n      },\n      {\n        \"idreserva\": 10,\n        \"cantidad_cupos\": 1,\n        \"precio\": \"35.00\",\n        \"total_pago\": \"40.25\",\n        \"esperado\": \"4\n… (recortado)"
+    }
+  }
+]

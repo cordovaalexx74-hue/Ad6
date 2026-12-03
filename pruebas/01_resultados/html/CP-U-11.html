@@ -1,0 +1,102 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>CP-U-11</title><style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f4f6f8;color:#1d2433}
+.hoja{max-width:980px;margin:18px auto;background:#fff;border:1px solid #d9dee5;border-radius:8px;overflow:hidden}
+header{padding:14px 20px;background:#1f3a5f;color:#fff;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:19px;margin:0} header span{font-size:12px;opacity:.85}
+.v{padding:4px 12px;border-radius:14px;font-weight:700;font-size:13px}
+.ok{background:#d8f3e0;color:#146c2e}.nok{background:#fde2e1;color:#a4161a}
+table{border-collapse:collapse;width:100%;font-size:13px} td,th{border-bottom:1px solid #e6e9ee;padding:7px 12px;text-align:left;vertical-align:top}
+th{width:170px;background:#f7f9fb;color:#4a5568;font-weight:600}
+pre{margin:0;background:#0f1724;color:#d6e2f0;padding:10px 12px;border-radius:6px;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:330px;overflow:hidden}
+footer{font-size:11px;color:#6b7280;padding:8px 20px;border-top:1px solid #e6e9ee}
+</style></head><body><div class="hoja">
+<header><div><h1>EV-F7-CP-U-11 · total_pago guardado frente a precio × cupos × 1,15</h1><span>TuristiQ · Auditoría de calidad · ejecución 29/10/2026, 8:54:20 p. m.</span></div>
+<span class="v nok">No conforme</span></header>
+<table>
+<tr><th>Requisito</th><td>RF-18, RNF-07</td></tr>
+<tr><th>Nivel · técnica</th><td>Unidad · Inspección de datos</td></tr>
+<tr><th>Petición</th><td><pre>SQL (transacción con ROLLBACK) PostgreSQL · touristiq
+Authorization: —
+
+SELECT r.idreserva, r.cantidad_cupos, t.precio, r.total_pago, ROUND(t.precio * r.cantidad_cupos * 1.15, 2) AS esperado
+   FROM reserva r JOIN tour t USING(idtour) WHERE r.codigo_qr NOT LIKE 'QR-QA%' ORDER BY 1;</pre></td></tr>
+<tr><th>Resultado esperado</th><td>total_pago = esperado en todas las reservas</td></tr>
+<tr><th>Resultado obtenido</th><td><b>[{"idreserva":1,"cantidad_cupos":2,"precio":"25.00","total_pago":"50.00","esperado":"57.50"},{"idreserva":2,"cantidad_cupos":1,"precio":"30.00","total_pago":"30.00","esperado":"34.50"},{"idreserva":3,"cantidad_cupos":2,"precio":"350.00","total_pago":"700.00","esperado":"805.00"},{"idreserva":4,"cantidad_cupos":3,"precio":"40.00","total_pago":"120.00","esperado":"138.00"},{"idreserva":5,"cantidad_cupos":1,"precio":"45.00","total_pago":"45.00","esperado":"51.75"},{"idreserva":6,"cantidad_cupos":2,"precio":"35.00","total_pago":"70.00","esperado":"80.50"},{"idreserva":7,"cantidad_cupos":1,"precio":"60.00","total_pago":"69.00","esperado":"69.00"},{"idreserva":8,"cantidad_cupos":1,"precio":"350.00","total_pago":"402.50","esperado":"402.50"},{"idreserva":9,"cantidad_cupos":1,"precio":"40.00","total_pago":"46.00","esperado":"46.00"},{"idreserva":10,"cantidad_cupos":1,"precio":"35.00","total_pago":"40.25","esperado":"40.25"},{"idreserva":11,"cantidad_cupos":1,"precio":"60.00","total_pago":"69.00","esperado":"69.00"}]</b></td></tr>
+<tr><th>Respuesta</th><td><pre>[
+  {
+    "sql": "SELECT r.idreserva, r.cantidad_cupos, t.precio, r.total_pago, ROUND(t.precio * r.cantidad_cupos * 1.15, 2) AS esperado\n   FROM reserva r JOIN tour t USING(idtour) WHERE r.codigo_qr NOT LIKE 'QR-QA%' ORDER BY 1",
+    "filas": [
+      {
+        "idreserva": 1,
+        "cantidad_cupos": 2,
+        "precio": "25.00",
+        "total_pago": "50.00",
+        "esperado": "57.50"
+      },
+      {
+        "idreserva": 2,
+        "cantidad_cupos": 1,
+        "precio": "30.00",
+        "total_pago": "30.00",
+        "esperado": "34.50"
+      },
+      {
+        "idreserva": 3,
+        "cantidad_cupos": 2,
+        "precio": "350.00",
+        "total_pago": "700.00",
+        "esperado": "805.00"
+      },
+      {
+        "idreserva": 4,
+        "cantidad_cupos": 3,
+        "precio": "40.00",
+        "total_pago": "120.00",
+        "esperado": "138.00"
+      },
+      {
+        "idreserva": 5,
+        "cantidad_cupos": 1,
+        "precio": "45.00",
+        "total_pago": "45.00",
+        "esperado": "51.75"
+      },
+      {
+        "idreserva": 6,
+        "cantidad_cupos": 2,
+        "precio": "35.00",
+        "total_pago": "70.00",
+        "esperado": "80.50"
+      },
+      {
+        "idreserva": 7,
+        "cantidad_cupos": 1,
+        "precio": "60.00",
+        "total_pago": "69.00",
+        "esperado": "69.00"
+      },
+      {
+        "idreserva": 8,
+        "cantidad_cupos": 1,
+        "precio": "350.00",
+        "total_pago": "402.50",
+        "esperado": "402.50"
+      },
+      {
+        "idreserva": 9,
+        "cantidad_cupos": 1,
+        "precio": "40.00",
+        "total_pago": "46.00",
+        "esperado": "46.00"
+      },
+      {
+        "idreserva": 10,
+        "cantidad_cupos": 1,
+        "precio": "35.00",
+        "total_pago": "40.25",
+        "esperado": "4
+… (recortado)</pre></td></tr>
+
+<tr><th>Defecto vinculado</th><td>DEF-21</td></tr>
+
+</table><footer>Generado por 00_scripts/run_pruebas.mjs · datos de prueba de fixtures_crear.mjs · resultado completo en 01_resultados/resultados.json</footer></div></body></html>

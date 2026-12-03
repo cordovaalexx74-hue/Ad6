@@ -1,0 +1,112 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>NP-12</title><style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f4f6f8;color:#1d2433}
+.hoja{max-width:980px;margin:18px auto;background:#fff;border:1px solid #d9dee5;border-radius:8px;overflow:hidden}
+header{padding:14px 20px;background:#003087;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{font-size:19px;margin:0} header span{font-size:12px;opacity:.85}
+.v{padding:4px 12px;border-radius:14px;font-weight:700;font-size:13px;white-space:nowrap}
+.ok{background:#d8f3e0;color:#146c2e}.nok{background:#fde2e1;color:#a4161a}.inv{background:#fff1c2;color:#7a5200}
+table{border-collapse:collapse;width:100%;font-size:13px} td,th{border-bottom:1px solid #e6e9ee;padding:7px 12px;text-align:left;vertical-align:top}
+th{width:170px;background:#f7f9fb;color:#4a5568;font-weight:600}
+pre{margin:0;background:#0f1724;color:#d6e2f0;padding:10px 12px;border-radius:6px;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:430px;overflow:hidden}
+.add{color:#7ee787}.del{color:#ff7b72}.hunk{color:#79c0ff}
+footer{font-size:11px;color:#6b7280;padding:8px 20px;border-top:1px solid #e6e9ee}
+h2{font-size:15px;margin:16px 20px 6px}
+</style><style>.hoja{max-width:980px}</style></head><body><div class="hoja">
+<header><div><h1>EV-SC01-NP-12 · Flujo completo con Stripe después del cambio y pasarela de cada reserva</h1><span>TuristiQ · Solicitud de cambio SC-01 (PayPal, modo sandbox) · ejecución 5/11/2026, 12:39:01 a. m.</span></div>
+<span class="v ok">Conforme</span></header>
+<table>
+<tr><th>Requisito o riesgo</th><td>RF-04, RIE-16</td></tr>
+<tr><th>Nivel · técnica</th><td>Sistema · Regresión (interfaz)</td></tr>
+<tr><th>Petición</th><td><pre>Interfaz + GET Detalle del tour → «Pagar con tarjeta (Stripe)» → checkout.stripe.com → /pago-reserva · GET http://127.0.0.1:3000/api/reservas/cliente/14</pre></td></tr>
+<tr><th>Resultado esperado</th><td>Stripe funciona igual y cada reserva indica su pasarela</td></tr>
+<tr><th>Resultado obtenido</th><td><b>Reserva Stripe 32 (QR-A8129722AFCB) · 7 reservas QA, todas con pasarela · «Mis reservas» devuelve la pasarela</b></td></tr>
+<tr><th>Respuesta y datos</th><td><pre>{
+  "reserva_stripe": {
+    "idreserva": 32,
+    "idcliente": 14,
+    "cantidad_cupos": 1,
+    "total_pago": "34.50",
+    "estado": "Pagado",
+    "codigo_qr": "QR-A8129722AFCB",
+    "pasarela": "stripe",
+    "referencia_pago": null,
+    "fecha_reserva": "2026-11-05T05:38:30.041Z"
+  },
+  "reservas_qa_con_pasarela": [
+    {
+      "idreserva": 23,
+      "tour": "QA SC-01 Tour PayPal",
+      "pasarela": "paypal",
+      "referencia_pago": "50X49178TG5561223",
+      "codigo_qr": "QR-30B36A9BC810",
+      "total_pago": "69.00"
+    },
+    {
+      "idreserva": 24,
+      "tour": "QA SC-01 Tour PayPal",
+      "pasarela": "paypal",
+      "referencia_pago": "1AR37658LA940594G",
+      "codigo_qr": "QR-7B5FC3AE2293",
+      "total_pago": "34.50"
+    },
+    {
+      "idreserva": 28,
+      "tour": "QA SC-01 Último cupo (repetición)",
+      "pasarela": "stripe",
+      "referencia_pago": null,
+      "codigo_qr": "QR-02D6D148D5A4",
+      "total_pago": "34.50"
+    },
+    {
+      "idreserva": 29,
+      "tour": "QA SC-01 Último cupo (repetición)",
+      "pasarela": "paypal",
+      "referencia_pago": "07C07134U9733992W",
+      "codigo_qr": "QR-E152566EEC16",
+      "total_pago": "34.50"
+    },
+    {
+      "idreserva": 30,
+      "tour": "QA SC-01 Último cupo (repetición)",
+      "pasarela": "stripe",
+      "referencia_pago": null,
+      "codigo_qr": "QR-667C1D7F5FA9",
+      "total_pago": "34.50"
+    },
+    {
+      "idreserva": 31,
+      "tour": "QA SC-01 Tour PayPal",
+      "pasarela": "paypal",
+      "referencia_pago": "43M54044MP925740D",
+      "codigo_qr": "QR-1927374AB6D1",
+      "total_pago": "34.50"
+    },
+    {
+      "idreserva": 32,
+      "tour": "QA SC-01 Tour PayPal",
+      "pasarela": "stripe",
+      "referencia_pago": null,
+      "codigo_qr": "QR-A8129722AFCB",
+      "total_pago": "34.50"
+    }
+  ],
+  "mis_reservas_cliente_B": [
+    {
+      "idreserva": 27,
+      "idtour": 11,
+      "cantidad_cupos": 1,
+      "total_pago": "34.50",
+      "estado": "Pagado",
+      "codigo_qr": "QR-8270278F2094",
+      "fecha_reserva": "2026-11-05T05:32:16.687Z",
+      "idcliente": 14,
+      "nombre_tour": "QA SC-01 Último cupo",
+      "pasarela": "stripe"
+    },
+    {
+      "idreserva": 26,
+     
+… (recortado)</pre></td></tr>
+<tr><th>Defecto vinculado</th><td>—</td></tr>
+<tr><th>Nota</th><td>Capturas EV-SC01-UI-06 a UI-08.</td></tr>
+</table><footer>Generado por 00_scripts/np_pruebas.mjs · resultado completo en 01_resultados/np_resultados.json</footer></div></body></html>

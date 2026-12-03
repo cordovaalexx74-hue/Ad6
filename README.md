@@ -1,59 +1,42 @@
 # TuristiQ
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
+Plataforma web para la venta y el control de tours. Las agencias publican tours con cupos, precio y fechas; los clientes reservan y pagan con Stripe o PayPal y reciben un código QR; el verificador de la agencia valida la asistencia leyendo ese código.
 
-## Development server
+- Frontend: Angular 21 (`src/app`)
+- Backend: Node.js con Express 5 (`backend/src`)
+- Base de datos: PostgreSQL (`database/tourBD.sql` y `backend/migraciones`)
 
-To start a local development server, run:
+## Estructura del repositorio
 
-```bash
-ng serve
-```
+| Carpeta | Contenido | Elementos de configuración |
+|---|---|---|
+| `src/` | Código del frontend y pruebas unitarias | EC-04, EC-14 |
+| `backend/src/` | Código del backend | EC-05, EC-06 |
+| `backend/migraciones/` | Scripts de cambio de esquema | EC-08 |
+| `database/` | Volcado base de la base de datos | EC-07 |
+| `docs/` | Requisitos, arquitectura, manual y auditoría | EC-01, EC-02, EC-03, EC-16 |
+| `pruebas/` | Scripts de pruebas de la API y sus resultados | EC-15 |
+| `gestion-configuracion/` | Plan, matriz de elementos, solicitudes de cambio y actas | EC-17 |
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Instalación
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Los pasos completos están en `docs/TQ-MAN-INST_v1.0.pdf`. En resumen:
 
 ```bash
-ng build
+git checkout v1.1.1                    # o la versión que se quiera instalar
+psql -d touristiq -f database/tourBD.sql
+psql -d touristiq -f backend/migraciones/SC-01_paypal.sql
+cp backend/.env.example backend/.env   # completar los valores
+cd backend && npm install && node src/app.js
+cd .. && npm install && ng serve
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Versiones
 
-## Running unit tests
+Las versiones siguen versionado semántico y se marcan con etiquetas `vX.Y.Z`. El detalle de cada una está en `CHANGELOG.md`. Ningún cambio entra a `main` sin una solicitud de cambio aprobada (`gestion-configuracion/solicitudes`).
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Para comprobar que una versión no fue alterada:
 
 ```bash
-ng test
+node gestion-configuracion/verificar_huella.mjs v1.0.0
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

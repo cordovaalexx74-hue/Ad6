@@ -1,0 +1,120 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>NP-07</title><style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f4f6f8;color:#1d2433}
+.hoja{max-width:980px;margin:18px auto;background:#fff;border:1px solid #d9dee5;border-radius:8px;overflow:hidden}
+header{padding:14px 20px;background:#003087;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{font-size:19px;margin:0} header span{font-size:12px;opacity:.85}
+.v{padding:4px 12px;border-radius:14px;font-weight:700;font-size:13px;white-space:nowrap}
+.ok{background:#d8f3e0;color:#146c2e}.nok{background:#fde2e1;color:#a4161a}.inv{background:#fff1c2;color:#7a5200}
+table{border-collapse:collapse;width:100%;font-size:13px} td,th{border-bottom:1px solid #e6e9ee;padding:7px 12px;text-align:left;vertical-align:top}
+th{width:170px;background:#f7f9fb;color:#4a5568;font-weight:600}
+pre{margin:0;background:#0f1724;color:#d6e2f0;padding:10px 12px;border-radius:6px;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:430px;overflow:hidden}
+.add{color:#7ee787}.del{color:#ff7b72}.hunk{color:#79c0ff}
+footer{font-size:11px;color:#6b7280;padding:8px 20px;border-top:1px solid #e6e9ee}
+h2{font-size:15px;margin:16px 20px 6px}
+</style><style>.hoja{max-width:980px}</style></head><body><div class="hoja">
+<header><div><h1>EV-SC01-NP-07 · Última plaza: un cliente paga con Stripe y otro con PayPal</h1><span>TuristiQ · Solicitud de cambio SC-01 (PayPal, modo sandbox) · ejecución 5/11/2026, 12:35:16 a. m.</span></div>
+<span class="v nok">No conforme</span></header>
+<table>
+<tr><th>Requisito o riesgo</th><td>RF-20, DEF-01</td></tr>
+<tr><th>Nivel · técnica</th><td>Sistema · Concurrencia entre pasarelas</td></tr>
+<tr><th>Petición</th><td><pre>POST http://127.0.0.1:3000/api/pagos/confirmar (clienteB) y http://127.0.0.1:3000/api/pagos/paypal/capturar (clienteA)
+
+tour QA con 1 cupo</pre></td></tr>
+<tr><th>Resultado esperado</th><td>Una sola reserva y cupos_disponibles nunca negativo</td></tr>
+<tr><th>Resultado obtenido</th><td><b>a) Stripe primero: Stripe 200, PayPal 409 (reembolso), cupos 1→0→0 · b) PayPal primero: PayPal 200, Stripe 200, cupos 1→0→-1</b></td></tr>
+<tr><th>Respuesta y datos</th><td><pre>{
+  "a": {
+    "stripe": {
+      "ok": true,
+      "mensaje": "Pago verificado y reserva registrada correctamente.",
+      "codigo_qr": "QR-02D6D148D5A4"
+    },
+    "paypal": {
+      "ok": false,
+      "error": "El tour se quedó sin cupos; el pago fue reembolsado."
+    },
+    "orden_paypal": {
+      "id": "3LS75980JT050604B",
+      "status": "COMPLETED",
+      "amount": {
+        "currency_code": "USD",
+        "value": "34.50",
+        "breakdown": {}
+      },
+      "captures": [
+        {
+          "id": "44806776VC120833U",
+          "status": "REFUNDED",
+          "amount": {
+            "currency_code": "USD",
+            "value": "34.50"
+          }
+        }
+      ],
+      "refunds": [
+        {
+          "id": "10746910WD2950010",
+          "status": "COMPLETED",
+          "amount": {
+            "currency_code": "USD",
+            "value": "34.50"
+          }
+        }
+      ]
+    },
+    "cupos": [
+      1,
+      0,
+      0
+    ]
+  },
+  "b": {
+    "paypal": {
+      "ok": true,
+      "mensaje": "Pago con PayPal verificado y reserva registrada correctamente.",
+      "codigo_qr": "QR-E152566EEC16",
+      "idreserva": 29,
+      "monto": "34.50",
+      "moneda": "USD"
+    },
+    "stripe": {
+      "ok": true,
+      "mensaje": "Pago verificado y reserva registrada correctamente.",
+      "codigo_qr": "QR-667C1D7F5FA9"
+    },
+    "cupos": [
+      1,
+      0,
+      -1
+    ]
+  },
+  "reservas_del_tour": [
+    {
+      "idreserva": 28,
+      "idcliente": 14,
+      "cantidad_cupos": 1,
+      "pasarela": "stripe",
+      "referencia_pago": null,
+      "codigo_qr": "QR-02D6D148D5A4"
+    },
+    {
+      "idreserva": 29,
+      "idcliente": 13,
+      "cantidad_cupos": 1,
+      "pasarela": "paypal",
+      "referencia_pago": "07C07134U9733992W",
+      "codigo_qr": "QR-E152566EEC16"
+    },
+    {
+      "idreserva": 30,
+      "idcliente": 14,
+      "cantidad_cupos": 1,
+      "pasarela": "stripe",
+      "referencia_pago": null,
+      "codigo_qr": "QR-667C1D7F5FA9"
+    }
+  ]
+}</pre></td></tr>
+<tr><th>Defecto vinculado</th><td>DEF-01</td></tr>
+<tr><th>Nota</th><td>El camino de PayPal bloquea el tour y reembolsa si ya no hay cupo. El camino de Stripe no se modificó (fuera del alcance de SC-01) y conserva DEF-01: si confirma después, deja el cupo en negativo.</td></tr>
+</table><footer>Generado por 00_scripts/np_pruebas.mjs · resultado completo en 01_resultados/np_resultados.json</footer></div></body></html>

@@ -1,0 +1,16 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Carga</title><style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f4f6f8;color:#1d2433}
+.hoja{max-width:980px;margin:18px auto;background:#fff;border:1px solid #d9dee5;border-radius:8px;overflow:hidden}
+header{padding:14px 20px;background:#1f3a5f;color:#fff;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:19px;margin:0} header span{font-size:12px;opacity:.85}
+.v{padding:4px 12px;border-radius:14px;font-weight:700;font-size:13px}
+.ok{background:#d8f3e0;color:#146c2e}.nok{background:#fde2e1;color:#a4161a}
+table{border-collapse:collapse;width:100%;font-size:13px} td,th{border-bottom:1px solid #e6e9ee;padding:7px 12px;text-align:left;vertical-align:top}
+th{width:170px;background:#f7f9fb;color:#4a5568;font-weight:600}
+pre{margin:0;background:#0f1724;color:#d6e2f0;padding:10px 12px;border-radius:6px;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:330px;overflow:hidden}
+footer{font-size:11px;color:#6b7280;padding:8px 20px;border-top:1px solid #e6e9ee}
+</style>
+<style>.hoja{max-width:1200px} th{width:auto}</style></head><body><div class="hoja">
+<header><div><h1>EV-F7-CARGA · Rendimiento con carga nominal (10) y del cambio (50 = ×5)</h1><span>RNF-02 · Local: Node.js + Express 5 + PostgreSQL, un solo equipo · 29/10/2026, 8:55:31 p. m.</span></div></header>
+<table><tr><th>Usuarios</th><th>Operación</th><th>Peticiones</th><th>p50 ms</th><th>p95 ms</th><th>Máx ms</th><th>Errores</th><th>req/s</th><th>Criterio</th><th>Veredicto</th></tr><tr><td>10</td><td>GET /api/tours (catálogo)</td><td>300</td><td>13</td><td><b>52</b></td><td>350</td><td>0 %</td><td>406.2</td><td>p95 ≤ 2000 ms y errores ≤ 1 %</td><td><span class="v ok">Conforme</span></td></tr><tr><td>10</td><td>GET /api/tours/4 (detalle)</td><td>300</td><td>16</td><td><b>26</b></td><td>35</td><td>0 %</td><td>595</td><td>p95 ≤ 2000 ms y errores ≤ 1 %</td><td><span class="v ok">Conforme</span></td></tr><tr><td>10</td><td>POST /api/login (bcrypt)</td><td>300</td><td>307</td><td><b>383</b></td><td>527</td><td>0 %</td><td>31.5</td><td>p95 ≤ 2000 ms y errores ≤ 1 %</td><td><span class="v ok">Conforme</span></td></tr><tr><td>50</td><td>GET /api/tours (catálogo)</td><td>300</td><td>66</td><td><b>76</b></td><td>90</td><td>0 %</td><td>713.1</td><td>p95 ≤ 3000 ms y errores ≤ 1 %</td><td><span class="v ok">Conforme</span></td></tr><tr><td>50</td><td>GET /api/tours/4 (detalle)</td><td>300</td><td>61</td><td><b>93</b></td><td>95</td><td>0 %</td><td>766.8</td><td>p95 ≤ 3000 ms y errores ≤ 1 %</td><td><span class="v ok">Conforme</span></td></tr><tr><td>50</td><td>POST /api/login (bcrypt)</td><td>300</td><td>1273</td><td><b>1617</b></td><td>1896</td><td>0 %</td><td>36.9</td><td>p95 ≤ 3000 ms y errores ≤ 1 %</td><td><span class="v ok">Conforme</span></td></tr></table>
+<footer>Generado por 00_scripts/carga.mjs · datos en 01_resultados/carga.json</footer></div></body></html>
