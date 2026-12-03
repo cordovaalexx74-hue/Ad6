@@ -26,6 +26,7 @@ Los pasos completos están en `docs/TQ-MAN-INST_v1.0.pdf`. En resumen:
 git checkout v1.1.1                    # o la versión que se quiera instalar
 psql -d touristiq -f database/tourBD.sql
 psql -d touristiq -f backend/migraciones/SC-01_paypal.sql
+psql -d touristiq -f backend/migraciones/SC-02_referencia_pago.sql
 cp backend/.env.example backend/.env   # completar los valores
 cd backend && npm install && node src/app.js
 cd .. && npm install && ng serve
