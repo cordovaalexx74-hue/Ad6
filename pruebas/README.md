@@ -22,5 +22,6 @@ node fixtures_limpiar.mjs   # deja la base como estaba
 | Solicitud | Script | Resultado |
 |---|---|---|
 | SC-01 PayPal | `np_pruebas.mjs` (NP-01 a NP-12) | `01_resultados/np_resultados.json` |
+| SC-02 Dueño de la sesión de pago | `sc02_pruebas.mjs` (SC02-01 a SC02-03) | `01_resultados/sc02_resultados.json` y `resultados_regresion_SC02.json` |
 
-Las cuentas de prueba son ficticias y solo existen en el entorno local. La comparación del código antes y después de cada cambio se obtiene con Git, por ejemplo `git diff v1.0.0 v1.1.0`.
+Las cuentas de prueba son ficticias y solo existen en el entorno local. La comparación del código antes y después de cada cambio se obtiene con Git, por ejemplo `git diff v1.0.0 v1.1.0` o `git diff v1.1.0 v1.1.1`.

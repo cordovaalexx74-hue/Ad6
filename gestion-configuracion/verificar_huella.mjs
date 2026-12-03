@@ -7,6 +7,7 @@ import crypto from 'crypto';
 const REGISTRADA = {
   'v1.0.0': '74842153363f82b6c2c48355231a57227a1f60364bdbb73d82d8d2b7f6e56375',
   'v1.1.0': '6d74f65589569bf41109fb09a69de5e12251e1886ce0f6991ef5bd206bbf1b77',
+  'v1.1.1': 'f52453609fd26590d085cef265ebb4f1a66f67b6db2cc73dc7ab850e6b7a807f',
 };
 
 const INVENTARIO = [
