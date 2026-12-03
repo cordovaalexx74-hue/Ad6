@@ -15,6 +15,8 @@ import superadminToursRoutes from './routes/superadmin/tours.routes.js';
 import asociadoRoutes from './routes/asociado/asociado.routes.js';
 import reservaRoutes from './routes/reserva/reserva.routes.js';
 import pagoRoutes from './routes/pago/pago.routes.js';
+import { conciliarPendientes } from './controllers/pago/paypal.controller.js';
+import { paypalConfigurado, modoPaypal } from './services/paypal.service.js';
 dotenv.config();
 
 const app = express();
@@ -40,4 +42,21 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Servidor corriendo en el puerto ${PORT}`);
   verificarConexion();
+  iniciarConciliacionPaypal();
 });
+
+// SC-01 / RIE-13: cada N minutos se revisan las órdenes de PayPal aprobadas
+// cuyo cliente no volvió a la aplicación, para registrar su reserva.
+function iniciarConciliacionPaypal() {
+  if (!paypalConfigurado()) return;
+  const minutos = Number(process.env.PAYPAL_CONCILIAR_MIN || 5);
+  console.log(`PayPal (${modoPaypal()}): conciliación de pendientes cada ${minutos} min`);
+  setInterval(async () => {
+    try {
+      const r = await conciliarPendientes();
+      if (r.length) console.log('PayPal - conciliación:', JSON.stringify(r));
+    } catch (e) {
+      console.error('PayPal - conciliación fallida:', e.message);
+    }
+  }, minutos * 60 * 1000);
+}

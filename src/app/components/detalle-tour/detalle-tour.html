@@ -202,9 +202,14 @@
           <i class="bi bi-exclamation-triangle-fill me-1"></i> Este tour está suspendido y no admite nuevas reservas.
         </div>
         } @else if (tour.cupos_disponibles > 0) {
-        <button class="btn btn-success w-100 rounded-pill py-2 fw-bold" (click)="comprarTour()"
+        <p class="small text-muted text-center mb-2">Elige cómo pagar:</p>
+        <button class="btn btn-success w-100 rounded-pill py-2 fw-bold mb-2" (click)="comprarTour('stripe')"
           style="background-color: #bbf7d0; border: none; color: #166534;">
-          Comprar
+          <i class="bi bi-credit-card me-1"></i> Pagar con tarjeta (Stripe)
+        </button>
+        <button class="btn w-100 rounded-pill py-2 fw-bold" (click)="comprarTour('paypal')"
+          style="background-color: #ffc439; border: none; color: #003087;">
+          <i class="bi bi-paypal me-1"></i> Pagar con PayPal
         </button>
         } @else {
         <button class="btn btn-secondary w-100 rounded-pill py-2 fw-bold" disabled>

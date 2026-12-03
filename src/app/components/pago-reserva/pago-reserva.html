@@ -4,6 +4,7 @@
     <div *ngIf="estadoPago === 'EXITO'">
       <h2 class="fw-bold text-dark mb-2">¡Pago Confirmado!</h2>
       <p class="text-secondary mb-3">Tu reserva ha sido procesada con éxito.</p>
+      <p class="small text-muted mb-2">Pagado con {{ pasarela === 'paypal' ? 'PayPal' : 'tarjeta (Stripe)' }}</p>
       <p *ngIf="codigoQr" class="fw-bold">Código QR: {{ codigoQr }}</p>
       <div class="d-grid gap-3">
         <button (click)="verDetalleReserva()" class="btn btn-dark btn-lg rounded-pill">Ver mis reservas</button>
@@ -14,6 +15,7 @@
     <div *ngIf="estadoPago === 'CANCELADO'">
       <h2 class="fw-bold text-dark mb-2">Pago No Realizado</h2>
       <p class="text-secondary mb-3">El proceso fue cancelado o hubo un error al confirmar tu pago.</p>
+      <p *ngIf="mensajeError" class="small text-danger mb-3">{{ mensajeError }}</p>
       <button (click)="volverATours()" class="btn btn-dark btn-lg rounded-pill">Volver</button>
     </div>
 
