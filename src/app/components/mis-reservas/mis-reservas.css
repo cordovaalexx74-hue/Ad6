@@ -1,0 +1,59 @@
+/* Vista normal en pantalla: QR un poco más grande y nítido */
+.qr-img {
+  width: 130px;
+  height: 130px;
+}
+
+.qr-box {
+  transition: box-shadow 0.2s ease;
+}
+
+/* ===================== IMPRESIÓN ===================== */
+@media print {
+
+  /* Por defecto ocultamos TODAS las tarjetas de reserva */
+  .reserva-col {
+    display: none;
+  }
+
+  /* Solo mostramos la que el usuario marcó para imprimir */
+  .reserva-col.imprimiendo {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+
+  /* La tarjeta impresa ocupa toda la hoja, sin sombra ni fondo gris (ahorra tinta) */
+  .reserva-col.imprimiendo .reserva-card {
+    box-shadow: none !important;
+    background: #fff !important;
+    border: 1px solid #ccc !important;
+    padding: 2.5rem !important;
+  }
+
+  /* QR grande y centrado para que sea fácil de escanear desde el papel */
+  .reserva-col.imprimiendo .qr-box {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    border: none !important;
+  }
+
+  .reserva-col.imprimiendo .qr-img {
+    width: 220px;
+    height: 220px;
+  }
+
+  /* Quitamos márgenes del contenedor general al imprimir */
+  .container {
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Aseguramos que no se corte la tarjeta entre páginas si el contenido crece */
+  .reserva-card {
+    page-break-inside: avoid;
+  }
+}

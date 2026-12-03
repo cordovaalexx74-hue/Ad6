@@ -1,0 +1,86 @@
+<div class="container py-5">
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="p-4 bg-light rounded-4 shadow-sm border-start border-success border-4">
+        <h1 class="fw-bold text-dark m-0">Panel Principal</h1>
+        <p class="text-muted m-0 mt-1">Resumen general de tu actividad turística.</p>
+      </div>
+    </div>
+  </div>
+
+  @if (errorMensaje()) {
+    <div class="alert alert-danger" role="alert">
+      {{ errorMensaje() }}
+    </div>
+  }
+
+  <div class="row g-4 mb-5">
+    <!-- Total Tours -->
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 h-100 bg-white">
+        <div class="card-body p-4 d-flex align-items-center">
+          <div class="rounded-circle bg-success bg-opacity-10 p-3 me-3 text-success fs-3">
+            <i class="bi bi-map-fill"></i>
+          </div>
+          <div>
+            <h6 class="text-muted text-uppercase small fw-bold mb-1">Total de Tours</h6>
+            <h3 class="fw-bold text-dark m-0">{{ totalTours() }}</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 h-100 bg-white">
+        <div class="card-body p-4 d-flex align-items-center">
+          <div class="rounded-circle bg-primary bg-opacity-10 p-3 me-3 text-primary fs-3">
+            <i class="bi bi-people-fill"></i>
+          </div>
+          <div>
+            <h6 class="text-muted text-uppercase small fw-bold mb-1">Cupos Ocupados</h6>
+            <h3 class="fw-bold text-dark m-0">{{ cuposOcupados() }}</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 h-100 bg-white">
+        <div class="card-body p-4 d-flex align-items-center">
+          <div class="rounded-circle bg-warning bg-opacity-10 p-3 me-3 text-warning fs-3">
+            <i class="bi bi-cash-stack"></i>
+          </div>
+          <div>
+            <h6 class="text-muted text-uppercase small fw-bold mb-1">Ingresos Estimados</h6>
+            <h3 class="fw-bold text-dark m-0">$ {{ ingresosEstimados() }}</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="card border-0 shadow-sm rounded-4 p-4 text-center h-100 bg-white">
+        <div class="card-body">
+          <h4 class="fw-bold text-dark mb-3">¿Listo para una nueva experiencia?</h4>
+          <p class="text-muted">Crea un nuevo tour para tus clientes de forma rápida.</p>
+          <a routerLink="/asociado/crear-tour" class="btn btn-success rounded-pill px-4 fw-bold">
+            Crear Tour
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card border-0 shadow-sm rounded-4 p-4 text-center h-100 bg-white">
+        <div class="card-body">
+          <h4 class="fw-bold text-dark mb-3">Administra tus publicaciones</h4>
+          <p class="text-muted">Consulta la lista completa de tus tours activos y estados.</p>
+          <a routerLink="/asociado/mis-tours" class="btn btn-outline-primary rounded-pill px-4 fw-bold">
+            Ver Mis Tours
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

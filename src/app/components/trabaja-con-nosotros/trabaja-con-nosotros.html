@@ -1,0 +1,118 @@
+<div class="container my-5">
+
+  <div class="row justify-content-center pt-3 pb-4">
+    <div class="col-12 col-lg-8 text-center">
+      <h1 class="fw-bold text-dark-emphasis mb-3" style="letter-spacing: -1px;">
+        Haz crecer tu agencia con
+        <span style="color: #2b825b;">TouristiQ</span>
+      </h1>
+      <p class="text-secondary fs-5 mb-0">
+        La plataforma que conecta agencias turísticas ecuatorianas con viajeros que ya están buscando su próxima experiencia.
+      </p>
+    </div>
+  </div>
+
+  <div class="row justify-content-center align-items-start py-4 g-5">
+    <div class="col-12 col-lg-6">
+      <div class="mb-4 ps-3" style="border-left: 3px solid #2b825b;">
+        <h4 class="fw-bold text-dark-emphasis mb-2">Tus tours, frente a más viajeros</h4>
+        <p class="text-secondary mb-0 small">
+          Cada tour que publiques aparece directamente ante clientes que ya están explorando destinos en Ecuador. No necesitas invertir en publicidad propia: la visibilidad viene incluida con tu registro.
+        </p>
+      </div>
+
+      <div class="mb-4 ps-3" style="border-left: 3px solid #2b825b;">
+        <h4 class="fw-bold text-dark-emphasis mb-2">Un panel hecho para administrar</h4>
+        <p class="text-secondary mb-0 small">
+          Publica tours, controla cupos disponibles en tiempo real, crea verificadores para el check-in de tus clientes y revisa reportes de ventas desde un solo dashboard.
+        </p>
+      </div>
+
+      <div class="mb-4 ps-3" style="border-left: 3px solid #2b825b;">
+        <h4 class="fw-bold text-dark-emphasis mb-2">Compite con información real</h4>
+        <p class="text-secondary mb-0 small">
+          Consulta cómo se posicionan tus precios frente a otras agencias de tu categoría en la plataforma y ajusta tu oferta con datos concretos.
+        </p>
+      </div>
+
+      <div class="mb-4 ps-3" style="border-left: 3px solid #2b825b;">
+        <h4 class="fw-bold text-dark-emphasis mb-2">Confianza y seguridad</h4>
+        <p class="text-secondary mb-0 small">
+          Cada agencia pasa por un proceso de verificación previo. Los pagos se procesan de forma segura y cada reserva genera un código QR único para el check-in.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="bg-white p-4 p-md-5 rounded-4 shadow-sm border border-light-subtle">
+
+        @if (mensajeError()) {
+        <div class="alert alert-danger text-center small py-2 rounded-3" role="alert">
+          {{ mensajeError() }}
+        </div>
+        }
+        @if (mensajeExito()) {
+        <div class="alert alert-success text-center small py-2 rounded-3" role="alert">
+          {{ mensajeExito() }}
+        </div>
+        }
+
+        <h3 class="text-center fw-bold mb-4 text-dark-emphasis" style="letter-spacing: -0.5px;">Solicita tu espacio</h3>
+
+        <form [formGroup]="agenciaForm" (ngSubmit)="registrarAgencia()">
+
+          <div class="mb-3">
+            <label class="form-label fw-medium text-secondary small">Nombre de la Empresa</label>
+            <input type="text" formControlName="nombreempresa"
+              class="form-control form-control-lg border-0 border-bottom rounded-0 px-0 bg-transparent"
+              placeholder="Ej: OroTours S.A." style="box-shadow: none; border-color: #dee2e6 !important;">
+            @if (agenciaForm.get('nombreempresa')?.invalid && (agenciaForm.get('nombreempresa')?.touched ||
+            agenciaForm.get('nombreempresa')?.dirty)) {
+            <div class="text-danger small mt-1" style="font-size: 0.82em;">El nombre es obligatorio.</div>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-medium text-secondary small">Representante Legal</label>
+            <input type="text" formControlName="representante"
+              class="form-control form-control-lg border-0 border-bottom rounded-0 px-0 bg-transparent"
+              placeholder="Ej: Ing. Juan Pérez" style="box-shadow: none; border-color: #dee2e6 !important;">
+            @if (agenciaForm.get('representante')?.invalid && (agenciaForm.get('representante')?.touched ||
+            agenciaForm.get('representante')?.dirty)) {
+            <div class="text-danger small mt-1" style="font-size: 0.82em;">El nombre del representante es obligatorio.</div>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-medium text-secondary small">RUC</label>
+            <input type="text" formControlName="ruc" maxlength="13"
+              class="form-control form-control-lg border-0 border-bottom rounded-0 px-0 bg-transparent"
+              placeholder="13 dígitos" style="box-shadow: none; border-color: #dee2e6 !important;">
+            @if (agenciaForm.get('ruc')?.invalid && (agenciaForm.get('ruc')?.touched || agenciaForm.get('ruc')?.dirty)) {
+            <div class="text-danger small mt-1" style="font-size: 0.82em;">Debe tener exactamente 13 dígitos.</div>
+            }
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-medium text-secondary small">Correo Electrónico</label>
+            <input type="email" formControlName="correo"
+              class="form-control form-control-lg border-0 border-bottom rounded-0 px-0 bg-transparent"
+              placeholder="Ej: contacto@orotours.com" style="box-shadow: none; border-color: #dee2e6 !important;">
+            @if (agenciaForm.get('correo')?.invalid && (agenciaForm.get('correo')?.touched ||
+            agenciaForm.get('correo')?.dirty)) {
+            <div class="text-danger small mt-1" style="font-size: 0.82em;">Ingresa un correo electrónico válido.</div>
+            }
+          </div>
+
+          <div class="d-grid gap-2 mt-4">
+            <button type="submit" class="btn text-white py-2 rounded-pill fw-semibold shadow-sm"
+              [style.background-color]="'#2b825b'">
+              Enviar solicitud
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

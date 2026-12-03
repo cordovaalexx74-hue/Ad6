@@ -1,0 +1,212 @@
+<nav class="navbar navbar-expand-lg bg-transparent navbar-light py-3">
+  <div class="container d-flex align-items-center justify-content-between">
+
+    <img src="assets/TOURISTIQ.png" alt="TouristiQ" style="width: 130px; height: auto;" class="d-block">
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTouristiq"
+      title="Abrir menú" aria-label="Abrir menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarTouristiq">
+
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-bold text-uppercase"
+        style="font-size: 0.9rem; letter-spacing: 0.5px;">
+
+        @if (rolUsuario() === 'invitado' || rolUsuario() === 'cliente') {
+        <li class="nav-item px-3">
+          <a class="nav-link text-dark" routerLink="/home"
+            routerLinkActive="active border-bottom border-dark border-2">HOME</a>
+        </li>
+        <li class="nav-item px-3">
+          <a class="nav-link text-dark" routerLink="/tour"
+            routerLinkActive="active border-bottom border-dark border-2">TOURS</a>
+        </li>
+        }
+
+        @if (rolUsuario() === 'cliente') {
+        <li class="nav-item px-3">
+          <a class="nav-link text-dark" routerLink="/mis-reservas"
+            routerLinkActive="active border-bottom border-dark border-2">Mis Reservas</a>
+        </li>
+        }
+
+        @if (rolUsuario() === 'invitado') {
+        <li class="nav-item px-3">
+          <a class="nav-link text-dark" routerLink="/trabaja-con-nosotros"
+            routerLinkActive="active border-bottom border-dark border-2">Trabaja con nosotros</a>
+        </li>
+        }
+
+        @if (rolUsuario() === 'asociado') {
+        <li class="nav-item px-2">
+          <a class="nav-link text-dark" routerLink="/asociado/dashboard"
+            routerLinkActive="active border-bottom border-dark border-2">Panel principal</a>
+        </li>
+        <li class="nav-item px-2">
+          <a class="nav-link text-dark" routerLink="/asociado/mis-tours"
+            routerLinkActive="active border-bottom border-dark border-2">Mis Tours</a>
+        </li>
+        <li class="nav-item px-2">
+          <a class="nav-link text-dark" routerLink="/asociado/crear-tour"
+            routerLinkActive="active border-bottom border-dark border-2">Crear Tour</a>
+        </li>
+        <li class="nav-item px-2">
+          <a class="nav-link text-dark" routerLink="/asociado/crear-verificador"
+            routerLinkActive="active border-bottom border-dark border-2">Crear Verificador</a>
+        </li>
+        }
+
+        @if (rolUsuario() === 'verificador') {
+        <li class="nav-item px-3">
+          <a class="nav-link text-success fw-bold" routerLink="/test-verificador"
+            routerLinkActive="active border-bottom border-success border-2">
+            VERIFICAR TOURS
+          </a>
+        </li>
+        }
+
+        @if (rolUsuario() === 'superadmin') {
+        <li class="nav-item px-2">
+          <a class="nav-link text-dark" routerLink="/superadmin/solicitudes"
+            routerLinkActive="active border-bottom border-dark border-2">Solicitudes</a>
+        </li>
+        <li class="nav-item px-2">
+          <a class="nav-link text-dark" routerLink="/superadmin/usuarios"
+            routerLinkActive="active border-bottom border-dark border-2">Usuarios</a>
+        </li>
+        <li class="nav-item px-2">
+          <a class="nav-link text-dark" routerLink="/tour" routerLinkActive="active">Contenido</a>
+        </li>
+        <li class="nav-item px-2">
+          <a class="nav-link text-dark" routerLink="/superadmin/tours"
+            routerLinkActive="active border-bottom border-dark border-2">Apelaciones</a>
+        </li>
+        <li class="nav-item px-2">
+          <a class="nav-link text-dark" routerLink="/superadmin/reportes"
+            routerLinkActive="active border-bottom border-dark border-2">Reportes</a>
+        </li>
+        }
+      </ul>
+
+      <div class="d-flex align-items-center gap-3 mt-2 mt-lg-0">
+
+        @if (rolUsuario() === 'cliente') {
+        <form class="d-flex align-items-center" role="search">
+          <div class="input-group rounded-pill border bg-white overflow-hidden" style="width: 190px;">
+            <span class="input-group-text bg-white border-0 ps-3"><i class="bi bi-search text-muted"></i></span>
+            <input class="form-control border-0" type="search" style="height: 34px;" placeholder="Buscar...">
+          </div>
+        </form>
+        }
+
+        @if (rolUsuario() === 'invitado') {
+        <button class="btn btn-outline-dark rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#loginModal">
+          LOGIN
+        </button>
+        } @else {
+
+
+        <div class="dropdown">
+          <button class="btn d-flex align-items-center gap-2 rounded-pill border-0 px-2 py-1" type="button"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <span
+              class="rounded-circle bg-dark text-white d-flex align-items-center justify-content-center flex-shrink-0"
+              style="width: 38px; height: 38px;">
+              <i class="bi bi-person-fill fs-5"></i>
+            </span>
+            <i class="bi bi-chevron-down small text-muted d-none d-lg-inline"></i>
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-4 p-2 mt-2" style="min-width: 220px;">
+            <li class="px-3 py-2">
+              <span class="badge bg-dark text-uppercase small px-3 py-2 rounded-pill">{{ rolUsuario() }}</span>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+            @if (rolUsuario() === 'cliente') {
+            <li>
+              <a routerLink="/perfil" class="dropdown-item rounded-3 py-2 d-flex align-items-center gap-2">
+                <i class="bi bi-person-circle"></i> Mi Perfil
+              </a>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            }
+
+            <li>
+              <button class="dropdown-item rounded-3 py-2 text-danger d-flex align-items-center gap-2"
+                (click)="cerrarSesion()">
+                <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+              </button>
+            </li>
+          </ul>
+        </div>
+        }
+
+
+        <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow rounded-4 p-4">
+
+              <div class="modal-header border-0 pb-0">
+                <h3 class="fw-bold text-dark m-0" id="loginModalLabel">Iniciar Sesión</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+
+              <div class="modal-body pt-4">
+
+                @if (mensajeError()) {
+                <div class="alert alert-danger py-2 text-center small rounded-3 mb-3" role="alert">
+                  {{ mensajeError() }}
+                </div>
+                }
+
+                <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+                  <div class="mb-3">
+                    <label class="form-label text-muted small fw-semibold">Correo Electrónico</label>
+                    <div class="input-group">
+                      <span class="input-group-text bg-light border-0"><i class="bi bi-envelope"></i></span>
+                      <input type="email" formControlName="correo" class="form-control bg-light border-0"
+                        placeholder="ejemplo@correo.com" required>
+                    </div>
+                  </div>
+
+                  <div class="mb-4">
+                    <label class="form-label text-muted small fw-semibold">Contraseña</label>
+                    <div class="input-group">
+                      <span class="input-group-text bg-light border-0"><i class="bi bi-lock"></i></span>
+                      <input type="password" formControlName="password" class="form-control bg-light border-0"
+                        placeholder="••••••••" required>
+                    </div>
+                  </div>
+
+                  <button type="submit" [disabled]="loginForm.invalid"
+                    class="btn btn-success w-100 rounded-pill fw-bold py-2 shadow-sm mb-3">
+                    INGRESAR
+                  </button>
+                </form>
+              </div>
+
+              <div class="modal-footer border-0 justify-content-center pt-0">
+                <p class="text-muted small m-0">
+                  ¿No tienes una cuenta?
+                  <a routerLink="/registroUsuario" data-bs-dismiss="modal"
+                    class="text-success fw-bold text-decoration-none">
+                    Registrarme
+                  </a>
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</nav>

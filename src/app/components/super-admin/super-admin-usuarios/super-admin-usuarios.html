@@ -1,0 +1,91 @@
+<div class="container py-5" style="max-width: 1200px;">
+
+  <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Gestión de usuarios del sistema</h1>
+      <p class="text-muted mb-0">Administra clientes, asociados, verificadores y superadmins</p>
+    </div>
+    <span *ngIf="!cargando && usuarios.length > 0" class="badge rounded-pill text-bg-light border px-3 py-2">
+      {{ usuarios.length }} usuario{{ usuarios.length === 1 ? '' : 's' }}
+    </span>
+  </div>
+
+  <div *ngIf="cargando" class="card border-0 shadow-sm rounded-4 text-center py-5">
+    <div class="card-body">
+      <div class="spinner-border text-success mb-3" role="status"></div>
+      <p class="text-muted mb-0">Cargando usuarios...</p>
+    </div>
+  </div>
+
+  <div *ngIf="!cargando && usuarios.length > 0" class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th class="py-3 ps-4">Nombre</th>
+            <th class="py-3">Correo</th>
+            <th class="py-3">Rol</th>
+            <th class="py-3">Asociado / Agencia</th>
+            <th class="py-3">Método registro</th>
+            <th class="py-3">Fecha registro</th>
+            <th class="py-3 pe-4 text-end">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of usuarios">
+            <td class="ps-4">
+              <div class="d-flex align-items-center gap-3">
+                <div class="rounded-3 bg-secondary bg-gradient text-white d-flex align-items-center justify-content-center fw-bold flex-shrink-0"
+                     style="width: 38px; height: 38px;">
+                  {{ u.nombre.charAt(0) }}
+                </div>
+                <div>
+                  <div class="fw-semibold">{{ u.nombre }}</div>
+                  <div class="text-muted small">ID {{ u.idusuario }}</div>
+                </div>
+              </div>
+            </td>
+            <td><a class="link-success text-decoration-none" href="mailto:{{ u.correo }}">{{ u.correo }}</a></td>
+            <td>
+              <span class="badge rounded-pill px-3 py-2" [ngClass]="{
+                'text-bg-danger': u.rol === 'superadmin',
+                'text-bg-primary': u.rol === 'verificador',
+                'text-bg-secondary': u.rol === 'asociado',
+                'text-bg-success': u.rol === 'cliente'
+              }">
+                {{ u.rol || 'N/D' }}
+              </span>
+            </td>
+            <td>
+              <span *ngIf="u.nombre_agencia; else sinAgencia" class="fw-semibold">
+                {{ u.nombre_agencia }}
+              </span>
+              <ng-template #sinAgencia>
+                <span class="text-muted fst-italic">N/A</span>
+              </ng-template>
+            </td>
+            <td class="text-muted">{{ u.metodo_registro }}</td>
+            <td class="text-muted">{{ u.fecha_registro ? (u.fecha_registro | date:'dd MMM yyyy') : 'N/D' }}</td>
+            <td class="pe-4 text-end">
+              <button class="btn btn-outline-danger btn-sm rounded-pill px-3" (click)="eliminarUsuario(u.idusuario)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div *ngIf="!cargando && usuarios.length === 0" class="card border-0 shadow-sm rounded-4 text-center py-5">
+    <div class="card-body">
+      <div class="rounded-circle bg-secondary bg-opacity-10 text-secondary d-inline-flex align-items-center justify-content-center fw-bold fs-4 mb-3"
+           style="width: 56px; height: 56px;">
+        👤
+      </div>
+      <h5 class="fw-bold mb-1">Sin usuarios</h5>
+      <p class="text-muted mb-0">No hay usuarios registrados en el sistema.</p>
+    </div>
+  </div>
+
+</div>

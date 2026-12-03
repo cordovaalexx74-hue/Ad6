@@ -1,0 +1,111 @@
+<div class="container py-5">
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="p-4 bg-light rounded-4 shadow-sm border-start border-primary border-4">
+        <h1 class="fw-bold text-dark m-0">Editar Tour</h1>
+        <p class="text-muted m-0 mt-1">Actualiza la información de tu experiencia turística.</p>
+      </div>
+    </div>
+  </div>
+
+  @if (cargando()) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+    </div>
+  } @else {
+    <form [formGroup]="tourForm" (ngSubmit)="guardarCambios()" class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label fw-bold">Destino</label>
+          <select formControlName="iddestino" class="form-select rounded-3">
+            <option [ngValue]="null" disabled>Selecciona un destino</option>
+            @for (destino of destinosList(); track destino.iddestino) {
+              <option [ngValue]="destino.iddestino">{{ destino.ciudad }} - {{ destino.provincia }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-bold">Nombre del Tour</label>
+          <input type="text" formControlName="nombre" class="form-control rounded-3">
+        </div>
+
+        <div class="col-12">
+          <label class="form-label fw-bold">Descripción</label>
+          <textarea formControlName="descripcion" class="form-control rounded-3" rows="3"></textarea>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-bold">Cupos Totales</label>
+          <input type="number" formControlName="cupos_totales" class="form-control rounded-3">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-bold">Precio ($)</label>
+          <input type="number" formControlName="precio" class="form-control rounded-3">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-bold">Ubicación (Maps)</label>
+          <input type="text" formControlName="ubicacion_maps" class="form-control rounded-3">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-bold">Fecha de Inicio</label>
+          <input type="date" formControlName="fecha_inicio" class="form-control rounded-3">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-bold">Fecha de Retorno</label>
+          <input type="date" formControlName="fecha_retorno" class="form-control rounded-3">
+        </div>
+      </div>
+
+      <hr class="my-4">
+
+      @if (imagenesActuales().length > 0) {
+        <div class="mb-3">
+          <label class="form-label fw-bold">Imágenes actuales</label>
+          <div class="d-flex gap-2 flex-wrap">
+            @for (img of imagenesActuales(); track img.idimagen) {
+              <div class="position-relative">
+                <img [src]="'http://localhost:3000' + img.ruta_imagen" class="rounded-3 border" style="width: 100px; height: 100px; object-fit: cover;">
+                <button type="button" (click)="eliminarImagenActual(img.idimagen)"
+                        class="btn btn-sm btn-danger rounded-circle position-absolute top-0 end-0"
+                        style="transform: translate(30%, -30%);"
+                        title="Eliminar imagen">
+                  ×
+                </button>
+              </div>
+            }
+          </div>
+          <small class="text-muted d-block mt-1">Puedes eliminar imágenes actuales o agregar nuevas abajo (máximo 3 en total).</small>
+        </div>
+      }
+
+      <div class="mb-3">
+        <label class="form-label fw-bold">Agregar nuevas imágenes (máximo 3 en total)</label>
+        <input #fileInput type="file" (change)="onFileSelected($event)" class="form-control rounded-3" accept="image/*" multiple>
+      </div>
+
+      @if (archivosSeleccionados.length > 0) {
+        <div class="d-flex gap-2 flex-wrap mb-3">
+          @for (archivo of archivosSeleccionados; track $index) {
+            <div class="position-relative">
+              <span class="badge bg-secondary">{{ archivo.name }}</span>
+              <button type="button" (click)="removerImagen($index, fileInput)" class="btn btn-sm btn-danger rounded-circle ms-1">×</button>
+            </div>
+          }
+        </div>
+      }
+
+      <div class="text-end mt-3">
+        <button type="button" class="btn btn-outline-secondary rounded-pill px-4 me-2" routerLink="/asociado/mis-tours">Cancelar</button>
+        <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold">Guardar Cambios</button>
+      </div>
+    </form>
+  }
+</div>

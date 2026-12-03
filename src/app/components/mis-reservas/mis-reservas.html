@@ -1,0 +1,72 @@
+<div class="container my-5">
+
+  <h2 class="fw-bold mb-4 text-uppercase text-center d-print-none" style="letter-spacing: 1px;">Mis Reservas</h2>
+
+  <!-- Spinner de carga -->
+  <div *ngIf="cargando" class="text-center py-5 d-print-none">
+    <div class="spinner-border text-dark" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+    <p class="text-muted mt-2">Cargando tus aventuras...</p>
+  </div>
+
+  <!-- Si no hay reservas -->
+  <div *ngIf="!cargando && reservas.length === 0" class="card border-0 bg-light p-5 text-center d-print-none" style="border-radius: 20px;">
+    <i class="bi bi-ticket-perforated h1 text-muted mb-3"></i>
+    <h4 class="fw-bold">Aún no tienes reservas</h4>
+    <p class="text-muted">Explora nuestros tours disponibles y comienza a planear tu próximo viaje.</p>
+    <div class="mt-3">
+      <a routerLink="/tours" class="btn btn-dark rounded-pill px-4">Ver Tours</a>
+    </div>
+  </div>
+
+  <!-- Listado de reservas -->
+  <div class="row g-4" *ngIf="!cargando && reservas.length > 0">
+    <div class="col-md-6 reserva-col"
+         *ngFor="let reserva of reservas"
+         [class.imprimiendo]="reserva.idreserva === reservaAImprimirId">
+
+      <div class="card border-0 shadow-sm bg-light p-4 h-100 reserva-card" style="border-radius: 20px;">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <span class="badge bg-success bg-opacity-10 text-success fw-bold px-3 py-2 rounded-pill mb-2">
+              Reserva Confirmada
+            </span>
+            <h4 class="fw-bold text-dark mb-1">{{ reserva.nombre_tour || reserva.tour || 'Tour TuristiQ' }}</h4>
+            <small class="text-muted">Fecha de compra: {{ reserva.fecha_reserva | date:'mediumDate' }}</small>
+          </div>
+        </div>
+
+        <hr class="text-secondary opacity-25">
+
+        <div class="row mb-3">
+          <div class="col-6">
+            <span class="text-muted small d-block">Cupos adquiridos</span>
+            <span class="fw-bold text-dark">{{ reserva.cantidad_cupos }}</span>
+          </div>
+          <div class="col-6 text-end">
+            <span class="text-muted small d-block">Total Pagado</span>
+            <span class="fw-bold text-success fs-5">{{ reserva.total_pago | moneda }}</span>
+          </div>
+        </div>
+
+        <div class="qr-box bg-white p-3 rounded-4 border border-secondary-subtle d-flex justify-content-between align-items-center mt-auto">
+          <div class="d-flex align-items-center gap-3">
+            <img [src]="'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + reserva.codigo_qr"
+                 alt="Código QR de Acceso"
+                 class="rounded qr-img">
+            <div>
+              <small class="text-muted d-block fw-bold">CÓDIGO QR / ACCESO</small>
+              <span class="font-monospace fw-bold text-dark fs-6">{{ reserva.codigo_qr }}</span>
+            </div>
+          </div>
+          <button class="btn btn-outline-dark btn-sm rounded-pill px-3 d-print-none"
+                  (click)="imprimirComprobante(reserva)">
+            Imprimir Comprobante
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

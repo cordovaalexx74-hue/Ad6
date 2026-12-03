@@ -1,0 +1,241 @@
+<div class="container my-5" *ngIf="tour">
+  <h1 class="text-center fw-bold mb-5 text-uppercase" style="letter-spacing: 1px;">{{ tour.nombre }}</h1>
+
+  <!-- Galería de imágenes -->
+  <div class="row g-3 mb-5" *ngIf="tour.imagenesFinal">
+    <div class="col-md-4" *ngFor="let img of tour.imagenesFinal">
+      <img [src]="img" class="img-fluid w-100 shadow-sm" [alt]="tour.nombre"
+        style="border-radius: 20px; object-fit: cover; height: 250px;">
+    </div>
+  </div>
+
+  <div class="row g-4">
+
+    <div class="col-md-7">
+
+      <h5 class="fw-bold mb-3">Descripción del Viaje</h5>
+      <div class="card border-0 bg-light p-4 mb-4" style="border-radius: 20px;">
+        <p class="card-text text-muted" style="line-height: 1.7;">{{ tour.descripcion }}</p>
+      </div>
+
+      <h5 class="fw-bold mb-3">Opiniones de los viajeros</h5>
+
+      <!-- Lista de opiniones -->
+      <div *ngIf="tour.opiniones && tour.opiniones.length > 0">
+        <div class="card border-0 shadow-sm p-4 mb-3 bg-white" style="border-radius: 16px;"
+          *ngFor="let opinion of tour.opiniones">
+
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <div class="rounded-circle bg-dark text-white d-flex align-items-center justify-content-center fw-bold flex-shrink-0"
+                 style="width: 42px; height: 42px; font-size: 0.95rem;">
+              {{ opinion.nombre_usuario.charAt(0) }}
+            </div>
+            <div class="flex-grow-1">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold">{{ opinion.nombre_usuario }}</span>
+                <span class="badge bg-dark text-white px-3 py-2 rounded-pill">
+                  {{ opinion.calificacion }}/5 ⭐
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <p class="card-text fs-6 text-dark fst-italic mb-3">
+            {{ opinion.comentario }}
+          </p>
+
+          <div class="d-flex justify-content-end"
+            *ngIf="usuarioLogueadoId > 0 && opinion.idcliente === usuarioLogueadoId">
+            <button class="btn btn-outline-danger btn-sm rounded-pill px-3" (click)="eliminarResena(opinion.idopinion)"
+              title="Eliminar reseña">
+              Eliminar
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card border-0 bg-light p-4 mb-4 text-center text-muted" style="border-radius: 20px;"
+        *ngIf="!tour.opiniones || tour.opiniones.length === 0">
+        <p class="card-text my-2">Este tour aún no tiene opiniones. ¡Sé el primero en dejar la tuya!</p>
+      </div>
+
+      <h5 class="fw-bold mb-3">Deja tu comentario</h5>
+
+      <!-- Caso 1: no hay sesión -->
+      <div class="card border-0 bg-light p-4 mb-4 text-center" style="border-radius: 20px;"
+        *ngIf="usuarioLogueadoId === 0 && !verificandoCompra">
+        <p class="card-text text-muted mb-0">
+          <i class="bi bi-lock-fill me-1"></i>
+          Debes <a routerLink="/login" class="fw-bold text-decoration-none">iniciar sesión</a> para poder dejar una reseña.
+        </p>
+      </div>
+
+      <!-- Caso 2: no ha comprado -->
+      <div class="card border-0 bg-light p-4 mb-4 text-center" style="border-radius: 20px;"
+        *ngIf="usuarioLogueadoId > 0 && !verificandoCompra && !puedeComentar">
+        <p class="card-text text-muted mb-0">
+          <i class="bi bi-info-circle-fill me-1"></i>
+          Solo puedes dejar una reseña si has comprado este tour.
+        </p>
+      </div>
+
+      <!-- Caso 3: formulario habilitado -->
+      <div class="card border-0 bg-light p-4 mb-4" style="border-radius: 20px;"
+        *ngIf="usuarioLogueadoId > 0 && !verificandoCompra && puedeComentar">
+        <div class="mb-3">
+          <label for="comentarioInput" class="form-label fw-bold small text-muted">TU OPINIÓN</label>
+          <textarea id="comentarioInput" class="form-control border-0 p-3 shadow-sm" rows="3"
+            placeholder="Cuéntanos tu experiencia en este tour..." style="border-radius: 12px;"
+            [(ngModel)]="nuevoComentario"></textarea>
+        </div>
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="mb-3 mb-md-0">
+            <label for="calificacionSelect" class="form-label fw-bold small text-muted me-2">CALIFICACIÓN:</label>
+            <select id="calificacionSelect" class="form-select d-inline-block w-auto border-0 shadow-sm"
+              style="border-radius: 8px;" [(ngModel)]="calificacionSeleccionada">
+              <option [value]="5">5 ⭐</option>
+              <option [value]="4">4 ⭐</option>
+              <option [value]="3">3 ⭐</option>
+              <option [value]="2">2 ⭐</option>
+              <option [value]="1">1 ⭐</option>
+            </select>
+          </div>
+          <button class="btn btn-dark rounded-pill px-4" (click)="enviarResena()">Enviar reseña</button>
+        </div>
+      </div>
+
+      <!-- SECCIÓN DE UBICACIÓN Y MAPA INTEGRADA -->
+      <h5 class="fw-bold mb-3">Ubicación y Ruta</h5>
+      <div class="card border-0 bg-light p-3 mb-4 style-card overflow-hidden" style="border-radius: 20px;">
+        <div class="ratio ratio-16x9 rounded-4 overflow-hidden mb-3 shadow-sm">
+          <iframe
+            [src]="obtenerUrlMapaSegura()"
+            width="100%"
+            height="250"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <div class="d-flex justify-content-between align-items-center px-2">
+          <span class="small text-muted">
+            <i class="bi bi-geo-alt-fill text-danger me-1"></i> Punto de encuentro garantizado
+          </span>
+          <a [href]="tour.ubicacion_maps || '#'" target="_blank" class="btn btn-outline-dark btn-sm rounded-pill px-3">
+            Abrir en Google Maps
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="col-md-5">
+
+      <h5 class="fw-bold mb-3">Información y Reserva del Tour</h5>
+      <div class="card border-0 bg-light p-4 mb-4" style="border-radius: 20px;">
+        <ul class="list-unstyled mb-0 lh-lg">
+          <li><strong>Ciudad Destino:</strong> {{ tour.destino_ciudad || 'No especificada' }}</li>
+          <li><strong>Provincia:</strong> {{ tour.destino_provincia || 'No especificada' }}</li>
+         <li><strong>Fecha de Salida:</strong> {{ tour.fecha_inicio | fechaFormato }}</li>
+<li><strong>Fecha de Retorno:</strong> {{ tour.fecha_retorno | fechaFormato }}</li>
+          <li>
+            <strong>Estado del Tour:</strong>
+            <span
+              [ngClass]="{'text-success': tour.estado !== 'INA', 'text-danger': tour.estado === 'INA'}"
+              class="fw-bold">
+              {{ tour.estado === 'INA' ? 'No Disponible' : (tour.estado === 'suspendido' ? 'Suspendido' : 'Disponible') }}
+            </span>
+          </li>
+          <li>
+            <strong>Cupos disponibles:</strong>
+            <span [ngClass]="{'text-danger fw-bold': tour.cupos_disponibles <= 0}">
+              {{ tour.cupos_disponibles > 0 ? tour.cupos_disponibles + ' cupos' : 'Agotado' }}
+            </span>
+          </li>
+          <li><strong>PRECIO:</strong> {{ tour.precio | moneda }} por persona</li>
+        </ul>
+      </div>
+
+      <div class="card border-0 bg-light p-4" style="border-radius: 20px;">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <span class="fw-bold">Selecciona tus cupos:</span>
+          <div class="input-group w-auto bg-white rounded-pill overflow-hidden border">
+            <button class="btn btn-link text-dark px-3 text-decoration-none fw-bold" type="button"
+              (click)="cambiarCupos(-1)" title="Disminuir cupos" style="box-shadow: none;"
+              [disabled]="tour.cupos_disponibles <= 0">−</button>
+            <input type="text" id="cuposInput" title="Cantidad de cupos"
+              class="form-control text-center border-0 fw-bold" [value]="cantidadCupos" style="width: 50px; box-shadow: none;"
+              readonly>
+            <button class="btn btn-link text-dark px-3 text-decoration-none fw-bold" type="button"
+              (click)="cambiarCupos(1)" title="Aumentar cupos" style="box-shadow: none;"
+              [disabled]="tour.cupos_disponibles <= 0">+</button>
+          </div>
+        </div>
+
+        <div class="mb-3 d-flex justify-content-between align-items-center">
+          <label for="subtotalInput" class="text-muted small mb-0">Subtotal:</label>
+          <input type="text" id="subtotalInput" title="Subtotal de la compra"
+            class="form-control text-end bg-white border-secondary-subtle fw-medium"
+            [value]="calcularSubtotal() | moneda" style="max-width: 120px; border-radius: 8px;" readonly>
+        </div>
+
+        <div class="mb-3 d-flex justify-content-between align-items-center">
+          <label for="ivaInput" class="text-muted small mb-0">IVA (15%):</label>
+          <input type="text" id="ivaInput" title="Impuesto al valor agregado"
+            class="form-control text-end bg-white border-secondary-subtle fw-medium"
+            [value]="calcularIva() | moneda" style="max-width: 120px; border-radius: 8px;"
+            readonly>
+        </div>
+
+        <div class="mb-4 d-flex justify-content-between align-items-center">
+          <label for="totalInput" class="fw-bold mb-0">Total a pagar:</label>
+          <input type="text" id="totalInput" title="Total final a pagar"
+            class="form-control text-end bg-white border-dark fw-bold text-success"
+            [value]="calcularTotal() | moneda" style="max-width: 120px; border-radius: 8px;"
+            readonly>
+        </div>
+
+        @if (tourSuspendido) {
+        <div class="alert alert-danger text-center rounded-3 mb-0" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-1"></i> Este tour está suspendido y no admite nuevas reservas.
+        </div>
+        } @else if (tour.cupos_disponibles > 0) {
+        <button class="btn btn-success w-100 rounded-pill py-2 fw-bold" (click)="comprarTour()"
+          style="background-color: #bbf7d0; border: none; color: #166534;">
+          Comprar
+        </button>
+        } @else {
+        <button class="btn btn-secondary w-100 rounded-pill py-2 fw-bold" disabled>
+          <i class="bi bi-x-circle-fill me-1"></i> Cupos Agotados
+        </button>
+        }
+
+        @if (esSuperadmin) {
+        <hr class="my-3">
+        @if (tourSuspendido) {
+        <div class="mb-2 small text-muted">
+          <strong>Motivo:</strong> {{ tour.motivo_suspension || 'No especificado' }}
+        </div>
+        @if (tour.texto_apelacion) {
+        <div class="mb-2 small">
+          <strong>Apelación del asociado:</strong> {{ tour.texto_apelacion }}
+        </div>
+        }
+        <button class="btn btn-success w-100 rounded-pill py-2 fw-bold" (click)="habilitarTour()">
+          Habilitar tour
+        </button>
+        } @else {
+        <button class="btn btn-outline-danger w-100 rounded-pill py-2 fw-bold" (click)="suspenderTour()">
+          Suspender tour
+        </button>
+        
+      }
+    }
+      </div>
+
+    </div>
+
+  </div>
+</div>

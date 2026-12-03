@@ -1,0 +1,174 @@
+<div class="container my-5">
+  <div class="text-center mb-5">
+    <h1 class="fw-bold text-dark mb-2" style="font-size: 2.5rem;">
+      Touristi<span class="text-success">Q</span>
+    </h1>
+    <p class="text-muted mx-auto" style="max-width: 600px; font-size: 0.95rem;">
+      La plataforma que conecta a viajeros con las mejores agencias turísticas de Ecuador. Explora, reserva y vive
+      experiencias inolvidables, todo en un solo lugar.
+    </p>
+  </div>
+
+  <section class="mb-5">
+    <p class="text-muted fw-semibold mb-3" style="font-size: 1.1rem; letter-spacing: 0.5px; padding-left: 12px;">
+      Recomendados
+    </p>
+
+    <div id="carouselRecomendados" class="carousel slide carousel-fade tq-carousel shadow-sm rounded-4 overflow-hidden"
+      data-bs-ride="carousel">
+      <div class="carousel-inner">
+
+        @for (destino of tours; track $index; let first = $first) {
+        <div class="carousel-item" [class.active]="first">
+          <div class="tq-slide" (click)="verTour(destino.idtour)">
+
+            <img
+              [src]="destino.imagenes && destino.imagenes.length > 0 ? destino.imagenes[0].ruta_imagen : 'assets/placeholder.jpg'"
+              class="tq-slide-img" [alt]="destino.nombre">
+
+            <div class="tq-slide-scrim"></div>
+
+            <div class="tq-slide-content">
+              <span class="tq-slide-eyebrow">
+                <i class="bi bi-clock"></i> {{ calcularDuracion(destino) }}
+              </span>
+              <h3 class="tq-slide-title">{{ destino.nombre }}</h3>
+              <div class="d-flex align-items-center justify-content-between mt-3">
+                <span class="tq-slide-price">${{ destino.precio }} <small>/ persona</small></span>
+                <span class="tq-slide-cta">
+                  Ver tour <i class="bi bi-arrow-right"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        } @empty {
+        <div class="carousel-item active">
+          <div class="tq-slide tq-slide-empty">
+            <p class="text-muted m-0">Cargando tours disponibles desde el servidor...</p>
+          </div>
+        </div>
+        }
+
+      </div>
+
+      <button class="carousel-control-prev tq-arrow tq-arrow-prev" type="button" data-bs-target="#carouselRecomendados"
+        data-bs-slide="prev">
+        <i class="bi bi-chevron-left"></i>
+        <span class="visually-hidden">Anterior</span>
+      </button>
+      <button class="carousel-control-next tq-arrow tq-arrow-next" type="button" data-bs-target="#carouselRecomendados"
+        data-bs-slide="next">
+        <i class="bi bi-chevron-right"></i>
+        <span class="visually-hidden">Siguiente</span>
+      </button>
+
+      <div class="tq-dots carousel-indicators">
+        @for (destino of tours; track $index; let i = $index; let first = $first) {
+        <button type="button" data-bs-target="#carouselRecomendados" [attr.data-bs-slide-to]="i"
+          [class.active]="first"></button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-5 pt-3 mb-5">
+    <p class="text-dark fw-semibold text-center mb-4" style="font-size: 1.2rem; letter-spacing: 0.5px;">
+      Ciudades más populares
+    </p>
+
+    <div class="row g-4">
+
+      <!-- Quito -->
+      <div class="col-md-4">
+        <div class="card border-0 bg-light p-3 text-center h-100 shadow-sm rounded-4 tq-ciudad-card"
+          [routerLink]="['/tour']" [queryParams]="{ ciudad: 'Quito' }">
+          <img src="https://www.quito-turismo.gob.ec/wp-content/uploads/2023/10/quitolugares-1536x1024.jpg"
+            class="d-block w-100 rounded-4 object-fit-cover" alt="Quito" style="height: 230px;">
+          <div class="pt-3 pb-1 text-start">
+            <p class="fw-bold text-dark m-0 text-uppercase" style="font-size: 1.1rem; letter-spacing: 0.5px;">QUITO</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuenca -->
+      <div class="col-md-4">
+        <div class="card border-0 bg-light p-3 text-center h-100 shadow-sm rounded-4 tq-ciudad-card"
+          [routerLink]="['/tour']" [queryParams]="{ ciudad: 'Cuenca' }">
+          <img src="https://www.cuenca.gob.ec/system/files/d%20%287%29_0.jpg"
+            class="d-block w-100 rounded-4 object-fit-cover" alt="Cuenca" style="height: 230px;">
+          <div class="pt-3 pb-1 text-start">
+            <p class="fw-bold text-dark m-0 text-uppercase" style="font-size: 1.1rem; letter-spacing: 0.5px;">CUENCA</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guayaquil -->
+      <div class="col-md-4">
+        <div class="card border-0 bg-light p-3 text-center h-100 shadow-sm rounded-4 tq-ciudad-card"
+          [routerLink]="['/tour']" [queryParams]="{ ciudad: 'Guayaquil' }">
+          <img src="https://www.clave.com.ec/wp-content/uploads/2018/10/DSC_0299.jpg"
+            class="d-block w-100 rounded-4 object-fit-cover" alt="Guayaquil" style="height: 230px;">
+          <div class="pt-3 pb-1 text-start">
+            <p class="fw-bold text-dark m-0 text-uppercase" style="font-size: 1.1rem; letter-spacing: 0.5px;">GUAYAQUIL
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    </section>
+
+    <section class="mt-5 pt-4 mb-5 text-center">
+      <h2 class="fw-bold text-dark mb-4" style="font-size: 1.5rem;">¿Cómo funciona?</h2>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="p-4 border rounded-4 bg-white h-100 shadow-sm">
+            <div class="rounded-circle bg-light d-flex align-items-center justify-content-center mx-auto mb-3"
+              style="width: 60px; height: 60px;">
+              <span class="text-success fw-bold fs-4">1</span>
+            </div>
+            <h5 class="fw-bold text-dark mb-2">1. Explora</h5>
+            <p class="text-muted small m-0">Descubre tours por todo Ecuador, filtra por ciudad y elige la experiencia
+              que
+              más te llame la atención.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="p-4 border rounded-4 bg-white h-100 shadow-sm">
+            <div class="rounded-circle bg-light d-flex align-items-center justify-content-center mx-auto mb-3"
+              style="width: 60px; height: 60px;">
+              <span class="text-success fw-bold fs-4">2</span>
+            </div>
+            <h5 class="fw-bold text-dark mb-2">2. Reserva y paga</h5>
+            <p class="text-muted small m-0">Elige tus cupos y paga de forma segura en línea. Tu reserva queda confirmada
+              al instante.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="p-4 border rounded-4 bg-white h-100 shadow-sm">
+            <div class="rounded-circle bg-light d-flex align-items-center justify-content-center mx-auto mb-3"
+              style="width: 60px; height: 60px;">
+              <span class="text-success fw-bold fs-4">3</span>
+            </div>
+            <h5 class="fw-bold text-dark mb-2">3. Disfruta</h5>
+            <p class="text-muted small m-0">Recibe tu código QR de acceso, preséntalo el día del tour, y disfruta la
+              experiencia sin complicaciones.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-5 p-5 bg-light rounded-4 text-center shadow-sm">
+      <h3 class="fw-bold text-dark mb-2">¿Tienes una agencia turística?</h3>
+      <p class="text-muted mb-4" style="max-width: 600px; margin: 0 auto;">Únete a TouristiQ y llega a más viajeros
+        interesados en descubrir Ecuador contigo.</p>
+      <a routerLink="/trabaja-con-nosotros"
+        class="btn btn-success text-white px-4 py-2 rounded-pill fw-semibold shadow-sm">
+        Quiero ser asociado
+      </a>
+    </section>
+</div>
