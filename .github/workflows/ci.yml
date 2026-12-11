@@ -1,0 +1,37 @@
+name: CI TuristiQ
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  validar-proyecto:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Verificar que no exista backend/.env
+        run: |
+          if [ -f backend/.env ]; then
+            echo "ERROR: Se detectó backend/.env en el repositorio"
+            exit 1
+          fi
+
+      - name: Verificar sintaxis del backend
+        run: |
+          cd backend
+          npm install
+          node --check src/app.js
+
+      - name: Compilar frontend Angular
+        run: |
+          npm install
+          npx ng build
