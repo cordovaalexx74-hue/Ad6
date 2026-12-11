@@ -31,11 +31,16 @@ export const obtenerPasajerosPorTour = async (req, res) => {
 };
 
 export const registrarAsistencia = async (req, res) => {
-  try {
-    const { idreserva } = req.params;
-    await registrarAsistenciaRepo(idreserva);
-    return res.status(200).json({ ok: true, mensaje: 'Check-in realizado con éxito' });
-  } catch (error) {
+  const { idreserva } = req.params;
+  const reserva = await obtenerReservaPorIdRepo(idreserva);
+  if (!reserva) {
+  return res.status(404).json({ ok: false, mensaje: 'La reserva no existe.' });
+  }
+  if (reserva.estado !== 'Pagado') {
+  return res.status(400).json({ ok: false, mensaje: 'La reserva no está pagada.' });
+  }
+  await registrarAsistenciaRepo(idreserva);
+    return res.status(200).json({ ok: true, mensaje: 'Check-in realizado con éxito' }); catch (error) {
     console.error('Error al hacer check-in:', error);
     return res.status(500).json({ ok: false, mensaje: 'Error interno en el servidor' });
   }
@@ -59,6 +64,9 @@ export const registrarAsistenciaPorQr = async (req, res) => {
 
     if (reserva.estado === 'Asistió') {
       return res.status(400).json({ error: 'Este código QR ya fue utilizado anteriormente.' });
+    }
+    if (reserva.estado !== 'Pagado') {
+      return res.status(400).json({ error: 'La reserva no está pagada.' });
     }
 
     await registrarAsistenciaPorQrRepo(reserva.idreserva);
