@@ -65,6 +65,9 @@ export const registrarAsistenciaPorQr = async (req, res) => {
     if (reserva.estado === 'Asistió') {
       return res.status(400).json({ error: 'Este código QR ya fue utilizado anteriormente.' });
     }
+    if (reserva.estado !== 'Pagado') {
+      return res.status(400).json({ error: 'La reserva no está pagada.' });
+    }
 
     await registrarAsistenciaPorQrRepo(reserva.idreserva);
 
