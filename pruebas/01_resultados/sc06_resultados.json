@@ -1,0 +1,134 @@
+[
+  {
+    "nivel": "Integración",
+    "tecnica": "Tabla de decisión",
+    "req": "RF-08, RF-30",
+    "defecto": "DEF-06",
+    "id": "SC06-01",
+    "titulo": "Check-in por QR de una reserva pendiente de pago",
+    "fecha": "2026-12-09T02:48:42.200Z",
+    "esperado": "HTTP 400 y la reserva sigue en estado Pendiente",
+    "obtenido": "HTTP 400 · La reserva no está pagada; no se puede registrar la asistencia.",
+    "veredicto": "Conforme",
+    "peticion": {
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:3000/api/verificador/reservas/checkin-qr",
+      "autorizacion": "Bearer <token verif1>",
+      "body": {
+        "codigo_qr": "QR-SC06-PENDIENTE"
+      }
+    },
+    "respuesta": {
+      "error": "La reserva no está pagada; no se puede registrar la asistencia."
+    }
+  },
+  {
+    "nivel": "Integración",
+    "tecnica": "Tabla de decisión",
+    "req": "RF-08, RF-30",
+    "defecto": "DEF-06",
+    "id": "SC06-02",
+    "titulo": "Check-in manual de una reserva pendiente de pago",
+    "fecha": "2026-12-09T02:48:42.206Z",
+    "esperado": "HTTP 400 y la reserva sigue en estado Pendiente",
+    "obtenido": "HTTP 400 · La reserva no está pagada; no se puede registrar la asistencia.",
+    "veredicto": "Conforme",
+    "peticion": {
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:3000/api/verificador/reservas/checkin/60",
+      "autorizacion": "Bearer <token verif1>"
+    },
+    "respuesta": {
+      "ok": false,
+      "mensaje": "La reserva no está pagada; no se puede registrar la asistencia."
+    }
+  },
+  {
+    "nivel": "Integración",
+    "tecnica": "Tabla de decisión",
+    "req": "RF-08, RF-30",
+    "defecto": "DEF-06",
+    "id": "SC06-03",
+    "titulo": "Check-in manual de una reserva que no existe",
+    "fecha": "2026-12-09T02:48:42.212Z",
+    "esperado": "HTTP 404",
+    "obtenido": "HTTP 404 · La reserva no existe.",
+    "veredicto": "Conforme",
+    "peticion": {
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:3000/api/verificador/reservas/checkin/999999",
+      "autorizacion": "Bearer <token verif1>"
+    },
+    "respuesta": {
+      "ok": false,
+      "mensaje": "La reserva no existe."
+    }
+  },
+  {
+    "nivel": "Integración",
+    "tecnica": "Tabla de decisión",
+    "req": "RF-08, RF-30",
+    "defecto": "DEF-06",
+    "id": "SC06-04",
+    "titulo": "Check-in manual con un identificador que no es número",
+    "fecha": "2026-12-09T02:48:42.216Z",
+    "esperado": "HTTP 400",
+    "obtenido": "HTTP 400 · El identificador de la reserva no es válido.",
+    "veredicto": "Conforme",
+    "peticion": {
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:3000/api/verificador/reservas/checkin/abc",
+      "autorizacion": "Bearer <token verif1>"
+    },
+    "respuesta": {
+      "ok": false,
+      "mensaje": "El identificador de la reserva no es válido."
+    }
+  },
+  {
+    "nivel": "Integración",
+    "tecnica": "Tabla de decisión",
+    "req": "RF-08, RF-30",
+    "defecto": "DEF-06",
+    "id": "SC06-05",
+    "titulo": "Check-in por QR de una reserva pagada",
+    "fecha": "2026-12-09T02:48:42.226Z",
+    "esperado": "HTTP 200 y la reserva pasa a Asistió",
+    "obtenido": "HTTP 200 · Check-in realizado con éxito.",
+    "veredicto": "Conforme",
+    "peticion": {
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:3000/api/verificador/reservas/checkin-qr",
+      "autorizacion": "Bearer <token verif1>",
+      "body": {
+        "codigo_qr": "QR-SC06-PAGADA"
+      }
+    },
+    "respuesta": {
+      "ok": true,
+      "mensaje": "Check-in realizado con éxito.",
+      "idreserva": 59
+    }
+  },
+  {
+    "nivel": "Integración",
+    "tecnica": "Tabla de decisión",
+    "req": "RF-08, RF-30",
+    "defecto": "DEF-06",
+    "id": "SC06-06",
+    "titulo": "Segundo check-in manual de la misma reserva",
+    "fecha": "2026-12-09T02:48:42.230Z",
+    "esperado": "HTTP 400 (asistencia ya registrada)",
+    "obtenido": "HTTP 400 · La asistencia de esta reserva ya fue registrada.",
+    "veredicto": "Conforme",
+    "peticion": {
+      "metodo": "PUT",
+      "url": "http://127.0.0.1:3000/api/verificador/reservas/checkin/59",
+      "autorizacion": "Bearer <token verif1>"
+    },
+    "respuesta": {
+      "ok": false,
+      "mensaje": "La asistencia de esta reserva ya fue registrada."
+    }
+  }
+]
