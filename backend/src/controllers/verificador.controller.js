@@ -4,13 +4,16 @@ import {
   registrarAsistenciaRepo,
   obtenerReservaPorQrRepo,
   registrarAsistenciaPorQrRepo,
+  obtenerReservaPorIdRepo,
 } from '../repositories/verificador.repository.js';
+
+// Solo una reserva pagada puede registrar asistencia (DEF-06).
+const ESTADO_PAGADO = 'Pagado';
+const ESTADO_ASISTIO = 'Asistió';
 
 export const obtenerToursPorAgencia = async (req, res) => {
   try {
     const { idasociado } = req.params;
-    console.log('ID de asociado recibido:', idasociado);
-
     const tours = await obtenerToursPorAgenciaRepo(idasociado);
     res.json(tours);
   } catch (error) {
@@ -32,7 +35,22 @@ export const obtenerPasajerosPorTour = async (req, res) => {
 
 export const registrarAsistencia = async (req, res) => {
   try {
-    const { idreserva } = req.params;
+    const idreserva = Number(req.params.idreserva);
+    if (!Number.isInteger(idreserva) || idreserva <= 0) {
+      return res.status(400).json({ ok: false, mensaje: 'El identificador de la reserva no es válido.' });
+    }
+
+    const reserva = await obtenerReservaPorIdRepo(idreserva);
+    if (!reserva) {
+      return res.status(404).json({ ok: false, mensaje: 'La reserva no existe.' });
+    }
+    if (reserva.estado === ESTADO_ASISTIO) {
+      return res.status(400).json({ ok: false, mensaje: 'La asistencia de esta reserva ya fue registrada.' });
+    }
+    if (reserva.estado !== ESTADO_PAGADO) {
+      return res.status(400).json({ ok: false, mensaje: 'La reserva no está pagada; no se puede registrar la asistencia.' });
+    }
+
     await registrarAsistenciaRepo(idreserva);
     return res.status(200).json({ ok: true, mensaje: 'Check-in realizado con éxito' });
   } catch (error) {
@@ -57,8 +75,14 @@ export const registrarAsistenciaPorQr = async (req, res) => {
         .json({ error: 'El código QR no pertenece a ninguna reserva válida.' });
     }
 
-    if (reserva.estado === 'Asistió') {
+    if (reserva.estado === ESTADO_ASISTIO) {
       return res.status(400).json({ error: 'Este código QR ya fue utilizado anteriormente.' });
+    }
+
+    if (reserva.estado !== ESTADO_PAGADO) {
+      return res
+        .status(400)
+        .json({ error: 'La reserva no está pagada; no se puede registrar la asistencia.' });
     }
 
     await registrarAsistenciaPorQrRepo(reserva.idreserva);
