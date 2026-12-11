@@ -42,3 +42,11 @@ export const registrarAsistenciaPorQrRepo = async (idreserva) => {
     [idreserva]
   );
 };
+
+export const obtenerReservaPorIdRepo = async (idreserva) => {
+  const resultado = await pool.query(
+    'SELECT idreserva, estado FROM reserva WHERE idreserva = $1',
+    [idreserva]
+  );
+  return resultado.rows[0];
+};
